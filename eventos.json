@@ -1,7 +1,7 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "QmYo42cBXvnzj3T9E4VZiMq9BSmrhQ61NhXUz3XX78q7mY",
-  "generado_utc": "2026-11-29T01:24:33+00:00",
+  "elcano_cid": "QmTKei7GsyK6kuZvhvUn2A8LVqCd1HH9giTmC8wL9w2oCr",
+  "generado_utc": "2026-11-29T13:34:15+00:00",
   "agenda": [
     {
       "fecha": "29/11/2026",
@@ -2221,6 +2221,18 @@
     {
       "fecha": "29/11/2026",
       "hora": "20:00",
+      "competicion": "LVBP",
+      "partido": "Caribes de Anzoátegui vs Águilas del Zulia",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Caribes de Anzoátegui",
+      "visitante": "Águilas del Zulia",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "29/11/2026",
+      "hora": "20:00",
       "competicion": "Eredivisie",
       "partido": "NEC Nijmegen vs Twente",
       "canales": [
@@ -2414,18 +2426,6 @@
         "LaLiga TV M2",
         "LaLiga TV M4"
       ]
-    },
-    {
-      "fecha": "29/11/2026",
-      "hora": "21:00",
-      "competicion": "LVBP",
-      "partido": "Caribes de Anzoátegui vs Águilas del Zulia",
-      "canales": [
-        "BeisbolPlay"
-      ],
-      "local": "Caribes de Anzoátegui",
-      "visitante": "Águilas del Zulia",
-      "canales_equivalencia": []
     },
     {
       "fecha": "29/11/2026",
@@ -3605,12 +3605,14 @@
       "partido": "Antequera vs Levante",
       "canales": [
         "M+ LALIGA 2 (M57 O112)",
-        "Movistar+"
+        "Movistar+",
+        "LaLiga TV M2"
       ],
       "local": "Antequera",
       "visitante": "Levante",
       "canales_equivalencia": [
-        "M+ LALIGA 2 (M57 O112)"
+        "M+ LALIGA 2 (M57 O112)",
+        "LaLiga TV M2"
       ]
     },
     {
@@ -3619,7 +3621,8 @@
       "competicion": "Copa del Rey 2ª Ronda",
       "partido": "Reus FC Reddis vs Racing Santander",
       "canales": [
-        "Movistar+"
+        "Movistar+",
+        "LaLiga TV Bar"
       ],
       "local": "Reus FC Reddis",
       "visitante": "Racing Santander",
@@ -3812,7 +3815,8 @@
       "competicion": "Copa del Rey 2ª Ronda",
       "partido": "Numancia vs Athletic Club",
       "canales": [
-        "Movistar+"
+        "Movistar+",
+        "LaLiga TV Bar"
       ],
       "local": "Numancia",
       "visitante": "Athletic Club",
@@ -3825,12 +3829,14 @@
       "partido": "Gimnástica Torrelavega vs Alavés",
       "canales": [
         "M+ LALIGA 4 (M168 O417)",
-        "Movistar+"
+        "Movistar+",
+        "LaLiga TV M5"
       ],
       "local": "Gimnástica Torrelavega",
       "visitante": "Alavés",
       "canales_equivalencia": [
-        "M+ LALIGA 4 (M168 O417)"
+        "M+ LALIGA 4 (M168 O417)",
+        "LaLiga TV M5"
       ]
     },
     {
@@ -3840,11 +3846,14 @@
       "partido": "FC Cartagena vs Elche",
       "canales": [
         "M+ LALIGA 3 (M167 O123)",
-        "Movistar+"
+        "Movistar+",
+        "LaLiga TV M4"
       ],
       "local": "FC Cartagena",
       "visitante": "Elche",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "LaLiga TV M4"
+      ]
     },
     {
       "fecha": "01/12/2026",
@@ -3854,13 +3863,15 @@
       "canales": [
         "M+ LALIGA 2 (M57 O112)",
         "M+ Liga de Campeones 2 (M61 O117)",
-        "Movistar+"
+        "Movistar+",
+        "LaLiga TV M3"
       ],
       "local": "CE Europa",
       "visitante": "Rayo Vallecano",
       "canales_equivalencia": [
         "M+ LALIGA 2 (M57 O112)",
-        "M+ Liga de Campeones 2 (M61 O117)"
+        "M+ Liga de Campeones 2 (M61 O117)",
+        "LaLiga TV M3"
       ]
     },
     {
