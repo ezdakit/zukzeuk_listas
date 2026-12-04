@@ -1,7 +1,7 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "QmNkXEyf7b4TuwKBXU54cjiSHFaUXP94zCcAbrbC16i247",
-  "generado_utc": "2026-12-04T01:13:36+00:00",
+  "elcano_cid": "QmdQsEYCvWq3HV6zZMBaVd5jio5ThR2LPAyqLg6VjkBqZ5",
+  "generado_utc": "2026-12-04T13:54:57+00:00",
   "agenda": [
     {
       "fecha": "04/12/2026",
@@ -342,6 +342,18 @@
     {
       "fecha": "04/12/2026",
       "hora": "10:30",
+      "competicion": "J1 League",
+      "partido": "FC Tokyo vs Kawasaki Frontale",
+      "canales": [
+        "J.LEAGUE International YouTube"
+      ],
+      "local": "FC Tokyo",
+      "visitante": "Kawasaki Frontale",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "04/12/2026",
+      "hora": "10:30",
       "competicion": "Fórmula 1",
       "partido": "G.P. Abu Dhabi (Yas Marina) Libres 1",
       "canales": [
@@ -521,7 +533,8 @@
       "canales": [
         "Liga U YouTube",
         "DAZN (Ver en directo)",
-        "DAZN App Gratis (Ver gratis)"
+        "DAZN App Gratis (Ver gratis)",
+        "Marca YouTube"
       ],
       "local": "Kids&Us Manresa B",
       "visitante": "Amara Lleida",
@@ -558,11 +571,15 @@
       "competicion": "EHF Europeo Femenino Fase de Clasificación",
       "partido": "Suecia vs Alemania",
       "canales": [
-        "EHF TV"
+        "EHF TV",
+        "Teledeporte",
+        "RTVE Play"
       ],
       "local": "Suecia",
       "visitante": "Alemania",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "04/12/2026",
@@ -691,12 +708,15 @@
         "Liga U YouTube",
         "DAZN (Ver en directo)",
         "DAZN App Gratis (Ver gratis)",
-        "DAZN Baloncesto (M74 O126)"
+        "DAZN Baloncesto (M74 O126)",
+        "Teledeporte",
+        "RTVE Play"
       ],
       "local": "Basquet Girona B",
       "visitante": "Real Madrid B Baloncesto",
       "canales_equivalencia": [
-        "DAZN Baloncesto (M74 O126)"
+        "DAZN Baloncesto (M74 O126)",
+        "Teledeporte"
       ]
     },
     {
@@ -784,7 +804,8 @@
         "Liga U YouTube",
         "DAZN (Ver en directo)",
         "DAZN App Gratis (Ver gratis)",
-        "DAZN Baloncesto 2 (M75 O127)"
+        "DAZN Baloncesto 2 (M75 O127)",
+        "As.com"
       ],
       "local": "Bilbao Basket B",
       "visitante": "UCAM Murcia CB B",
@@ -992,6 +1013,7 @@
       "partido": "Bologna vs AS Roma",
       "canales": [
         "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)",
         "LaLiga TV M2"
       ],
       "local": "Bologna",
@@ -1475,7 +1497,8 @@
       "competicion": "Tercera Federación Grupo 9",
       "partido": "Melilla vs At. Marbella Bpié.",
       "canales": [
-        "TV FootballClub (Acceder)"
+        "TV FootballClub (Acceder)",
+        "TV Melilla"
       ],
       "local": "Melilla",
       "visitante": "At. Marbella Bpié.",
@@ -2009,6 +2032,18 @@
     {
       "fecha": "05/12/2026",
       "hora": "16:00",
+      "competicion": "OK Liga",
+      "partido": "Reus Deportiu vs CE Lleida Llista Blava",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "Reus Deportiu",
+      "visitante": "CE Lleida Llista Blava",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "16:00",
       "competicion": "National League",
       "partido": "Yeovil Town vs Hartlepool United",
       "canales": [
@@ -2435,6 +2470,18 @@
         "M+ Vamos 2 (51)",
         "M+ Baloncesto (M66)"
       ]
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "17:00",
+      "competicion": "Superliga Masculina",
+      "partido": "CV Playas de Benidorm vs CV Melilla",
+      "canales": [
+        "TV Melilla"
+      ],
+      "local": "CV Playas de Benidorm",
+      "visitante": "CV Melilla",
+      "canales_equivalencia": []
     },
     {
       "fecha": "05/12/2026",
@@ -2982,12 +3029,36 @@
       "fecha": "05/12/2026",
       "hora": "19:00",
       "competicion": "OK Liga Femenina",
+      "partido": "CP Vila-Sana vs CP Voltregá",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "CP Vila-Sana",
+      "visitante": "CP Voltregá",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "19:00",
+      "competicion": "OK Liga Femenina",
       "partido": "Club Patín Fraga vs CH Mataró",
       "canales": [
         "Aragón Play"
       ],
       "local": "Club Patín Fraga",
       "visitante": "CH Mataró",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "19:00",
+      "competicion": "Superliga Femenina",
+      "partido": "Avarca de Menorca vs Emevé Lugo",
+      "canales": [
+        "Esports IB3 YouTube"
+      ],
+      "local": "Avarca de Menorca",
+      "visitante": "Emevé Lugo",
       "canales_equivalencia": []
     },
     {
@@ -3409,6 +3480,18 @@
     {
       "fecha": "05/12/2026",
       "hora": "21:00",
+      "competicion": "CONCACAF Women's Championship",
+      "partido": "Estados Unidos vs México",
+      "canales": [
+        "CONCACAF YouTube"
+      ],
+      "local": "Estados Unidos",
+      "visitante": "México",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "21:00",
       "competicion": "Primera Federación Grupo 2",
       "partido": "FC Cartagena vs Hércules",
       "canales": [
@@ -3491,6 +3574,30 @@
       ],
       "local": "USC",
       "visitante": "Oregon",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "22:00",
+      "competicion": "Liga Colombiana Cuadrangulares Semifinales",
+      "partido": "Deportivo Cali vs América de Cali",
+      "canales": [
+        "RCN Nuestra Tele"
+      ],
+      "local": "Deportivo Cali",
+      "visitante": "América de Cali",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "05/12/2026",
+      "hora": "22:00",
+      "competicion": "Liga Colombiana Cuadrangulares Semifinales",
+      "partido": "Bucaramanga vs Millonarios",
+      "canales": [
+        "RCN Nuestra Tele"
+      ],
+      "local": "Bucaramanga",
+      "visitante": "Millonarios",
       "canales_equivalencia": []
     },
     {
@@ -3598,6 +3705,18 @@
       ],
       "local": "Nebraska",
       "visitante": "Iowa",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "00:30",
+      "competicion": "CONCACAF Women's Championship",
+      "partido": "Jamaica vs Canadá",
+      "canales": [
+        "CONCACAF YouTube"
+      ],
+      "local": "Jamaica",
+      "visitante": "Canadá",
       "canales_equivalencia": []
     },
     {
@@ -3920,6 +4039,18 @@
     },
     {
       "fecha": "06/12/2026",
+      "hora": "06:00",
+      "competicion": "J1 League",
+      "partido": "Sanfrecce Hiroshima vs Vissel Kobe",
+      "canales": [
+        "J.LEAGUE International YouTube"
+      ],
+      "local": "Sanfrecce Hiroshima",
+      "visitante": "Vissel Kobe",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
       "hora": "07:00",
       "competicion": "A-League",
       "partido": "Sydney FC vs Melbourne Victory",
@@ -4025,6 +4156,18 @@
       ],
       "local": "Getafe B",
       "visitante": "Real Madrid C",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "11:30",
+      "competicion": "Segunda Federación Grupo 3",
+      "partido": "UCAM Murcia vs Poblense",
+      "canales": [
+        "Web Directo"
+      ],
+      "local": "UCAM Murcia",
+      "visitante": "Poblense",
       "canales_equivalencia": []
     },
     {
@@ -4468,7 +4611,8 @@
       "competicion": "Tercera Federación Grupo 12",
       "partido": "Mensajero vs Unión Sur Yaiza",
       "canales": [
-        "TV FootballClub (Acceder)"
+        "TV FootballClub (Acceder)",
+        "Deportes TVCanaria YouTube"
       ],
       "local": "Mensajero",
       "visitante": "Unión Sur Yaiza",
@@ -4574,6 +4718,7 @@
         "LALIGA TV Hypermotion (M56 O120)",
         "DAZN (Ver en directo)",
         "Replay",
+        "Replay YouTube (ver en directo)",
         "LaLiga TV M2"
       ],
       "local": "Celta B",
@@ -4794,6 +4939,18 @@
     {
       "fecha": "06/12/2026",
       "hora": "16:00",
+      "competicion": "OK Liga",
+      "partido": "Barça HP vs CE Noia",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "Barça HP",
+      "visitante": "CE Noia",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "16:00",
       "competicion": "Primera Federación Grupo 1",
       "partido": "Ponferradina vs UD Logroñés",
       "canales": [
@@ -4840,6 +4997,18 @@
       "canales_equivalencia": [
         "LaLiga TV M4"
       ]
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "16:00",
+      "competicion": "Tercera Federación Grupo 18",
+      "partido": "CD Torrijos vs Villarrobledo",
+      "canales": [
+        "Web Directo"
+      ],
+      "local": "CD Torrijos",
+      "visitante": "Villarrobledo",
+      "canales_equivalencia": []
     },
     {
       "fecha": "06/12/2026",
@@ -5102,6 +5271,18 @@
       ],
       "local": "República Checa",
       "visitante": "Croacia",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "18:00",
+      "competicion": "OK Liga",
+      "partido": "Igualada HC vs PAS Alcoy",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "Igualada HC",
+      "visitante": "PAS Alcoy",
       "canales_equivalencia": []
     },
     {
@@ -5491,10 +5672,12 @@
     {
       "fecha": "06/12/2026",
       "hora": "20:00",
-      "competicion": "Copa do Brasil",
+      "competicion": "Copa do Brasil Final",
       "partido": "Grêmio vs Palmeiras",
       "canales": [
-        "OneFootball PPV"
+        "OneFootball PPV",
+        "Replay",
+        "Replay YouTube (ver en directo)"
       ],
       "local": "Grêmio",
       "visitante": "Palmeiras",
@@ -5693,6 +5876,30 @@
       ],
       "local": "J. Lee",
       "visitante": "G. Diallo",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "22:00",
+      "competicion": "Liga Colombiana Cuadrangulares Semifinales",
+      "partido": "Medellín vs Atlético Nacional",
+      "canales": [
+        "RCN Nuestra Tele"
+      ],
+      "local": "Medellín",
+      "visitante": "Atlético Nacional",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "06/12/2026",
+      "hora": "22:00",
+      "competicion": "Liga Colombiana Cuadrangulares Semifinales",
+      "partido": "Once Caldas vs Santa Fe",
+      "canales": [
+        "RCN Nuestra Tele"
+      ],
+      "local": "Once Caldas",
+      "visitante": "Santa Fe",
       "canales_equivalencia": []
     },
     {
