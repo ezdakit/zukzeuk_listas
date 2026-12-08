@@ -1,0 +1,20 @@
+name: Prueba DHT (temporal)
+
+on:
+  push:
+    branches: [claude/project-thread-t8s45f]
+    paths: [pruebas/**, .github/workflows/prueba_dht.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  dht:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Instalar libtorrent
+        run: sudo apt-get update -q && sudo apt-get install -y -q python3-libtorrent
+      - name: Consultar la DHT
+        run: /usr/bin/python3 pruebas/prueba_dht.py
