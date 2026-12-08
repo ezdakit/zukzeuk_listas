@@ -12,12 +12,14 @@ Salidas (raíz del repositorio):
   scraper.log                  control de ejecuciones (más reciente arriba, últimos 7 días)
 
 Variables de entorno útiles:
-  LOG_LEVEL=DEBUG|INFO|WARN|ERROR   (por defecto DEBUG: trazas muy detalladas)
+  LOG_LEVEL=DEBUG|INFO|WARN|ERROR   (por defecto INFO; DEBUG da trazas muy detalladas)
   ELCANO_IPNS_KEYS                  claves IPNS de hashes.json separadas por comas (1ª preferente, 2ª reserva)
   ELCANO_DIRECT_BASES               servidores HTTP directos; se prueba <base>/<clave>/hashes.json para cada clave
   ELCANO_FALLBACK_URL(S)            URLs directas adicionales de hashes.json
   EQUIVALENCIAS_URLS                URLs del JSON de equivalencias, por orden; si fallan todas se usa la copia del repo
   ELCANO_MAX_SECONDS                presupuesto total para obtener hashes.json (por defecto 300)
+  ELCANO_ESPERA_OTRA_CLAVE          segundos que se espera a la otra clave IPNS tras obtener una (por defecto 20)
+  EVENTOS_MARGEN_HORAS              horas tras el inicio en que un evento sigue en las listas (por defecto 3)
   IPFS_GATEWAYS                     pasarelas IPFS separadas por comas
   SAVE_HTML=1                       guarda siempre el HTML de futbolenlatv en DEBUG_DIR
 """
@@ -29,11 +31,13 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import traceback
 import unicodedata
 import urllib.request
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from zoneinfo import ZoneInfo
@@ -80,6 +84,8 @@ IPFS_CAT_TIMEOUT = int(os.getenv("IPFS_CAT_TIMEOUT", "30"))           # ipfs cat
 GATEWAY_TIMEOUT = int(os.getenv("GATEWAY_TIMEOUT", "20"))             # cada pasarela HTTP
 DIRECT_URL_TIMEOUT = int(os.getenv("DIRECT_URL_TIMEOUT", "20"))       # cada URL directa
 ELCANO_MAX_SECONDS = int(os.getenv("ELCANO_MAX_SECONDS", "300"))      # tope global de la fase 1
+# Cuando una clave IPNS ya ha dado hashes.json, cuánto se espera a la otra para quedarse con el más reciente
+ELCANO_ESPERA_OTRA_CLAVE = int(os.getenv("ELCANO_ESPERA_OTRA_CLAVE", "20"))
 
 # --- Ficheros ---
 OUTPUT_FILE = os.getenv("OUTPUT_FILE", "eventos.json")
@@ -90,6 +96,8 @@ EQUIVALENCIAS_FILE = os.getenv("EQUIVALENCIAS_FILE", "equivalencias_canales.json
 SCRAPER_LOG_FILE = os.getenv("SCRAPER_LOG_FILE", "scraper.log")        # control de ejecuciones
 SCRAPER_LOG_DAYS = int(os.getenv("SCRAPER_LOG_DAYS", "7"))             # días que se conservan
 DEBUG_DIR = os.getenv("DEBUG_DIR", "debug")
+# Los eventos que empezaron hace más de estas horas se quitan de las listas
+EVENTOS_MARGEN_HORAS = float(os.getenv("EVENTOS_MARGEN_HORAS", "3"))
 EVENTS_URL_TEMPLATE = "http://127.0.0.1:6878/ace/getstream?id={hash}"
 CHANNELS_URL_TEMPLATE = "http://127.0.0.1:6878/ace/getstream?id={hash}"
 
@@ -110,9 +118,8 @@ HTTP_HEADERS = {
 }
 
 M3U_HEADER = (
-    '#EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,'
-    "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,"
-    'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml" refresh="3600"',
+    '#EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,'
+    'https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"',
     "#EXTVLCOPT:network-caching=1000",
     "",
 )
@@ -124,7 +131,7 @@ HASH_RE = re.compile(r"^[a-f0-9]{40}$", re.I)
 # ============================================================================
 T0 = time.monotonic()
 LOG_LEVELS = {"DEBUG": 10, "INFO": 20, "WARN": 30, "ERROR": 40}
-LOG_LEVEL = LOG_LEVELS.get(os.getenv("LOG_LEVEL", "DEBUG").strip().upper(), 10)
+LOG_LEVEL = LOG_LEVELS.get(os.getenv("LOG_LEVEL", "INFO").strip().upper(), 20)
 IN_ACTIONS = os.getenv("GITHUB_ACTIONS") == "true"
 
 
@@ -169,7 +176,7 @@ def log_entorno():
     log(f"Python {platform.python_version()} · {platform.platform()}")
     log(f"requests {requests.__version__} · beautifulsoup4 {bs4.__version__}")
     log(f"Hora UTC {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} · Madrid {datetime.now(ZoneInfo('Europe/Madrid')):%Y-%m-%d %H:%M:%S}")
-    log(f"LOG_LEVEL={os.getenv('LOG_LEVEL', 'DEBUG')} · directorio de trabajo: {os.getcwd()}")
+    log(f"LOG_LEVEL={os.getenv('LOG_LEVEL', 'INFO')} · directorio de trabajo: {os.getcwd()}")
     for i, k in enumerate(ELCANO_IPNS_KEYS, 1):
         log(f"Elcano: clave IPNS {i}/{len(ELCANO_IPNS_KEYS)}: {k[:14]}…{k[-6:]}")
     log(f"Elcano: fichero {ELCANO_FILE_PATH} · presupuesto total {ELCANO_MAX_SECONDS}s")
@@ -205,7 +212,8 @@ def write_m3u(path, lines):
     try:
         with open(path, "r", encoding="utf-8", newline="") as f:
             if f.read() == texto:
-                log(f"{path}: contenido idéntico al anterior (sin cambios)", "DEBUG")
+                log(f"{path}: contenido idéntico al anterior (no se reescribe) · {len(lines) // 2} entradas")
+                return
     except FileNotFoundError:
         log(f"{path}: no existía, se crea", "DEBUG")
     except Exception as e:  # noqa: BLE001
@@ -290,13 +298,19 @@ def quality_label(height):
 
 
 TITLE_RE = re.compile(r"^(?P<base>.*?)\s+(?P<res>\d{3,4})p\s*(?P<stars>\**)\s*$")
+STARS_RE = re.compile(r"^(?P<base>.*?)\s*(?P<stars>\*+)\s*$")
 
 
 def split_title(title):
+    """("M+ Deportes 1080p **") -> ("M+ Deportes", "FHD", "**"). Sin resolución, la calidad queda vacía."""
     title = (title or "").strip()
     m = TITLE_RE.match(title)
-    if not m: return title, "", ""
-    return m["base"].strip(), quality_label(int(m["res"])), m["stars"]
+    if m:
+        return m["base"].strip(), quality_label(int(m["res"])), m["stars"]
+    m = STARS_RE.match(title)
+    if m:
+        return m["base"].strip(), "", m["stars"]
+    return title, "", ""
 
 
 # ============================================================================
@@ -394,21 +408,23 @@ def _from_http(url, timeout=30):
 
 def _fuentes_elcano():
     """
-    Orden, para cada clave IPNS por orden de preferencia:
-        nodo IPFS local -> URL(s) directa(s) de esa clave -> pasarelas IPFS
-    Las URLs directas extra (ELCANO_FALLBACK_URL[S]) se prueban tras las de la 1ª clave.
-    Cada fuente es (nombre, función(presupuesto_en_segundos), tipo).
+    Fuentes agrupadas por clave IPNS, por orden de preferencia:
+        [(etiqueta, [(nombre, función(presupuesto_en_segundos), tipo), ...]), ...]
+    Dentro de cada clave: nodo IPFS local -> URL(s) directa(s) de esa clave -> pasarelas IPFS.
+    Las URLs directas extra (ELCANO_FALLBACK_URL[S]) van con la 1ª clave.
     """
-    fuentes, vistas = [], set()
-
-    def directa(url):
-        if url in vistas:
-            return
-        vistas.add(url)
-        fuentes.append((f"URL directa {url}", lambda b, url=url: _from_http(url, min(DIRECT_URL_TIMEOUT, b)), "http"))
+    grupos, vistas = [], set()
 
     for i, key in enumerate(ELCANO_IPNS_KEYS):
         etiqueta = f"clave {i + 1} ({key[:10]}…)"
+        fuentes = []
+
+        def directa(url):
+            if url in vistas:
+                return
+            vistas.add(url)
+            fuentes.append((f"URL directa {url}", lambda b, url=url: _from_http(url, min(DIRECT_URL_TIMEOUT, b)), "http"))
+
         fuentes.append((f"nodo IPFS local · {etiqueta}", lambda b, key=key: _from_ipfs_cli(key, b), "cli"))
         for base in ELCANO_DIRECT_BASES:
             directa(f"{base}/{key}/{ELCANO_FILE_PATH}")
@@ -421,58 +437,122 @@ def _fuentes_elcano():
                 lambda b, gw=gw, key=key: _from_http(f"{gw}{ipns_path(key)}", min(GATEWAY_TIMEOUT, b)),
                 "http",
             ))
-    return fuentes
+        grupos.append((etiqueta, fuentes))
+    return grupos
 
 
-def fetch_elcano():
-    fuentes = _fuentes_elcano()
-    log(f"Fuentes de hashes.json ({len(fuentes)}), en orden:")
-    for i, (nombre, _, _) in enumerate(fuentes, 1):
-        log(f"  {i:>2}. {nombre}")
+def _fecha_generated(data):
+    """Fecha del campo 'generated' de hashes.json, o None si no se puede leer."""
+    try:
+        return datetime.fromisoformat(str(data.get("generated")).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
 
-    inicio = time.monotonic()
+
+def _cadena_elcano(etiqueta, fuentes, inicio, parar):
+    """Prueba las fuentes de una clave, en orden y en dos rondas. Devuelve (data, nombre, cid) o lanza."""
     rondas = 2
     for ronda in range(1, rondas + 1):
         for i, (nombre, obtener, tipo) in enumerate(fuentes, 1):
+            if parar.is_set():
+                raise RuntimeError("cancelada: ya hay un hashes.json válido")
             restante = ELCANO_MAX_SECONDS - (time.monotonic() - inicio)
             if restante <= 5:
-                raise RuntimeError(f"Presupuesto de {ELCANO_MAX_SECONDS}s agotado sin obtener hashes.json")
+                raise RuntimeError(f"Presupuesto de {ELCANO_MAX_SECONDS}s agotado")
             if tipo == "cli" and not _IPFS_CLI_DISPONIBLE:
-                log(f"Ronda {ronda}/{rondas} · fuente {i}/{len(fuentes)}: {nombre} -> omitida (ipfs no instalado)", "DEBUG")
+                log(f"[{etiqueta}] ronda {ronda}/{rondas} · fuente {i}/{len(fuentes)}: {nombre} -> omitida (ipfs no instalado)", "DEBUG")
                 continue
             t = time.monotonic()
-            log(f"Ronda {ronda}/{rondas} · fuente {i}/{len(fuentes)}: {nombre} · quedan {restante:.0f}s de presupuesto")
+            log(f"[{etiqueta}] ronda {ronda}/{rondas} · fuente {i}/{len(fuentes)}: {nombre} · quedan {restante:.0f}s", "DEBUG")
             try:
                 raw, cid = obtener(restante)
                 data = _validate_elcano(raw)
-                log(f"✔ hashes.json obtenido de: {nombre} · {time.monotonic() - t:.1f}s · CID: {cid or 'n/d'}")
+                log(f"[{etiqueta}] ✔ hashes.json obtenido de: {nombre} · {time.monotonic() - t:.1f}s · "
+                    f"generated {data.get('generated', '?')} · CID: {cid or 'n/d'}")
                 return data, nombre, cid
             except Exception as e:  # noqa: BLE001
-                log(f"  ✘ {nombre} (ronda {ronda}/{rondas}, {time.monotonic() - t:.1f}s): {type(e).__name__}: {e}")
+                if parar.is_set():
+                    raise RuntimeError("cancelada: ya hay un hashes.json válido") from e
+                log(f"[{etiqueta}]   ✘ {nombre} (ronda {ronda}/{rondas}, {time.monotonic() - t:.1f}s): {type(e).__name__}: {e}")
                 log_excepcion()
                 _FALLOS_ELCANO.append(f"{nombre} ({type(e).__name__})")
         if ronda < rondas:
             if ELCANO_MAX_SECONDS - (time.monotonic() - inicio) <= 15:
                 break
-            log("Ninguna fuente respondió en esta ronda; se espera 5s y se repite", "WARN")
-            time.sleep(5)
-    raise RuntimeError("No se pudo obtener hashes.json de ninguna fuente")
+            log(f"[{etiqueta}] ninguna fuente respondió en esta ronda; se espera 5s y se repite")
+            if parar.wait(5):
+                raise RuntimeError("cancelada: ya hay un hashes.json válido")
+    raise RuntimeError(f"ninguna fuente de la {etiqueta} respondió")
+
+
+def fetch_elcano():
+    """
+    Prueba todas las claves IPNS a la vez (cada una con sus fuentes en orden) y se queda con el
+    hashes.json más reciente según su campo 'generated'. En cuanto una clave responde, se espera
+    a las demás como mucho ELCANO_ESPERA_OTRA_CLAVE segundos.
+    """
+    grupos = _fuentes_elcano()
+    for etiqueta, fuentes in grupos:
+        log(f"Fuentes de hashes.json para la {etiqueta} ({len(fuentes)}), en orden:")
+        for i, (nombre, _, _) in enumerate(fuentes, 1):
+            log(f"  {i:>2}. {nombre}")
+
+    inicio = time.monotonic()
+    parar = threading.Event()
+    pool = ThreadPoolExecutor(max_workers=max(1, len(grupos)), thread_name_prefix="elcano")
+    futuros = {pool.submit(_cadena_elcano, et, fu, inicio, parar): (orden, et) for orden, (et, fu) in enumerate(grupos)}
+    resultados = []
+    try:
+        pendientes = set(futuros)
+        limite = None  # momento a partir del cual no se espera más a las claves que faltan
+        while pendientes:
+            espera = None if limite is None else max(0.0, limite - time.monotonic())
+            hechos, pendientes = wait(pendientes, timeout=espera, return_when=FIRST_COMPLETED)
+            if not hechos:
+                log(f"Se deja de esperar a {len(pendientes)} clave(s) que no han respondido en {ELCANO_ESPERA_OTRA_CLAVE}s")
+                break
+            for f in hechos:
+                orden, etiqueta = futuros[f]
+                try:
+                    resultados.append((orden, etiqueta, *f.result()))
+                except Exception as e:  # noqa: BLE001
+                    log(f"[{etiqueta}] sin resultado: {e}")
+            if resultados and limite is None:
+                limite = time.monotonic() + ELCANO_ESPERA_OTRA_CLAVE
+    finally:
+        parar.set()
+        pool.shutdown(wait=False, cancel_futures=True)
+
+    if not resultados:
+        raise RuntimeError("No se pudo obtener hashes.json de ninguna fuente")
+
+    # El más reciente; a igualdad (o sin fecha), la clave preferente
+    mejor = max(
+        resultados,
+        key=lambda r: (_fecha_generated(r[2]) or datetime.min.replace(tzinfo=timezone.utc), -r[0]),
+    )
+    if len(resultados) > 1:
+        log("Comparación de claves: " + " · ".join(f"{r[1]}: generated {r[2].get('generated', '?')}" for r in resultados))
+    orden, etiqueta, data, nombre, cid = mejor
+    log(f"✔ Se usa hashes.json de la {etiqueta} ({nombre}) · generated {data.get('generated', '?')}")
+    return data, nombre, cid
 
 
 def build_channels_m3u(elcano, path):
     lines, omitidos = [], 0
     for item in elcano["hashes"]:
         h = (item.get("hash") or "").strip().lower()
-        if not h:
+        if not HASH_RE.match(h):
             omitidos += 1
             continue
         base, quality, stars = split_title(item.get("title"))
-        name = f"{base.upper()} {stars} ({quality}) (E-{h[:3]})".replace("  ", " ").strip()
-        tvg_id, group = attr(item.get("tvg_id", "Unknown")), attr(item.get("group", ""))
+        partes = [base.upper(), stars, f"({quality})" if quality else "", f"(E-{h[:3]})"]
+        name = " ".join(p for p in partes if p)
+        tvg_id, group = attr(item.get("tvg_id") or base or "Unknown"), attr(item.get("group", ""))
         lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{attr(name)}" group-title="{group}",{name}')
         lines.append(CHANNELS_URL_TEMPLATE.format(hash=h))
     if omitidos:
-        log(f"{omitidos} entradas de Elcano sin hash omitidas en {path}", "WARN")
+        log(f"{omitidos} entradas de Elcano sin hash válido omitidas en {path}", "WARN")
     if lines:
         write_m3u(path, lines)
     else:
@@ -589,19 +669,44 @@ def parse_agenda(html):
     return eventos
 
 
+def quitar_eventos_pasados(eventos, ahora=None):
+    """Quita los eventos que empezaron hace más de EVENTOS_MARGEN_HORAS (hora de Madrid)."""
+    tz = ZoneInfo("Europe/Madrid")
+    ahora = ahora or datetime.now(tz)
+    corte = ahora - timedelta(hours=EVENTOS_MARGEN_HORAS)
+    vigentes, pasados = [], 0
+    for e in eventos:
+        try:
+            inicio = datetime.strptime(f"{e['fecha']} {e['hora']}", "%d/%m/%Y %H:%M").replace(tzinfo=tz)
+        except ValueError:
+            vigentes.append(e)  # sin fecha/hora interpretable: se conserva
+            continue
+        if inicio < corte:
+            pasados += 1
+        else:
+            vigentes.append(e)
+    return vigentes, pasados
+
+
 def scrape_futbolenlatv():
     r = http_get(FUTBOL_URL, timeout=30)
     log(f"Página descargada: {len(r.text)} caracteres · codificación {r.encoding}")
     if os.getenv("SAVE_HTML") == "1":
         guardar_debug("futbolenlatv.html", r.text)
     eventos = parse_agenda(r.text)
+    extraidos = len(eventos)
+    eventos, pasados = quitar_eventos_pasados(eventos)
+    CTRL["eventos"]["extraidos"] = extraidos
+    CTRL["eventos"]["pasados"] = pasados
+    if pasados:
+        log(f"{pasados} eventos quitados por haber empezado hace más de {EVENTOS_MARGEN_HORAS:g}h")
 
     por_fecha = Counter(e["fecha"] for e in eventos)
     log("Eventos por fecha: " + (", ".join(f"{f}: {n}" for f, n in por_fecha.items()) or "(ninguno)"))
     sin_canales = sum(1 for e in eventos if not e["canales"])
     if sin_canales:
         log(f"{sin_canales} eventos sin ningún canal", "DEBUG")
-    if not eventos:
+    if not extraidos:
         guardar_debug("futbolenlatv.html", r.text)
         log("No se ha extraído ningún evento: ¿ha cambiado el HTML de la página?", "ERROR")
     elif len(por_fecha) < 2:
@@ -1001,7 +1106,11 @@ def bloque_control(ctrl):
     ev = ctrl["eventos"]
     L.append("eventos (futbolenlatv.es)")
     if "total" in ev:
-        L.append(f"  Total extraídos:  {ev['total']}")
+        if ev.get("pasados"):
+            L.append(f"  Total extraídos:  {ev.get('extraidos', ev['total'])} · ya pasados (quitados): {ev['pasados']}")
+            L.append(f"  En las listas:    {ev['total']}")
+        else:
+            L.append(f"  Total extraídos:  {ev['total']}")
         for fecha in sorted(ev.get("por_dia", {}), key=_clave_fecha):
             L.append(f"    {fecha}: {ev['por_dia'][fecha]}")
         if "entradas_m3u" in ev:
@@ -1140,10 +1249,10 @@ def ejecutar(errores):
                 try:
                     agenda = scrape_futbolenlatv()
                     log(f"Agenda descargada: {len(agenda)} eventos")
-                    CTRL["eventos"] = {
-                        "total": len(agenda),
-                        "por_dia": dict(Counter(e["fecha"] for e in agenda)),
-                    }
+                    CTRL["eventos"].update(
+                        total=len(agenda),
+                        por_dia=dict(Counter(e["fecha"] for e in agenda)),
+                    )
                 except Exception as e:  # noqa: BLE001
                     log(f"ERROR descargando la agenda: {type(e).__name__}: {e}", "ERROR")
                     log_excepcion()

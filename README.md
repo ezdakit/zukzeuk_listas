@@ -22,30 +22,33 @@ el motor de Acestream funcionando en el mismo equipo que el reproductor.
 Todo está en `scrape_eventos.py`, que lanza el workflow `.github/workflows/scrape.yml`
 (cron cada 4 horas y ejecución manual). El script hace cuatro fases:
 
-1. **Elcano**: descarga `hashes.json` por IPNS (dos claves, la segunda de reserva). Prueba primero
-   un nodo IPFS que el workflow arranca en el runner, luego el worker directo y por último pasarelas
-   públicas. Si todo falla, usa la copia anterior de `elcano.json`.
+1. **Elcano**: descarga `hashes.json` por IPNS. Prueba las dos claves a la vez; en cada una, primero
+   el nodo IPFS que el workflow arranca en el runner, luego el worker directo y por último pasarelas
+   públicas. Si responden las dos, se queda con el fichero más reciente (campo `generated`).
+   Si todo falla, usa la copia anterior de `elcano.json`.
 2. **Equivalencias**: descarga `equivalencias_canales.json` de las URLs configuradas, en orden;
    si fallan todas, usa la copia del repositorio.
 3. **Agenda**: extrae los eventos de https://www.futbolenlatv.es/deporte.
-4. **Cruce**: para cada evento, busca sus canales en las equivalencias y los streams de Elcano
+4. **Cruce**: quita los eventos que empezaron hace más de 3 horas y, para cada evento, busca sus canales en las equivalencias y los streams de Elcano
    que corresponden, y escribe `eventos.json` y `ezdakit_eventos.m3u`.
 
 Al final el workflow sube los ficheros que han cambiado. Si una fase falla, no se sobrescriben
 sus ficheros y la ejecución termina en error.
 
-Nota: GitHub puede retrasar o saltarse ejecuciones programadas, así que en la práctica
-el intervalo real entre actualizaciones puede ser mayor de 4 horas.
+Nota: GitHub puede retrasar o saltarse ejecuciones programadas, así que además se lanza
+el workflow a mano (`workflow_dispatch`) todos los días a las 11:34 y las 16:34 (hora de Madrid)
+desde una tarea programada externa.
 
 ## Configuración
 
 Se ajusta con variables de entorno (todas opcionales); la lista completa está en la cabecera
 de `scrape_eventos.py`. Las más útiles:
 
-- `LOG_LEVEL`: `DEBUG` (por defecto), `INFO`, `WARN` o `ERROR`. También se elige al lanzar el workflow a mano.
+- `LOG_LEVEL`: `INFO` (por defecto), `DEBUG`, `WARN` o `ERROR`. También se elige al lanzar el workflow a mano.
 - `ELCANO_IPNS_KEYS`, `ELCANO_DIRECT_BASES`, `ELCANO_FALLBACK_URLS`, `IPFS_GATEWAYS`: orígenes de `hashes.json`.
 - `EQUIVALENCIAS_URLS`: orígenes del JSON de equivalencias.
 - `ELCANO_MAX_SECONDS`: tiempo máximo para conseguir `hashes.json` (300 s por defecto).
+- `EVENTOS_MARGEN_HORAS`: horas desde el inicio de un evento en que sigue en las listas (3 por defecto).
 
 ## Ejecutar en local
 

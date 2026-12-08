@@ -8,7 +8,7 @@ on:
       log_level:
         description: "Nivel de log del script"
         type: choice
-        default: DEBUG
+        default: INFO
         options: [DEBUG, INFO, WARN, ERROR]
 
 permissions:
@@ -21,7 +21,7 @@ concurrency:
 
 env:
   PYTHONUNBUFFERED: "1"
-  LOG_LEVEL: ${{ github.event.inputs.log_level || 'DEBUG' }}
+  LOG_LEVEL: ${{ github.event.inputs.log_level || 'INFO' }}
 
 jobs:
   scrape:
@@ -49,7 +49,9 @@ jobs:
         timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
-          KUBO_VERSION: ""          # vacío = última versión; p. ej. "v0.39.0" para fijarla
+          # Versión fijada para que una versión nueva no rompa el nodo sin avisar.
+          # Para actualizar, cambia el número (vacío = última versión publicada).
+          KUBO_VERSION: "v0.43.2"
           IPFS_PATH: ${{ runner.temp }}/.ipfs
         run: |
           set -e
@@ -68,9 +70,18 @@ jobs:
             log "Versión de Kubo fijada: $v"
           fi
 
+          f="kubo_${v}_linux-amd64.tar.gz"
           log "Descargando Kubo $v"
-          gh release download "$v" --repo ipfs/kubo --pattern "kubo_${v}_linux-amd64.tar.gz" --dir "$RUNNER_TEMP"
-          tar -xzf "$RUNNER_TEMP/kubo_${v}_linux-amd64.tar.gz" -C "$RUNNER_TEMP"
+          gh release download "$v" --repo ipfs/kubo --pattern "$f" --pattern "$f.sha512" --dir "$RUNNER_TEMP"
+
+          log "Comprobando la suma SHA-512"
+          esperado=$(awk '{print $1}' "$RUNNER_TEMP/$f.sha512")
+          real=$(sha512sum "$RUNNER_TEMP/$f" | awk '{print $1}')
+          if [ -z "$esperado" ] || [ "$esperado" != "$real" ]; then
+            echo "::error::La suma SHA-512 de $f no coincide"
+            exit 1
+          fi
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP"
           sudo install "$RUNNER_TEMP/kubo/ipfs" /usr/local/bin/ipfs
           ipfs --version
 
