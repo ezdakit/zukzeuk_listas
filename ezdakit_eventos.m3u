@@ -1,88 +1,6 @@
-#EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml" refresh="3600"
+#EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Miami Heat (NBA League Pass) (FHD) (0f3)",01:00 - Indiana Pacers vs Miami Heat (NBA League Pass) (FHD) (0f3)
-http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Miami Heat (NBA League Pass) (FHD) (7c7)",01:00 - Indiana Pacers vs Miami Heat (NBA League Pass) (FHD) (7c7)
-http://127.0.0.1:6878/ace/getstream?id=7c70de720d1008242bdcf0cf11dde2475946b4b1
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Miami Heat (DAZN Baloncesto) (FHD) (7b9)",01:00 - Indiana Pacers vs Miami Heat (DAZN Baloncesto) (FHD) (7b9)
-http://127.0.0.1:6878/ace/getstream?id=7b9da56bdb17a2ac2c8b65cf049c90095598e8aa
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="01:30 - Toronto Raptors vs Charlotte Hornets (NBA League Pass) (FHD) (0f3)",01:30 - Toronto Raptors vs Charlotte Hornets (NBA League Pass) (FHD) (0f3)
-http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="01:30 - Toronto Raptors vs Charlotte Hornets (NBA League Pass) (FHD) (7c7)",01:30 - Toronto Raptors vs Charlotte Hornets (NBA League Pass) (FHD) (7c7)
-http://127.0.0.1:6878/ace/getstream?id=7c70de720d1008242bdcf0cf11dde2475946b4b1
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Brooklyn Nets (NBA League Pass) (FHD) (0f3)",02:00 - Chicago Bulls vs Brooklyn Nets (NBA League Pass) (FHD) (0f3)
-http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Brooklyn Nets (NBA League Pass) (FHD) (7c7)",02:00 - Chicago Bulls vs Brooklyn Nets (NBA League Pass) (FHD) (7c7)
-http://127.0.0.1:6878/ace/getstream?id=7c70de720d1008242bdcf0cf11dde2475946b4b1
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="02:00 - New Orleans Pelicans vs Golden State Warriors (NBA League Pass) (FHD) (0f3)",02:00 - New Orleans Pelicans vs Golden State Warriors (NBA League Pass) (FHD) (0f3)
-http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
-#EXTINF:-1 group-title="08/12/2026 | NBA Liga Regular" tvg-name="02:00 - New Orleans Pelicans vs Golden State Warriors (NBA League Pass) (FHD) (7c7)",02:00 - New Orleans Pelicans vs Golden State Warriors (NBA League Pass) (FHD) (7c7)
-http://127.0.0.1:6878/ace/getstream?id=7c70de720d1008242bdcf0cf11dde2475946b4b1
-#EXTINF:-1 group-title="08/12/2026 | NFL Liga Regular" tvg-name="02:15 - Seattle Seahawks vs Dallas Cowboys (DAZN 2) (HD) (2f2)",02:15 - Seattle Seahawks vs Dallas Cowboys (DAZN 2) (HD) (2f2)
-http://127.0.0.1:6878/ace/getstream?id=2f2c28714da5ebf583da5085504b8bbb9e76b559
-#EXTINF:-1 group-title="08/12/2026 | NFL Liga Regular" tvg-name="02:15 - Seattle Seahawks vs Dallas Cowboys (DAZN 2) (FHD) (743)",02:15 - Seattle Seahawks vs Dallas Cowboys (DAZN 2) (FHD) (743)
-http://127.0.0.1:6878/ace/getstream?id=7431cff7c2b6780f9687e39d3ea9aa193f372f58
-#EXTINF:-1 group-title="08/12/2026 | NFL Liga Regular" tvg-name="02:15 - Seattle Seahawks vs Dallas Cowboys (DAZN 2) (FHD) (e2d)",02:15 - Seattle Seahawks vs Dallas Cowboys (DAZN 2) (FHD) (e2d)
-http://127.0.0.1:6878/ace/getstream?id=e2d3f6f1f3b92a35d853dfa7ea8fe954428542b9
-#EXTINF:-1 group-title="08/12/2026 | Primera Federación Femenina" tvg-name="11:00 - Rodiles FS vs Alcorcón FS (Teledeporte) (FHD) (299)",11:00 - Rodiles FS vs Alcorcón FS (Teledeporte) (FHD) (299)
-http://127.0.0.1:6878/ace/getstream?id=299bd6a1886d10bdfa91a0a4a548bb0f39b5ecc6
-#EXTINF:-1 group-title="08/12/2026 | Primera Federación Femenina" tvg-name="11:00 - Rodiles FS vs Alcorcón FS (Teledeporte) (FHD) (c1b)",11:00 - Rodiles FS vs Alcorcón FS (Teledeporte) (FHD) (c1b)
-http://127.0.0.1:6878/ace/getstream?id=c1b0b9cc3ae824d1443da6f4202ea1523ed0ec77
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (HD) (567)",12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (HD) (567)
-http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (HD) (ac2)",12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (HD) (ac2)
-http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (FHD) (e88)",12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (FHD) (e88)
-http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (FHD) (a04)",12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (FHD) (084)",12:00 - FC Barcelona Academy vs Man City Academy (M+ Liga de Campeones) (FHD) (084)
-http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
-#EXTINF:-1 group-title="08/12/2026 | Liga Endesa Liga Regular" tvg-name="12:00 - Barça Basket vs iLERNA Lleida (DAZN Baloncesto) (FHD) (7b9)",12:00 - Barça Basket vs iLERNA Lleida (DAZN Baloncesto) (FHD) (7b9)
-http://127.0.0.1:6878/ace/getstream?id=7b9da56bdb17a2ac2c8b65cf049c90095598e8aa
-#EXTINF:-1 group-title="08/12/2026 | Liga Endesa Liga Regular" tvg-name="12:00 - Baskonia vs Monbus Obradoiro (M+ Vamos) (FHD) (8a0)",12:00 - Baskonia vs Monbus Obradoiro (M+ Vamos) (FHD) (8a0)
-http://127.0.0.1:6878/ace/getstream?id=8a085704847e6cde789f73ceb78ab46b081a9a3c
-#EXTINF:-1 group-title="08/12/2026 | Liga Endesa Liga Regular" tvg-name="12:00 - Baskonia vs Monbus Obradoiro (DAZN Baloncesto 2) (FHD) (c41)",12:00 - Baskonia vs Monbus Obradoiro (DAZN Baloncesto 2) (FHD) (c41)
-http://127.0.0.1:6878/ace/getstream?id=c41b492a66c1300f32cc36bda620c10110a65615
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="12:00 - Athletic Femenino vs Alavés Femenino (M+ Vamos 2) (HD) (575)",12:00 - Athletic Femenino vs Alavés Femenino (M+ Vamos 2) (HD) (575)
-http://127.0.0.1:6878/ace/getstream?id=57506bf315f1b138713ea72c2e97e62dd3bdbe1d
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="12:00 - Athletic Femenino vs Alavés Femenino (DAZN 1) (HD) (044)",12:00 - Athletic Femenino vs Alavés Femenino (DAZN 1) (HD) (044)
-http://127.0.0.1:6878/ace/getstream?id=0442507113bd4a04bd70e935622c1f7ea8a24370
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="12:00 - Athletic Femenino vs Alavés Femenino (DAZN 1) (FHD) (8e0)",12:00 - Athletic Femenino vs Alavés Femenino (DAZN 1) (FHD) (8e0)
-http://127.0.0.1:6878/ace/getstream?id=8e0c7642ec26ebf343d416f943efd795fe31f0cc
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (DAZN 2) (HD) (2f2)",13:00 - FC Badalona Women vs Valencia Féminas (DAZN 2) (HD) (2f2)
-http://127.0.0.1:6878/ace/getstream?id=2f2c28714da5ebf583da5085504b8bbb9e76b559
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (DAZN 2) (FHD) (743)",13:00 - FC Badalona Women vs Valencia Féminas (DAZN 2) (FHD) (743)
-http://127.0.0.1:6878/ace/getstream?id=7431cff7c2b6780f9687e39d3ea9aa193f372f58
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (DAZN 2) (FHD) (e2d)",13:00 - FC Badalona Women vs Valencia Féminas (DAZN 2) (FHD) (e2d)
-http://127.0.0.1:6878/ace/getstream?id=e2d3f6f1f3b92a35d853dfa7ea8fe954428542b9
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (Teledeporte) (FHD) (299)",13:00 - FC Badalona Women vs Valencia Féminas (Teledeporte) (FHD) (299)
-http://127.0.0.1:6878/ace/getstream?id=299bd6a1886d10bdfa91a0a4a548bb0f39b5ecc6
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (Teledeporte) (FHD) (c1b)",13:00 - FC Badalona Women vs Valencia Féminas (Teledeporte) (FHD) (c1b)
-http://127.0.0.1:6878/ace/getstream?id=c1b0b9cc3ae824d1443da6f4202ea1523ed0ec77
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (Esport3) (HD) (e2f)",13:00 - FC Badalona Women vs Valencia Féminas (Esport3) (HD) (e2f)
-http://127.0.0.1:6878/ace/getstream?id=e2fdb65f628196525bf1c6fdd23637032ae8d0f8
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="13:00 - FC Badalona Women vs Valencia Féminas (Esport3) (FHD) (fb5)",13:00 - FC Badalona Women vs Valencia Féminas (Esport3) (FHD) (fb5)
-http://127.0.0.1:6878/ace/getstream?id=fb5b9b30510430d606be5510e346a11eb6b993e5
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Napoli Academy vs Club Brugge Academy (M+ Liga de Campeones 2) (HD) (08a)",14:00 - Napoli Academy vs Club Brugge Academy (M+ Liga de Campeones 2) (HD) (08a)
-http://127.0.0.1:6878/ace/getstream?id=08a08761320d722f21f5cd9d43062805ea848be6
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Napoli Academy vs Club Brugge Academy (M+ Liga de Campeones 2) (FHD) (658)",14:00 - Napoli Academy vs Club Brugge Academy (M+ Liga de Campeones 2) (FHD) (658)
-http://127.0.0.1:6878/ace/getstream?id=658946dcef46b8a61cf8d877ec3849b4bcd2a36b
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Napoli Academy vs Club Brugge Academy (M+ Liga de Campeones 2) (FHD) (898)",14:00 - Napoli Academy vs Club Brugge Academy (M+ Liga de Campeones 2) (FHD) (898)
-http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - Bayern Academy vs Slavia Praha Academy (M+ Liga de Campeones 2) (HD) (08a)",16:00 - Bayern Academy vs Slavia Praha Academy (M+ Liga de Campeones 2) (HD) (08a)
-http://127.0.0.1:6878/ace/getstream?id=08a08761320d722f21f5cd9d43062805ea848be6
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - Bayern Academy vs Slavia Praha Academy (M+ Liga de Campeones 2) (FHD) (658)",16:00 - Bayern Academy vs Slavia Praha Academy (M+ Liga de Campeones 2) (FHD) (658)
-http://127.0.0.1:6878/ace/getstream?id=658946dcef46b8a61cf8d877ec3849b4bcd2a36b
-#EXTINF:-1 group-title="08/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - Bayern Academy vs Slavia Praha Academy (M+ Liga de Campeones 2) (FHD) (898)",16:00 - Bayern Academy vs Slavia Praha Academy (M+ Liga de Campeones 2) (FHD) (898)
-http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="16:00 - At. Madrid Femenino vs Costa Adeje Tenerife (M+ Vamos) (FHD) (8a0)",16:00 - At. Madrid Femenino vs Costa Adeje Tenerife (M+ Vamos) (FHD) (8a0)
-http://127.0.0.1:6878/ace/getstream?id=8a085704847e6cde789f73ceb78ab46b081a9a3c
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="16:00 - At. Madrid Femenino vs Costa Adeje Tenerife (DAZN 1) (HD) (044)",16:00 - At. Madrid Femenino vs Costa Adeje Tenerife (DAZN 1) (HD) (044)
-http://127.0.0.1:6878/ace/getstream?id=0442507113bd4a04bd70e935622c1f7ea8a24370
-#EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="16:00 - At. Madrid Femenino vs Costa Adeje Tenerife (DAZN 1) (FHD) (8e0)",16:00 - At. Madrid Femenino vs Costa Adeje Tenerife (DAZN 1) (FHD) (8e0)
-http://127.0.0.1:6878/ace/getstream?id=8e0c7642ec26ebf343d416f943efd795fe31f0cc
 #EXTINF:-1 group-title="08/12/2026 | Liga Endesa Liga Regular" tvg-name="17:00 - Básquet Coruña vs Real Madrid Baloncesto (DAZN Baloncesto 2) (FHD) (c41)",17:00 - Básquet Coruña vs Real Madrid Baloncesto (DAZN Baloncesto 2) (FHD) (c41)
 http://127.0.0.1:6878/ace/getstream?id=c41b492a66c1300f32cc36bda620c10110a65615
 #EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="18:00 - FC Barcelona Femenino vs Espanyol Femenino (DAZN 2) (HD) (2f2)",18:00 - FC Barcelona Femenino vs Espanyol Femenino (DAZN 2) (HD) (2f2)
@@ -105,10 +23,10 @@ http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Viking FK vs Feyenoord (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="08/12/2026 | Liga Endesa Liga Regular" tvg-name="19:00 - Joventut Badalona vs Valencia Basket (DAZN Baloncesto) (FHD) (7b9)",19:00 - Joventut Badalona vs Valencia Basket (DAZN Baloncesto) (FHD) (7b9)
 http://127.0.0.1:6878/ace/getstream?id=7b9da56bdb17a2ac2c8b65cf049c90095598e8aa
 #EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="19:00 - Real Madrid Femenino vs Madrid CFF (M+ Vamos) (FHD) (8a0)",19:00 - Real Madrid Femenino vs Madrid CFF (M+ Vamos) (FHD) (8a0)
@@ -117,8 +35,6 @@ http://127.0.0.1:6878/ace/getstream?id=8a085704847e6cde789f73ceb78ab46b081a9a3c
 http://127.0.0.1:6878/ace/getstream?id=0442507113bd4a04bd70e935622c1f7ea8a24370
 #EXTINF:-1 group-title="08/12/2026 | Liga F" tvg-name="19:00 - Real Madrid Femenino vs Madrid CFF (DAZN 1) (FHD) (8e0)",19:00 - Real Madrid Femenino vs Madrid CFF (DAZN 1) (FHD) (8e0)
 http://127.0.0.1:6878/ace/getstream?id=8e0c7642ec26ebf343d416f943efd795fe31f0cc
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Napoli vs Club Brugge (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Napoli vs Club Brugge (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Napoli vs Club Brugge (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Napoli vs Club Brugge (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Napoli vs Club Brugge (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Napoli vs Club Brugge (M+ Liga de Campeones 4) (FHD) (83e)
@@ -133,20 +49,16 @@ http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
 http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (e88)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (a04)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (084)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (084)
 http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
+#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (a04)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones) (FHD) (a04)
+http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (FHD) (83e)
 http://127.0.0.1:6878/ace/getstream?id=83ecdb4034be5ef94508a2251324b78533dace47
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (FHD) (9df)",21:00 - FC Barcelona vs Manchester City (M+ Liga de Campeones 4) (FHD) (9df)
 http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 4) (FHD) (83e)
@@ -157,8 +69,6 @@ http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
 http://127.0.0.1:6878/ace/getstream?id=60484aaafddbf861a37db13ea37a220e32d9dded
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 7) (FHD) (db6)",21:00 - AS Roma vs Sporting CP (M+ Liga de Campeones 7) (FHD) (db6)
 http://127.0.0.1:6878/ace/getstream?id=db6bc2e657fc351e8edbd8aedf91fbbf53e01dde
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Manchester Utd. vs RB Leipzig (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Manchester Utd. vs RB Leipzig (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Manchester Utd. vs RB Leipzig (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Manchester Utd. vs RB Leipzig (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Manchester Utd. vs RB Leipzig (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Manchester Utd. vs RB Leipzig (M+ Liga de Campeones 4) (FHD) (83e)
@@ -175,20 +85,16 @@ http://127.0.0.1:6878/ace/getstream?id=bd674c726c4bbf5e8a3c319a8e67d517b7b85cb2
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
+#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (FHD) (83e)
 http://127.0.0.1:6878/ace/getstream?id=83ecdb4034be5ef94508a2251324b78533dace47
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (FHD) (9df)",21:00 - Aston Villa vs PSG (M+ Liga de Campeones 4) (FHD) (9df)
 http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 4) (FHD) (83e)
@@ -201,8 +107,6 @@ http://127.0.0.1:6878/ace/getstream?id=71b6746904a54c0ab4766a88aa033aa391f11287
 http://127.0.0.1:6878/ace/getstream?id=60cf5cf14e0ac6eefaed53dc8bddd9c90e8855fd
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 6) (FHD) (c35)",21:00 - FC Bayern vs Slavia Praha (M+ Liga de Campeones 6) (FHD) (c35)
 http://127.0.0.1:6878/ace/getstream?id=c35597dd3dbd9f74d1b923df29e82fc4982c2a02
-#EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AEK FC vs Galatasaray (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - AEK FC vs Galatasaray (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AEK FC vs Galatasaray (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - AEK FC vs Galatasaray (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="08/12/2026 | Champions League Fase Liga" tvg-name="21:00 - AEK FC vs Galatasaray (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - AEK FC vs Galatasaray (M+ Liga de Campeones 4) (FHD) (83e)
@@ -215,14 +119,14 @@ http://127.0.0.1:6878/ace/getstream?id=af94c3b25bd2e4e5fa96e177c6a96bced83d225c
 http://127.0.0.1:6878/ace/getstream?id=4aa6a58adc80b4cea07fb124ce03595a52053c66
 #EXTINF:-1 group-title="08/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - La Laguna Tenerife vs London Lions (M+ Baloncesto) (FHD) (105)",21:00 - La Laguna Tenerife vs London Lions (M+ Baloncesto) (FHD) (105)
 http://127.0.0.1:6878/ace/getstream?id=10517dc42d5b99eec2372ebb607df74244ed56f9
-#EXTINF:-1 group-title="09/12/2026 | NBA Cup Semifinales" tvg-name="01:00 - Atlanta Hawks vs Boston Celtics (NBA League Pass) (FHD) (0f3)",01:00 - Atlanta Hawks vs Boston Celtics (NBA League Pass) (FHD) (0f3)
-http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
 #EXTINF:-1 group-title="09/12/2026 | NBA Cup Semifinales" tvg-name="01:00 - Atlanta Hawks vs Boston Celtics (NBA League Pass) (FHD) (7c7)",01:00 - Atlanta Hawks vs Boston Celtics (NBA League Pass) (FHD) (7c7)
 http://127.0.0.1:6878/ace/getstream?id=7c70de720d1008242bdcf0cf11dde2475946b4b1
-#EXTINF:-1 group-title="09/12/2026 | NBA Cup Semifinales" tvg-name="03:30 - Memphis Grizzlies vs San Antonio Spurs (NBA League Pass) (FHD) (0f3)",03:30 - Memphis Grizzlies vs San Antonio Spurs (NBA League Pass) (FHD) (0f3)
+#EXTINF:-1 group-title="09/12/2026 | NBA Cup Semifinales" tvg-name="01:00 - Atlanta Hawks vs Boston Celtics (NBA League Pass) (FHD) (0f3)",01:00 - Atlanta Hawks vs Boston Celtics (NBA League Pass) (FHD) (0f3)
 http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
 #EXTINF:-1 group-title="09/12/2026 | NBA Cup Semifinales" tvg-name="03:30 - Memphis Grizzlies vs San Antonio Spurs (NBA League Pass) (FHD) (7c7)",03:30 - Memphis Grizzlies vs San Antonio Spurs (NBA League Pass) (FHD) (7c7)
 http://127.0.0.1:6878/ace/getstream?id=7c70de720d1008242bdcf0cf11dde2475946b4b1
+#EXTINF:-1 group-title="09/12/2026 | NBA Cup Semifinales" tvg-name="03:30 - Memphis Grizzlies vs San Antonio Spurs (NBA League Pass) (FHD) (0f3)",03:30 - Memphis Grizzlies vs San Antonio Spurs (NBA League Pass) (FHD) (0f3)
+http://127.0.0.1:6878/ace/getstream?id=0f3c74dfee7a86db490df420f9f6a946ed7651f2
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (M+ Vamos) (FHD) (8a0)",14:00 - Arsenal Academy vs Real Madrid Academy (M+ Vamos) (FHD) (8a0)
 http://127.0.0.1:6878/ace/getstream?id=8a085704847e6cde789f73ceb78ab46b081a9a3c
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (HD) (567)",14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (HD) (567)
@@ -231,10 +135,10 @@ http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
 http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (e88)",14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (a04)",14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (084)",14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (084)
 http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
+#EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (a04)",14:00 - Arsenal Academy vs Real Madrid Academy (M+ Liga de Campeones) (FHD) (a04)
+http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (Real Madrid TV) (FHD) (7a2)",14:00 - Arsenal Academy vs Real Madrid Academy (Real Madrid TV) (FHD) (7a2)
 http://127.0.0.1:6878/ace/getstream?id=7a226fbc31f885bc660f0b25314d10122aa3cda4
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="14:00 - Arsenal Academy vs Real Madrid Academy (Real Madrid TV) (FHD) (a51)",14:00 - Arsenal Academy vs Real Madrid Academy (Real Madrid TV) (FHD) (a51)
@@ -245,10 +149,10 @@ http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
 http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (e88)",16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (a04)",16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (084)",16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (084)
 http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
+#EXTINF:-1 group-title="09/12/2026 | UEFA Youth League Fase Liga" tvg-name="16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (a04)",16:00 - PSV Academy vs At. Madrid Academy (M+ Liga de Campeones) (FHD) (a04)
+http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="09/12/2026 | Liga F" tvg-name="18:00 - Deportivo Abanca vs Real Sociedad Femenino (DAZN 1) (HD) (044)",18:00 - Deportivo Abanca vs Real Sociedad Femenino (DAZN 1) (HD) (044)
 http://127.0.0.1:6878/ace/getstream?id=0442507113bd4a04bd70e935622c1f7ea8a24370
 #EXTINF:-1 group-title="09/12/2026 | Liga F" tvg-name="18:00 - Deportivo Abanca vs Real Sociedad Femenino (DAZN 1) (FHD) (8e0)",18:00 - Deportivo Abanca vs Real Sociedad Femenino (DAZN 1) (FHD) (8e0)
@@ -261,10 +165,10 @@ http://127.0.0.1:6878/ace/getstream?id=c1b0b9cc3ae824d1443da6f4202ea1523ed0ec77
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Real Betis vs Como 1907 (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Slovan Bratislava vs Shakhtar Donetsk (M+ Liga de Campeones 5) (FHD) (e3d)",18:45 - Slovan Bratislava vs Shakhtar Donetsk (M+ Liga de Campeones 5) (FHD) (e3d)
 http://127.0.0.1:6878/ace/getstream?id=e3daf2d8478bfee25f912be0d28d4a8c10100381
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="18:45 - Slovan Bratislava vs Shakhtar Donetsk (M+ Liga de Campeones 5) (FHD) (6a3)",18:45 - Slovan Bratislava vs Shakhtar Donetsk (M+ Liga de Campeones 5) (FHD) (6a3)
@@ -317,20 +221,16 @@ http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
 http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (e88)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (a04)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (084)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (084)
 http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
+#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (a04)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones) (FHD) (a04)
+http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (FHD) (83e)
 http://127.0.0.1:6878/ace/getstream?id=83ecdb4034be5ef94508a2251324b78533dace47
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (FHD) (9df)",21:00 - Arsenal vs Real Madrid (M+ Liga de Campeones 4) (FHD) (9df)
 http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Liverpool vs FC Porto (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Liverpool vs FC Porto (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Liverpool vs FC Porto (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Liverpool vs FC Porto (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Liverpool vs FC Porto (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Liverpool vs FC Porto (M+ Liga de Campeones 4) (FHD) (83e)
@@ -349,16 +249,12 @@ http://127.0.0.1:6878/ace/getstream?id=08a08761320d722f21f5cd9d43062805ea848be6
 http://127.0.0.1:6878/ace/getstream?id=658946dcef46b8a61cf8d877ec3849b4bcd2a36b
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 2) (FHD) (898)",21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 2) (FHD) (898)
 http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (FHD) (83e)
 http://127.0.0.1:6878/ace/getstream?id=83ecdb4034be5ef94508a2251324b78533dace47
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (FHD) (9df)",21:00 - PSV Eindhoven vs At. Madrid (M+ Liga de Campeones 4) (FHD) (9df)
 http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 4) (FHD) (83e)
@@ -371,8 +267,6 @@ http://127.0.0.1:6878/ace/getstream?id=71b6746904a54c0ab4766a88aa033aa391f11287
 http://127.0.0.1:6878/ace/getstream?id=60cf5cf14e0ac6eefaed53dc8bddd9c90e8855fd
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 6) (FHD) (c35)",21:00 - Borussia Dortmund vs Inter Milan (M+ Liga de Campeones 6) (FHD) (c35)
 http://127.0.0.1:6878/ace/getstream?id=c35597dd3dbd9f74d1b923df29e82fc4982c2a02
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Stuttgart vs Lille (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Stuttgart vs Lille (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Stuttgart vs Lille (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Stuttgart vs Lille (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Stuttgart vs Lille (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Stuttgart vs Lille (M+ Liga de Campeones 4) (FHD) (83e)
@@ -383,8 +277,6 @@ http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
 http://127.0.0.1:6878/ace/getstream?id=60484aaafddbf861a37db13ea37a220e32d9dded
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Stuttgart vs Lille (M+ Liga de Campeones 7) (FHD) (db6)",21:00 - Stuttgart vs Lille (M+ Liga de Campeones 7) (FHD) (db6)
 http://127.0.0.1:6878/ace/getstream?id=db6bc2e657fc351e8edbd8aedf91fbbf53e01dde
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 4) (FHD) (83e)
@@ -393,8 +285,6 @@ http://127.0.0.1:6878/ace/getstream?id=83ecdb4034be5ef94508a2251324b78533dace47
 http://127.0.0.1:6878/ace/getstream?id=9dfce681b6d86bbfa1231a423a940f0869278181
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 8) (FHD) (229)",21:00 - Lens vs Bodø/Glimt (M+ Liga de Campeones 8) (FHD) (229)
 http://127.0.0.1:6878/ace/getstream?id=2293c2daea2fd2e0a114c35ac6162a83b96c9335
-#EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - LASK Linz vs Fenerbahçe (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - LASK Linz vs Fenerbahçe (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - LASK Linz vs Fenerbahçe (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - LASK Linz vs Fenerbahçe (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="09/12/2026 | Champions League Fase Liga" tvg-name="21:00 - LASK Linz vs Fenerbahçe (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - LASK Linz vs Fenerbahçe (M+ Liga de Campeones 4) (FHD) (83e)
@@ -423,10 +313,10 @@ http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (046)",18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 5) (FHD) (e3d)",18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 5) (FHD) (e3d)
 http://127.0.0.1:6878/ace/getstream?id=e3daf2d8478bfee25f912be0d28d4a8c10100381
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 5) (FHD) (6a3)",18:45 - AZ Alkmaar vs Sturm Graz (M+ Liga de Campeones 5) (FHD) (6a3)
@@ -437,12 +327,10 @@ http://127.0.0.1:6878/ace/getstream?id=bd674c726c4bbf5e8a3c319a8e67d517b7b85cb2
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 4) (HD) (6ea)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 4) (FHD) (fe9)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 4) (FHD) (83e)",18:45 - Anderlecht vs Hoffenheim (M+ Liga de Campeones 4) (FHD) (83e)
@@ -455,26 +343,26 @@ http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
 http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (e88)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (a04)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (084)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (084)
 http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (a04)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones) (FHD) (a04)
+http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (HD) (21b)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (046)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - O. Marseille vs Celta (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (HD) (21b)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 6) (FHD) (71b)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 6) (FHD) (71b)
 http://127.0.0.1:6878/ace/getstream?id=71b6746904a54c0ab4766a88aa033aa391f11287
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 6) (FHD) (60c)",18:45 - Rennes vs GNK Dinamo Zagreb (M+ Liga de Campeones 6) (FHD) (60c)
@@ -485,30 +373,30 @@ http://127.0.0.1:6878/ace/getstream?id=c35597dd3dbd9f74d1b923df29e82fc4982c2a02
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 9) (FHD) (af9)",18:45 - Hapoel Beer Sheva vs Juventus (M+ Liga de Campeones 9) (FHD) (af9)
 http://127.0.0.1:6878/ace/getstream?id=af94c3b25bd2e4e5fa96e177c6a96bced83d225c
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (HD) (21b)",18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (046)",18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 8) (FHD) (229)",18:45 - AC Omonia vs Celtic FC (M+ Liga de Campeones 8) (FHD) (229)
 http://127.0.0.1:6878/ace/getstream?id=2293c2daea2fd2e0a114c35ac6162a83b96c9335
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (HD) (21b)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 7) (FHD) (604)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 7) (FHD) (604)
 http://127.0.0.1:6878/ace/getstream?id=60484aaafddbf861a37db13ea37a220e32d9dded
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 7) (FHD) (db6)",18:45 - Jagiellonia Bialystok vs Crystal Palace (M+ Liga de Campeones 7) (FHD) (db6)
@@ -517,10 +405,10 @@ http://127.0.0.1:6878/ace/getstream?id=db6bc2e657fc351e8edbd8aedf91fbbf53e01dde
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (046)",18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - FC Ararat-Armenia vs NEC Nijmegen (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 2) (HD) (08a)",18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 2) (HD) (08a)
 http://127.0.0.1:6878/ace/getstream?id=08a08761320d722f21f5cd9d43062805ea848be6
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 2) (FHD) (658)",18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 2) (FHD) (658)
@@ -531,74 +419,74 @@ http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Getafe vs Inter Club d'Escaldes (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (HD) (21b)",18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Freiburg vs Panathinaikos (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (HD) (21b)",18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Trabzonspor vs FKB Jablonec (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - København vs Lugano (M+ Liga de Campeones 3) (HD) (21b)",18:45 - København vs Lugano (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (046)",18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - København vs Lugano (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (HD) (21b)",18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Lincoln Red Imps vs FC Midtjylland (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (HD) (21b)",18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (046)",18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - KuPS vs CSKA Sofia (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (HD) (21b)",18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (046)",18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - SK Brann vs SC Braga (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (HD) (21b)",18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (046)",18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - Riga FC vs Atalanta (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (HD) (21b)",18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (046)",18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (53c)",18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (4a8)",18:45 - FC Iberia 1999 vs Crvena Zvezda (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Euroliga Liga Regular" tvg-name="18:45 - Fenerbahce Istanbul vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (09a)",18:45 - Fenerbahce Istanbul vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (09a)
 http://127.0.0.1:6878/ace/getstream?id=09a24da3f2c16bc553bc2a2b9bd00353b16eb989
 #EXTINF:-1 group-title="10/12/2026 | Euroliga Liga Regular" tvg-name="18:45 - Fenerbahce Istanbul vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (4c3)",18:45 - Fenerbahce Istanbul vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (4c3)
@@ -617,12 +505,10 @@ http://127.0.0.1:6878/ace/getstream?id=10517dc42d5b99eec2372ebb607df74244ed56f9
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 4) (HD) (6ea)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 4) (HD) (6ea)
-http://127.0.0.1:6878/ace/getstream?id=6ea6b7a3f7d55b68bc7249e06a9d1094eafaa9a5
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 4) (FHD) (fe9)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 4) (FHD) (fe9)
 http://127.0.0.1:6878/ace/getstream?id=fe9b12d7022f160b896872a86926224b0cdca2ec
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 4) (FHD) (83e)",21:00 - Bayer Leverkusen vs Besiktas (M+ Liga de Campeones 4) (FHD) (83e)
@@ -635,18 +521,18 @@ http://127.0.0.1:6878/ace/getstream?id=567cfd867ccb1f07fe8d65e415841e3b32180af5
 http://127.0.0.1:6878/ace/getstream?id=ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (e88)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e880ab7163b092526a6c85c578d04a5a66658b9e
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (a04)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (a04)
-http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (084)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (084)
 http://127.0.0.1:6878/ace/getstream?id=0841f581fedc91402372e3c9bd6479be38b82342
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (a04)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones) (FHD) (a04)
+http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Real Sociedad vs SCU Torreense (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 2) (HD) (08a)",21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 2) (HD) (08a)
 http://127.0.0.1:6878/ace/getstream?id=08a08761320d722f21f5cd9d43062805ea848be6
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 2) (FHD) (658)",21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 2) (FHD) (658)
@@ -657,28 +543,28 @@ http://127.0.0.1:6878/ace/getstream?id=898687650f0735e2cb74669f6fb499cd4b8b25b6
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (046)",21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - AC Milan vs Sunderland (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 8) (FHD) (229)",21:00 - Benfica vs OFI Creta (M+ Liga de Campeones 8) (FHD) (229)
 http://127.0.0.1:6878/ace/getstream?id=2293c2daea2fd2e0a114c35ac6162a83b96c9335
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (HD) (21b)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (046)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 5) (FHD) (e3d)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 5) (FHD) (e3d)
 http://127.0.0.1:6878/ace/getstream?id=e3daf2d8478bfee25f912be0d28d4a8c10100381
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 5) (FHD) (6a3)",21:00 - O. Lyonnais vs Saint-Gilloise (M+ Liga de Campeones 5) (FHD) (6a3)
@@ -689,20 +575,20 @@ http://127.0.0.1:6878/ace/getstream?id=bd674c726c4bbf5e8a3c319a8e67d517b7b85cb2
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 9) (FHD) (af9)",21:00 - Bournemouth vs Viktoria Plzen (M+ Liga de Campeones 9) (FHD) (af9)
 http://127.0.0.1:6878/ace/getstream?id=af94c3b25bd2e4e5fa96e177c6a96bced83d225c
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 6) (FHD) (71b)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 6) (FHD) (71b)
 http://127.0.0.1:6878/ace/getstream?id=71b6746904a54c0ab4766a88aa033aa391f11287
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 6) (FHD) (60c)",21:00 - Red Bull Salzburg vs Sparta Praha (M+ Liga de Campeones 6) (FHD) (60c)
@@ -713,26 +599,26 @@ http://127.0.0.1:6878/ace/getstream?id=c35597dd3dbd9f74d1b923df29e82fc4982c2a02
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Lech Poznan vs Ferencvaros (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (HD) (21b)",21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (046)",21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - NK Celje vs Olympiacos (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 7) (FHD) (604)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 7) (FHD) (604)
 http://127.0.0.1:6878/ace/getstream?id=60484aaafddbf861a37db13ea37a220e32d9dded
 #EXTINF:-1 group-title="10/12/2026 | Europa League Fase Liga" tvg-name="21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 7) (FHD) (db6)",21:00 - Levski Sofia vs Lillestrøm SK (M+ Liga de Campeones 7) (FHD) (db6)
@@ -741,66 +627,66 @@ http://127.0.0.1:6878/ace/getstream?id=db6bc2e657fc351e8edbd8aedf91fbbf53e01dde
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Brighton vs AS Monaco (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (HD) (21b)",21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (046)",21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - FC Thun vs Gent (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Hearts vs Borac Banja Luka (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Sint-Truiden VV vs Ajax (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Hajduk Split vs Nordsjælland (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (HD) (21b)",21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (046)",21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - AGF Aarhus vs Twente (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Mjällby AIF vs Pafos FC (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (HD) (21b)",21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (HD) (21b)
 http://127.0.0.1:6878/ace/getstream?id=21ba5e6ebbaf143331fbc7d5ec8296626c1d3f7d
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (046)",21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (046)
 http://127.0.0.1:6878/ace/getstream?id=0463c6bb51aba60f56ac2d1e5ae73da08874ffd7
-#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (4a8)
-http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (53c)",21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (53c)
 http://127.0.0.1:6878/ace/getstream?id=53c1336a95fc25289ecc027763509a9bc95f0d27
+#EXTINF:-1 group-title="10/12/2026 | Conference League Fase Liga" tvg-name="21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (4a8)",21:00 - Klubi Sportiv Egnatia vs Kauno Žalgiris (M+ Liga de Campeones 3) (FHD) (4a8)
+http://127.0.0.1:6878/ace/getstream?id=4a8c459ada61a43bd27832acb4167e3fd38d1744
 #EXTINF:-1 group-title="10/12/2026 | Liga Endesa Liga Regular" tvg-name="21:00 - UCAM Murcia CB vs Unicaja Málaga (M+ Vamos 2) (HD) (575)",21:00 - UCAM Murcia CB vs Unicaja Málaga (M+ Vamos 2) (HD) (575)
 http://127.0.0.1:6878/ace/getstream?id=57506bf315f1b138713ea72c2e97e62dd3bdbe1d
 #EXTINF:-1 group-title="10/12/2026 | Liga Endesa Liga Regular" tvg-name="21:00 - UCAM Murcia CB vs Unicaja Málaga (DAZN Baloncesto 2) (FHD) (c41)",21:00 - UCAM Murcia CB vs Unicaja Málaga (DAZN Baloncesto 2) (FHD) (c41)
