@@ -1,7 +1,7 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "QmYngiN36b41Yg5LJWNyNdY3RbSKDDz4rVsHaZwjTkcg5P",
-  "generado_utc": "2026-12-08T02:18:39+00:00",
+  "elcano_cid": "Qmd4YKYNoYVypKbgk1b6Cm6ZxNsdWPm9xwXKKZpsYf5q2o",
+  "generado_utc": "2026-12-08T15:41:23+00:00",
   "agenda": [
     {
       "fecha": "08/12/2026",
@@ -179,11 +179,15 @@
       "competicion": "Primera Federación Femenina",
       "partido": "Rodiles FS vs Alcorcón FS",
       "canales": [
-        "FutsalRFEF YouTube"
+        "FutsalRFEF YouTube",
+        "Teledeporte",
+        "RTVE Play"
       ],
       "local": "Rodiles FS",
       "visitante": "Alcorcón FS",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "08/12/2026",
@@ -234,11 +238,13 @@
       "competicion": "UEFA Youth League Fase Liga",
       "partido": "Villarreal Academy vs Sabah FK Academy",
       "canales": [
-        "Canal por confirmar"
+        "* SIN TV EN DIRECTO *"
       ],
       "local": "Villarreal Academy",
       "visitante": "Sabah FK Academy",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "* SIN TV EN DIRECTO *"
+      ]
     },
     {
       "fecha": "08/12/2026",
@@ -540,11 +546,13 @@
       "competicion": "FIFA Copa Mundial Futsal Fase de Clasificación",
       "partido": "Macedonia Norte vs España",
       "canales": [
-        "Canal por confirmar"
+        "* SIN TV EN DIRECTO *"
       ],
       "local": "Macedonia Norte",
       "visitante": "España",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "* SIN TV EN DIRECTO *"
+      ]
     },
     {
       "fecha": "08/12/2026",
@@ -580,18 +588,6 @@
       ],
       "local": "Al-Shorta SC",
       "visitante": "East Bengals",
-      "canales_equivalencia": []
-    },
-    {
-      "fecha": "08/12/2026",
-      "hora": "17:00",
-      "competicion": "Primera Federación Femenina",
-      "partido": "Roldán FSF vs Atlético Torcal FS",
-      "canales": [
-        "FutsalRFEF YouTube"
-      ],
-      "local": "Roldán FSF",
-      "visitante": "Atlético Torcal FS",
       "canales_equivalencia": []
     },
     {
@@ -763,11 +759,26 @@
       "partido": "Peristeri BC vs UCAM Murcia CB",
       "canales": [
         "DAZN (Ver en directo)",
+        "Teledeporte",
         "RTVE Play",
         "Popular TV Murcia"
       ],
       "local": "Peristeri BC",
       "visitante": "UCAM Murcia CB",
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
+    },
+    {
+      "fecha": "08/12/2026",
+      "hora": "18:30",
+      "competicion": "Primera Federación Femenina",
+      "partido": "Roldán FSF vs Atlético Torcal FS",
+      "canales": [
+        "FutsalRFEF YouTube"
+      ],
+      "local": "Roldán FSF",
+      "visitante": "Atlético Torcal FS",
       "canales_equivalencia": []
     },
     {
@@ -2756,6 +2767,21 @@
       ],
       "canales_equivalencia": [
         "M+ Deportes 2 (64)"
+      ]
+    },
+    {
+      "fecha": "10/12/2026",
+      "hora": "14:30",
+      "competicion": "FIFA Mundial Sub-17 Semifinales",
+      "partido": "España vs Senegal",
+      "canales": [
+        "Teledeporte",
+        "RTVE Play"
+      ],
+      "local": "España",
+      "visitante": "Senegal",
+      "canales_equivalencia": [
+        "Teledeporte"
       ]
     },
     {
