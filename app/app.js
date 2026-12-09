@@ -401,6 +401,15 @@ const ajustarCabecera = () => document.documentElement.style.setProperty("--alto
 window.addEventListener("resize", ajustarCabecera);
 ajustarCabecera();
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  // Si se instala una versión nueva de la app, recargar una vez para usarla.
+  const habiaControl = !!navigator.serviceWorker.controller;
+  let recargado = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (habiaControl && !recargado) { recargado = true; location.reload(); }
+  });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+    .then((reg) => reg.update()).catch(() => {});
+}
 history.replaceState(instantanea(), "");
 cargar();
