@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KirolEmanaldiak</title>
 <meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=7">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header>
   <h1 class="marca"><span class="rojo">Kirol</span>Emanaldiak</h1>
   <div class="barra">
     <input id="buscar" type="search" placeholder="Buscar…" autocomplete="off">
-    <button id="recargar" title="Recargar listas" aria-label="Recargar listas">↻</button>
+    <button id="recargar" title="Recargar listas" aria-label="Recargar listas"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
   </div>
 </header>
 <main id="lista" aria-live="polite"><p class="aviso">Cargando listas…</p></main>
 <p id="estado"></p>
 <nav class="tabs" role="tablist">
-  <button role="tab" data-tab="canales" aria-selected="false"><span class="ico">📺</span>Canales</button>
-  <button role="tab" data-tab="eventos" aria-selected="true"><span class="ico">🏆</span>Eventos</button>
+  <button role="tab" data-tab="canales" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/></svg>Canales</button>
+  <button role="tab" data-tab="eventos" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9.5 18h5"/></svg>Eventos</button>
 </nav>
 
 <div id="hoja" class="hoja" hidden>
@@ -38,6 +38,6 @@
     <ul id="opciones"></ul>
   </section>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
