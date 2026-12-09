@@ -102,6 +102,9 @@ EVENTS_M3U = os.getenv("EVENTS_M3U", "ezdakit_eventos.m3u")
 EQUIVALENCIAS_FILE = os.getenv("EQUIVALENCIAS_FILE", "equivalencias_canales.json")
 SCRAPER_LOG_FILE = os.getenv("SCRAPER_LOG_FILE", "scraper.log")        # control de ejecuciones
 SCRAPER_LOG_DAYS = int(os.getenv("SCRAPER_LOG_DAYS", "7"))             # días que se conservan
+# Si se indica, se escribe ahí un JSON con {"malo": bool, "resumen": str} sobre hashes.json,
+# que el workflow usa para abrir, comentar o cerrar un issue de aviso
+ELCANO_AVISO_FILE = os.getenv("ELCANO_AVISO_FILE", "")
 DEBUG_DIR = os.getenv("DEBUG_DIR", "debug")
 # Los eventos que empezaron hace más de estas horas se quitan de las listas
 EVENTOS_MARGEN_HORAS = float(os.getenv("EVENTOS_MARGEN_HORAS", "3"))
@@ -1314,6 +1317,8 @@ def ejecutar(errores):
                 "fallos": list(_FALLOS_ELCANO),
                 "combinado": combinado,
                 "utiles": contar_utiles(elcano, subcanales),
+                "utiles_descargado": (combinado or {}).get("utiles_nuevo") if combinado
+                else contar_utiles(elcano, subcanales),
             }
             if combinado and not combinado.get("caducada"):
                 CTRL["hashes"]["count"] = n_descargadas
@@ -1442,6 +1447,52 @@ def ejecutar(errores):
     })
 
 
+def evaluar_aviso_elcano(c):
+    """
+    Decide si el hashes.json de esta ejecución es vacío o erróneo, para avisar por issue.
+    Malo: no se obtuvo un JSON válido de ninguna fuente, o el descargado no tiene ninguna entrada
+    útil. Una lista corta pero con alguna entrada útil no se considera mala (puede ser legítima).
+    Devuelve (malo, resumen) o (None, motivo) si no hay datos para decidir.
+    """
+    if "descargado" not in c:
+        return None, "la fase de Elcano no llegó a ejecutarse"
+    if not c["descargado"]:
+        fallidas = _fmt_fuentes_fallidas(c.get("fallos")) or "sin detalle"
+        respaldo = ("se ha usado la copia del repositorio" if c.get("origen") != "ninguno"
+                    else "no hay copia en el repositorio")
+        return True, (f"No se pudo obtener un hashes.json válido de ninguna fuente; {respaldo}.\n\n"
+                      f"Fuentes fallidas: {fallidas}")
+    utiles = c.get("utiles_descargado")
+    if utiles == 0:
+        partes = [f"El hashes.json descargado (generated {c.get('fecha_json') or '?'}, origen {c.get('origen', '?')}) "
+                  f"trae {c.get('count') if c.get('count') is not None else '?'} entradas y ninguna casa con "
+                  "un canal de equivalencias_canales.json."]
+        comb = c.get("combinado") or {}
+        if comb and not comb.get("caducada"):
+            partes.append(f"Se ha mantenido la copia anterior (lista completa de {comb.get('generated_anterior') or '?'}): "
+                          f"quedan {comb.get('utiles_total')} entradas útiles.")
+        elif comb.get("caducada"):
+            partes.append(f"La copia anterior ({comb.get('generated_anterior') or '?'}) tiene más de "
+                          f"{ELCANO_COPIA_MAX_HORAS:g} h, así que se ha usado el JSON descargado y la lista "
+                          "de eventos se queda sin streams.")
+        else:
+            partes.append("No había una copia anterior mejor con la que combinar.")
+        return True, "\n\n".join(partes)
+    return False, (f"hashes.json correcto: generated {c.get('fecha_json') or '?'}, "
+                   f"{c.get('entradas')} entradas, {c.get('utiles')} útiles.")
+
+
+def escribir_aviso_elcano(c):
+    if not ELCANO_AVISO_FILE:
+        return
+    malo, resumen = evaluar_aviso_elcano(c)
+    if malo is None:
+        log(f"Aviso de Elcano: no se decide ({resumen})")
+        return
+    write_json(ELCANO_AVISO_FILE, {"malo": malo, "resumen": resumen})
+    log(f"Aviso de Elcano: {'MALO' if malo else 'bien'} → {ELCANO_AVISO_FILE}", "WARN" if malo else "INFO")
+
+
 def main():
     log("=== INICIO ===")
     CTRL["inicio_utc"] = datetime.now(timezone.utc)
@@ -1461,6 +1512,10 @@ def main():
         except Exception as e:  # noqa: BLE001
             log(f"No se pudo actualizar {SCRAPER_LOG_FILE}: {type(e).__name__}: {e}", "ERROR")
             log_excepcion()
+        try:
+            escribir_aviso_elcano(CTRL["hashes"])
+        except Exception as e:  # noqa: BLE001
+            log(f"No se pudo escribir el aviso de Elcano: {type(e).__name__}: {e}", "ERROR")
 
     log("=== FIN ===" + (" (con errores)" if errores else ""), "ERROR" if errores else "INFO")
     if errores:
