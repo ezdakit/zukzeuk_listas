@@ -1,0 +1,34 @@
+HTTP/2 200 
+date: Wed, 09 Dec 2026 22:19:06 GMT
+content-type: text/html; charset=utf-8
+access-control-allow-origin: *
+cache-control: private, s-maxage=0, proxy-revalidate
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+display: pub_site_to_orig_sol
+jd: s2N
+permissions-policy: accelerometer=(), camera=()
+referrer-policy: strict-origin
+response: 200
+server: cloudflare
+set-cookie: ASP.NET_SessionId=j2cw2shfbp1kneja3qr13u4u; path=/; HttpOnly; SameSite=Lax
+set-cookie: FTVCookieConsent2018=PENDING1; expires=Thu, 09-Dec-2027 22:19:05 GMT; path=/
+set-cookie: ezoictest=stable; Path=/; Domain=futbolenlatv.es; Expires=Wed, 09 Dec 2026 22:49:06 GMT; HttpOnly
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: Accept-Encoding,User-Agent
+x-aspnet-version: 4.0.30319
+x-aspnetmvc-version: 5.2
+x-content-type-options: nosniff
+x-ezoic-cdn: Miss
+x-frame-options: SAMEORIGIN
+x-iplb-instance: 56536
+x-iplb-request-id: 34CE4057:6F52_9750E76E:0050_6B19D3D9_2A33998:1263FE
+x-middleton-display: pub_site_to_orig_sol
+x-middleton-response: 200
+x-origin-cache-control: private
+x-sol: pub_site
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Ql%2BHs6i1WdW4NmlSPwmL2Rcl0Y72K94TTY4mkYGqiCbCHoq0M%2FEspFBQljAZuW9SiEJz4YHwe1afZJ6Gi54qOBICFWjIj3Ccrf0fCu%2FGHu8e6q2b4ew9GwBTbWEj%2FoeGRs3x251Q"}]}
+cf-ray: a67763adafcbb02e-BNA
+alt-svc: h3=":443"; ma=86400
+
