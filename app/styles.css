@@ -54,6 +54,7 @@ h3.comp { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--su
 .etq.en-juego { background: var(--acento); color: #fff; }
 .etq.pronto { border: 1px solid var(--acento); color: var(--vivo); }
 .etq.terminado { background: var(--linea); color: var(--suave); }
+.etq.marcador { font-size: 11px; font-variant-numeric: tabular-nums; }
 
 .hoja { position: fixed; inset: 0; z-index: 10; }
 .fondo { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
@@ -114,6 +115,7 @@ html.tv { font-size: 1.9vw; }
 .tv .titulo { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
 .tv .det, .tv .num { font-size: .8rem; }
 .tv .etq { font-size: .6rem; margin-left: .5rem; padding: .1rem .45rem; border-radius: .3rem; vertical-align: .15rem; }
+.tv .etq.marcador { font-size: .7rem; }
 .tv h2.fecha { margin: 0 -5vw; padding: .8rem 5vw .4rem; font-size: .9rem; }
 .tv h3.seccion { margin: 1rem 0 .4rem; font-size: .75rem; }
 .tv h2.nivel { margin: .3rem 0 .5rem; font-size: 1.3rem; }

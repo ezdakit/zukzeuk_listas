@@ -78,6 +78,20 @@ Se usa en la fase 2 (`fetch_equivalencias`) y en el cruce de la fase 4 (`cruzar_
 Las peticiones HTTP del script llevan un User-Agent de Chrome en Windows (`HTTP_HEADERS`).
 Si cambia el HTML de la página, la fase 3 extrae 0 eventos y lo avisa en el log.
 
+## 3b. Marcadores en directo (app, ESPN)
+
+Los pide la app desde el navegador (`app/marcador.js`), no el script. Es el marcador público de ESPN,
+sin clave y sin API oficial: si deja de responder, la app sigue con las etiquetas calculadas por la hora.
+
+| URL | Uso |
+|---|---|
+| https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=AAAAMMDD | Fútbol de todas las competiciones que cubre ESPN: marcador, minuto, descanso, final |
+| https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=AAAAMMDD | NBA |
+
+El día va en hora de Nueva York y no admite rangos. Cada partido se empareja con los de la lista por
+hora de inicio (±25 min) y nombres de equipo (`ALIAS` para los que cambian entre castellano e inglés).
+ESPN responde 403 a navegadores "HeadlessChrome" (pruebas automáticas); a un navegador normal, no.
+
 ## 4. Guías de programación (EPG) en las listas M3U
 
 No las descarga el script: se escriben en la cabecera `#EXTM3U url-tvg="..."` de las listas para que
