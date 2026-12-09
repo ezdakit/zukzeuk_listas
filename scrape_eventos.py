@@ -86,6 +86,9 @@ DIRECT_URL_TIMEOUT = int(os.getenv("DIRECT_URL_TIMEOUT", "20"))       # cada URL
 ELCANO_MAX_SECONDS = int(os.getenv("ELCANO_MAX_SECONDS", "300"))      # tope global de la fase 1
 # Cuando una clave IPNS ya ha dado hashes.json, cuánto se espera a la otra para quedarse con el más reciente
 ELCANO_ESPERA_OTRA_CLAVE = int(os.getenv("ELCANO_ESPERA_OTRA_CLAVE", "20"))
+# Si el hashes.json descargado trae menos de esta fracción de las entradas de la copia anterior,
+# se considera incompleto: se mantiene la copia anterior y se le añaden las entradas nuevas
+ELCANO_MIN_FRACCION = float(os.getenv("ELCANO_MIN_FRACCION", "0.5"))
 
 # --- Ficheros ---
 OUTPUT_FILE = os.getenv("OUTPUT_FILE", "eventos.json")
@@ -1078,6 +1081,18 @@ def _fmt_fichero_remoto(titulo, c, es_hashes):
     elif c.get("claves") is not None:
         out.append(f"  Canales (claves): {c['claves']} · subcanales: {c.get('subcanales', 0)}")
 
+    comb = c.get("combinado") if es_hashes else None
+    if comb:
+        out.append(
+            f"  Incompleto:       el JSON descargado trae {comb['nuevo']} entradas, menos de la mitad que la "
+            f"copia anterior ({comb['anterior']}, generated {comb.get('generated_anterior') or '?'})"
+        )
+        out.append(
+            f"  Combinado:        se mantiene la copia anterior · {comb['ya_estaban']} ya estaban (actualizadas) "
+            f"· {comb['anadidas']} añadidas"
+            + (f" · {comb['descartadas']} repetidas descartadas" if comb.get("descartadas") else "")
+        )
+
     fallidas = _fmt_fuentes_fallidas(c.get("fallos"))
     if fallidas:
         out.append(f"  Fuentes fallidas: {fallidas}")
@@ -1173,6 +1188,58 @@ def _cargar_copia_elcano():
         return None
 
 
+def _combinar_si_incompleto(nuevo):
+    """
+    Si el hashes.json descargado trae menos de ELCANO_MIN_FRACCION de las entradas de la copia
+    anterior, se toma la copia anterior como base: las entradas nuevas cuyo hash ya está en ella
+    la actualizan y las que no están se añaden. Devuelve (datos, info) con info=None si no se combina.
+    """
+    try:
+        with open(ELCANO_FILE, "rb") as f:
+            anterior = _validate_elcano(f.read())
+    except Exception:  # noqa: BLE001
+        return nuevo, None
+    n_nuevo, n_anterior = len(nuevo["hashes"]), len(anterior["hashes"])
+    if n_nuevo >= n_anterior * ELCANO_MIN_FRACCION:
+        return nuevo, None
+
+    def clave(it):
+        h = (it.get("hash") or "").strip().lower() if isinstance(it, dict) else ""
+        return h if HASH_RE.match(h) else ""
+
+    # Un hash solo aparece una vez: se descartan las entradas sin hash válido y las repetidas
+    # (dentro de la copia anterior, dentro de la nueva o entre ambas). El título no sirve de
+    # clave porque Elcano repite títulos con hashes distintos.
+    por_hash, descartadas = {}, 0
+    for it in anterior["hashes"]:
+        k = clave(it)
+        if not k or k in por_hash:
+            descartadas += 1
+            continue
+        por_hash[k] = it
+    hashes_anteriores = set(por_hash)
+    ya_estaban, anadidas, vistos_nuevo = 0, 0, set()
+    for it in nuevo["hashes"]:
+        k = clave(it)
+        if not k or k in vistos_nuevo:
+            descartadas += 1
+            continue
+        vistos_nuevo.add(k)
+        if k in hashes_anteriores:
+            ya_estaban += 1  # se actualiza con los datos nuevos, en la misma posición
+        else:
+            anadidas += 1
+        por_hash[k] = it
+    combinadas = list(por_hash.values())
+    datos = dict(nuevo, hashes=combinadas, count=len(combinadas))
+    info = {"nuevo": n_nuevo, "anterior": n_anterior, "ya_estaban": ya_estaban, "anadidas": anadidas,
+            "descartadas": descartadas, "generated_anterior": anterior.get("generated")}
+    log(f"AVISO: hashes.json descargado incompleto ({n_nuevo} entradas frente a {n_anterior} de la copia "
+        f"anterior); se mantiene la copia anterior: {ya_estaban} entradas ya estaban (actualizadas), "
+        f"{anadidas} añadidas, {descartadas} repetidas o sin hash válido descartadas · total {len(combinadas)}", "WARN")
+    return datos, info
+
+
 def ejecutar(errores):
     log_entorno()
     tabla = []
@@ -1182,6 +1249,8 @@ def ejecutar(errores):
     with fase("1/4 Elcano (hashes.json)"):
         try:
             elcano, origen_elcano, elcano_cid = fetch_elcano()
+            n_descargadas = len(elcano["hashes"])
+            elcano, combinado = _combinar_si_incompleto(elcano)
             CTRL["hashes"] = {
                 "descargado": True,
                 "origen": origen_elcano + (f" · CID {elcano_cid}" if elcano_cid else ""),
@@ -1189,7 +1258,10 @@ def ejecutar(errores):
                 "entradas": len(elcano["hashes"]),
                 "count": elcano.get("count"),
                 "fallos": list(_FALLOS_ELCANO),
+                "combinado": combinado,
             }
+            if combinado:
+                CTRL["hashes"]["count"] = n_descargadas
         except Exception as e:  # noqa: BLE001
             log(f"ERROR con Elcano: {type(e).__name__}: {e}", "ERROR")
             log_excepcion()
