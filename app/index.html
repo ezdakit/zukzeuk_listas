@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zukzeuk Listas</title>
+<meta name="theme-color" content="#11151c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="eventos" aria-selected="true">Eventos</button>
+    <button role="tab" data-tab="canales" aria-selected="false">Canales</button>
+  </nav>
+  <div class="barra">
+    <input id="buscar" type="search" placeholder="Buscar…" autocomplete="off">
+    <button id="recargar" title="Recargar listas" aria-label="Recargar listas">↻</button>
+  </div>
+</header>
+<main id="lista" aria-live="polite"><p class="aviso">Cargando listas…</p></main>
+<p id="estado"></p>
+
+<div id="hoja" class="hoja" hidden>
+  <div class="fondo" data-cerrar></div>
+  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo">
+    <div class="cabecera">
+      <div>
+        <h2 id="hoja-titulo"></h2>
+        <p id="hoja-sub"></p>
+      </div>
+      <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    </div>
+    <ul id="opciones"></ul>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
