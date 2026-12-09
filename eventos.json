@@ -1,7 +1,7 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "QmSt4jZjNKG7HEWbBLpbxj4NtqT2T8hNEezgUBwka3MphM",
-  "generado_utc": "2026-12-09T10:35:06+00:00",
+  "elcano_cid": "QmPLJqXT3VhAun9gKvSTZzQMbHBVd9JfA47gihLUQx8dXD",
+  "generado_utc": "2026-12-09T13:05:08+00:00",
   "agenda": [
     {
       "fecha": "09/12/2026",
@@ -45,7 +45,7 @@
       "competicion": "UEFA Youth League Fase Liga",
       "partido": "Real Betis Academy vs Como 1907 Academy",
       "canales": [
-        "Canal por confirmar"
+        "Real Betis TV"
       ],
       "local": "Real Betis Academy",
       "visitante": "Como 1907 Academy",
@@ -266,7 +266,8 @@
       "competicion": "FIFA Copa Intercontinental 2ª Ronda",
       "partido": "Palmeiras vs Toluca",
       "canales": [
-        "Canal por confirmar"
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
       ],
       "local": "Palmeiras",
       "visitante": "Toluca",
@@ -1295,6 +1296,22 @@
     },
     {
       "fecha": "10/12/2026",
+      "hora": "13:00",
+      "competicion": "Master Final",
+      "partido": "1/4 Final Femenino Premier Padel Finals",
+      "canales": [
+        "Red Bull TV",
+        "M+ Vamos (11 y 50)",
+        "M+ #Vamos Bar (307)",
+        "M+ Deportes (63)"
+      ],
+      "canales_equivalencia": [
+        "M+ Vamos (11 y 50)",
+        "M+ Deportes (63)"
+      ]
+    },
+    {
+      "fecha": "10/12/2026",
       "hora": "14:00",
       "competicion": "FIFA Mundial Sub-17 Semifinales",
       "partido": "España vs Senegal",
@@ -1323,14 +1340,32 @@
     },
     {
       "fecha": "10/12/2026",
-      "hora": "15:00",
+      "hora": "14:30",
       "competicion": "Master Final",
       "partido": "1/4 Final Masculino Premier Padel Finals",
       "canales": [
         "Red Bull TV",
-        "Movistar+"
+        "M+ Vamos (11 y 50)",
+        "M+ #Vamos Bar (307)",
+        "M+ Deportes (63)"
       ],
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "M+ Vamos (11 y 50)",
+        "M+ Deportes (63)"
+      ]
+    },
+    {
+      "fecha": "10/12/2026",
+      "hora": "16:00",
+      "competicion": "Master Final",
+      "partido": "1/4 Final Femenino Premier Padel Finals",
+      "canales": [
+        "Red Bull TV",
+        "M+ Deportes (63)"
+      ],
+      "canales_equivalencia": [
+        "M+ Deportes (63)"
+      ]
     },
     {
       "fecha": "10/12/2026",
@@ -1356,6 +1391,21 @@
       "visitante": "FCU Craiova 1948",
       "canales_equivalencia": [
         "M+ Liga de Campeones 2 (M61 O117)"
+      ]
+    },
+    {
+      "fecha": "10/12/2026",
+      "hora": "17:30",
+      "competicion": "Master Final",
+      "partido": "1/4 Final Masculino Premier Padel Finals",
+      "canales": [
+        "Red Bull TV",
+        "M+ Deportes (63)",
+        "Esport3 (Cataluña)"
+      ],
+      "canales_equivalencia": [
+        "M+ Deportes (63)",
+        "Esport3 (Cataluña)"
       ]
     },
     {
@@ -1693,6 +1743,18 @@
     },
     {
       "fecha": "10/12/2026",
+      "hora": "19:30",
+      "competicion": "Título Commonwealth Peso Pesado",
+      "partido": "J. Tshikeva vs J. Huni",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "J. Tshikeva",
+      "visitante": "J. Huni",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "10/12/2026",
       "hora": "19:45",
       "competicion": "Euroliga Liga Regular",
       "partido": "Hapoel Tel Aviv BC vs ASVEL Lyon-Villeurbanne",
@@ -1704,18 +1766,6 @@
       "canales_equivalencia": [
         "M+ Baloncesto 5 (M196)"
       ]
-    },
-    {
-      "fecha": "10/12/2026",
-      "hora": "20:00",
-      "competicion": "Título Commonwealth Peso Pesado",
-      "partido": "J. Tshikeva vs J. Huni",
-      "canales": [
-        "DAZN (Ver en directo)"
-      ],
-      "local": "J. Tshikeva",
-      "visitante": "J. Huni",
-      "canales_equivalencia": []
     },
     {
       "fecha": "10/12/2026",
@@ -2301,11 +2351,14 @@
       "competicion": "Título Internacional Peso Ligero",
       "partido": "C. Diaz vs A. Chaves",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "DAZN 3 (M196)"
       ],
       "local": "C. Diaz",
       "visitante": "A. Chaves",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "DAZN 3 (M196)"
+      ]
     },
     {
       "fecha": "11/12/2026",
@@ -2327,11 +2380,14 @@
       "competicion": "NFL Liga Regular",
       "partido": "New England Patriots vs Minnesota Vikings",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "DAZN 2 (M73)"
       ],
       "local": "New England Patriots",
       "visitante": "Minnesota Vikings",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "DAZN 2 (M73)"
+      ]
     },
     {
       "fecha": "11/12/2026",
@@ -2525,6 +2581,22 @@
     },
     {
       "fecha": "11/12/2026",
+      "hora": "13:00",
+      "competicion": "Master Final",
+      "partido": "1/4 Final Femenino Premier Padel Finals",
+      "canales": [
+        "Red Bull TV",
+        "M+ Vamos (11 y 50)",
+        "M+ #Vamos Bar (307)",
+        "M+ Deportes (63)"
+      ],
+      "canales_equivalencia": [
+        "M+ Vamos (11 y 50)",
+        "M+ Deportes (63)"
+      ]
+    },
+    {
+      "fecha": "11/12/2026",
       "hora": "14:00",
       "competicion": "Next Gen ATP Finals",
       "partido": "Round Robin",
@@ -2538,14 +2610,19 @@
     },
     {
       "fecha": "11/12/2026",
-      "hora": "15:00",
+      "hora": "14:30",
       "competicion": "Master Final",
-      "partido": "Semifinal Masculina Premier Padel Finals",
+      "partido": "1/4 Final Masculino Premier Padel Finals",
       "canales": [
         "Red Bull TV",
-        "Movistar+"
+        "M+ Vamos (11 y 50)",
+        "M+ #Vamos Bar (307)",
+        "M+ Deportes (63)"
       ],
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "M+ Vamos (11 y 50)",
+        "M+ Deportes (63)"
+      ]
     },
     {
       "fecha": "11/12/2026",
@@ -2566,10 +2643,25 @@
     {
       "fecha": "11/12/2026",
       "hora": "16:00",
+      "competicion": "Master Final",
+      "partido": "1/4 Final Femenino Premier Padel Finals",
+      "canales": [
+        "Red Bull TV",
+        "M+ Deportes (63)"
+      ],
+      "canales_equivalencia": [
+        "M+ Deportes (63)"
+      ]
+    },
+    {
+      "fecha": "11/12/2026",
+      "hora": "16:00",
       "competicion": "Liga U Primera Fase",
       "partido": "Kids&Us Manresa B vs UCAM Murcia CB B",
       "canales": [
-        "Liga U YouTube"
+        "Liga U YouTube",
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
       ],
       "local": "Kids&Us Manresa B",
       "visitante": "UCAM Murcia CB B",
@@ -2581,11 +2673,18 @@
       "competicion": "Liga U Primera Fase",
       "partido": "Barça Basket B vs Real Madrid B Baloncesto",
       "canales": [
-        "Liga U YouTube"
+        "Liga U YouTube",
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)",
+        "DAZN Baloncesto 3 (M76 O128)",
+        "Esport3 (Cataluña)"
       ],
       "local": "Barça Basket B",
       "visitante": "Real Madrid B Baloncesto",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "DAZN Baloncesto 3 (M76 O128)",
+        "Esport3 (Cataluña)"
+      ]
     },
     {
       "fecha": "11/12/2026",
@@ -2612,6 +2711,20 @@
       ],
       "canales_equivalencia": [
         "Teledeporte"
+      ]
+    },
+    {
+      "fecha": "11/12/2026",
+      "hora": "17:30",
+      "competicion": "Master Final",
+      "partido": "1/4 Final Masculino Premier Padel Finals",
+      "canales": [
+        "Red Bull TV",
+        "M+ Deportes (63)",
+        "Esport3 Web"
+      ],
+      "canales_equivalencia": [
+        "M+ Deportes (63)"
       ]
     },
     {
@@ -2721,6 +2834,23 @@
     },
     {
       "fecha": "11/12/2026",
+      "hora": "19:00",
+      "competicion": "Liga ASOBAL",
+      "partido": "Recoletas At. Valladolid vs Ademar León",
+      "canales": [
+        "ASOBAL TV",
+        "HBO MAX",
+        "DAZN (Ver en directo)",
+        "Eurosport 2"
+      ],
+      "local": "Recoletas At. Valladolid",
+      "visitante": "Ademar León",
+      "canales_equivalencia": [
+        "Eurosport 2"
+      ]
+    },
+    {
+      "fecha": "11/12/2026",
       "hora": "19:30",
       "competicion": "Admiral Bundesliga",
       "partido": "Austria Lustenau vs TSV Hartberg",
@@ -2737,7 +2867,9 @@
       "competicion": "Liga U Primera Fase",
       "partido": "Unicaja Málaga B vs Joventut Badalona B",
       "canales": [
-        "Liga U YouTube"
+        "Liga U YouTube",
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
       ],
       "local": "Unicaja Málaga B",
       "visitante": "Joventut Badalona B",
@@ -2749,11 +2881,14 @@
       "competicion": "Liga Endesa Liga Regular",
       "partido": "Basquet Girona vs San Pablo Burgos",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "DAZN Baloncesto (M74 O126)"
       ],
       "local": "Basquet Girona",
       "visitante": "San Pablo Burgos",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "DAZN Baloncesto (M74 O126)"
+      ]
     },
     {
       "fecha": "11/12/2026",
@@ -2806,7 +2941,9 @@
       "competicion": "Liga U Primera Fase",
       "partido": "Amara Lleida vs Monbus Obradoiro B",
       "canales": [
-        "Liga U YouTube"
+        "Liga U YouTube",
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
       ],
       "local": "Amara Lleida",
       "visitante": "Monbus Obradoiro B",
@@ -2848,8 +2985,7 @@
       "partido": "BC Partizan Beograd vs Barça Basket",
       "canales": [
         "Movistar Plus+ (M8)",
-        "M+ Baloncesto (M66)",
-        "M+ #Vamos Bar (307)"
+        "M+ Baloncesto (M66)"
       ],
       "local": "BC Partizan Beograd",
       "visitante": "Barça Basket",
@@ -2919,11 +3055,14 @@
       "competicion": "Liga Endesa Liga Regular",
       "partido": "La Laguna Tenerife vs Kids&Us Manresa",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "DAZN Baloncesto 2 (M75 O127)"
       ],
       "local": "La Laguna Tenerife",
       "visitante": "Kids&Us Manresa",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "DAZN Baloncesto 2 (M75 O127)"
+      ]
     },
     {
       "fecha": "11/12/2026",
