@@ -21,7 +21,7 @@ jobs:
           grep -oiE "[\"'][^\"']*(api|signalr|hub|live|directo|marcador|resultado|socket|json|ajax)[^\"']*[\"']" out/js_*.js out/deporte.html | sort -u | head -500 > out/candidatos.txt || true
       - name: Navegador
         run: |
-          npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          true
           if [ -f sondeo/extra.sh ]; then bash sondeo/extra.sh || true; fi
       - name: Subir resultado a la rama
         run: |
