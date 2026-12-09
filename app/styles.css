@@ -19,14 +19,15 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
   padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
 .tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
   padding: 6px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--suave); }
-.tabs .ico { font-size: 20px; filter: grayscale(1); opacity: .6; }
+.tabs .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
 .tabs button[aria-selected="true"] { color: var(--acento); }
-.tabs button[aria-selected="true"] .ico { filter: none; opacity: 1; }
 .barra { display: flex; gap: 8px; margin-top: 8px; }
 #buscar:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
 #buscar { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linea);
   background: var(--tarjeta); color: var(--texto); font: inherit; }
-#recargar { width: 44px; border-radius: 10px; background: var(--tarjeta); font-size: 20px; }
+#recargar { width: 44px; border-radius: 10px; background: var(--tarjeta); display: grid; place-items: center; }
+.ico-btn { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #recargar.girando { animation: gira 0.8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 
