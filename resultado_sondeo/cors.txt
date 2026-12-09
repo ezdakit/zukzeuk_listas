@@ -1,9 +1,0 @@
-nada: 200
-UA headless: 403
-UA chrome: 200
-UA chrome + origin github: 200
-UA chrome + sec-fetch: 200
-UA chrome + sec-ch-ua: 200
-UA headless + sec-ch-ua headless: 403
-curl UA + origin localhost: 200
-curl UA + referer: 200

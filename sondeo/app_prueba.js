@@ -1,20 +1,27 @@
-// Abre la app servida en local y lista las etiquetas de marcador que pinta.
+// Abre la app servida en local, con las respuestas de ESPN sustituidas por una copia
+// guardada del 9/12/2026, y la hora del navegador fijada a las 22:50 de ese día.
 const { chromium } = require('playwright');
+const fs = require('fs');
+const futbol = fs.readFileSync('sondeo/espn_9dic.json', 'utf8');
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ locale: 'es-ES', timezoneId: 'Europe/Madrid', viewport: { width: 420, height: 900 }, deviceScaleFactor: 1 });
-  const espn = [];
-  p.on('response', r => { if (r.url().includes('espn.com')) espn.push(r.status() + ' ' + r.url()); });
-  p.on('console', m => console.log('consola:', m.text()));
-  await p.goto('http://localhost:8000/app/?tv=0', { waitUntil: 'networkidle' });
-  await p.waitForTimeout(8000);
-  console.log('ESPN:', espn.join('\n'));
-  const etq = await p.$$eval('.fila', fs => fs.map(f => f.innerText.replace(/\s+/g, ' ')).filter(t => /FINAL|●|DESCANSO|EN JUEGO|TERMINADO/.test(t)));
-  console.log(etq.slice(0, 40).join('\n'));
-  await p.screenshot({ path: 'out/app.png' });
-  await p.goto('http://localhost:8000/app/?tv=1', { waitUntil: 'networkidle' });
-  await p.setViewportSize({ width: 1280, height: 720 });
-  await p.waitForTimeout(8000);
-  await p.screenshot({ path: 'out/app_tv.png' });
+  for (const [modo, vp] of [['0', { width: 420, height: 900 }], ['1', { width: 1280, height: 720 }]]) {
+    const ctx = await b.newContext({ locale: 'es-ES', timezoneId: 'Europe/Madrid', viewport: vp, deviceScaleFactor: 1, serviceWorkers: 'block' });
+    await ctx.route('https://site.api.espn.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' }, body: r.request().url().includes('soccer') ? futbol : '{"events":[]}' }));
+    const p = await ctx.newPage();
+    await p.clock.install({ time: new Date('2026-12-09T21:50:00Z') });
+    const pedidas = [];
+    p.on('request', (r) => { if (r.url().includes('espn')) pedidas.push(r.url()); });
+    p.on('pageerror', (e) => console.log('ERROR', e.message));
+    await p.goto('http://localhost:8000/app/?tv=' + modo, { waitUntil: 'networkidle' });
+    await p.clock.runFor(3000);
+    await p.waitForTimeout(2000);
+    console.log('== modo tv=' + modo, '\nPeticiones:', pedidas.join(' '));
+    const filas = await p.$$eval('.fila', (fs) => fs.map((f) => f.innerText.replace(/\s+/g, ' ')).filter((t) => /FINAL|●|DESCANSO|EN JUEGO/.test(t)));
+    console.log(filas.slice(0, 30).join('\n'));
+    await p.screenshot({ path: `out/app_tv${modo}.png` });
+    await ctx.close();
+  }
   await b.close();
 })();
