@@ -17,6 +17,16 @@ Se regeneran solas con GitHub Actions y se publican en la raíz del repositorio.
 Los enlaces apuntan a `http://127.0.0.1:6878/ace/getstream?id=<hash>`, así que hace falta
 el motor de Acestream funcionando en el mismo equipo que el reproductor.
 
+## App para el móvil
+
+En `app/` hay una web instalable (PWA) para navegar las listas, publicada con GitHub Pages en
+https://ezdakit.github.io/zukzeuk_listas/app/
+
+- **Eventos**: por fecha y competición, por hora. Al pulsar uno salen sus opciones, p. ej. `DAZN 1 (opción 1) FHD`.
+- **Canales**: lista alfabética de canales; al pulsar uno salen sus opciones igual.
+- Cada opción abre el enlace `acestream://<id>` en la app de Acestream.
+- Lee `ezdakit_eventos.m3u` y `ezdakit.m3u` de la propia web (si fallan, de raw.githubusercontent.com).
+
 ## Cómo funciona
 
 Todo está en `scrape_eventos.py`, que lanza el workflow `.github/workflows/scrape.yml`
