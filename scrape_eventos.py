@@ -89,6 +89,10 @@ ELCANO_ESPERA_OTRA_CLAVE = int(os.getenv("ELCANO_ESPERA_OTRA_CLAVE", "20"))
 # Si el hashes.json descargado trae menos de esta fracción de las entradas de la copia anterior,
 # se considera incompleto: se mantiene la copia anterior y se le añaden las entradas nuevas
 ELCANO_MIN_FRACCION = float(os.getenv("ELCANO_MIN_FRACCION", "0.5"))
+# Las entradas se cuentan como "útiles" si su título casa con algún canal de equivalencias_canales.json.
+# La copia anterior solo se usa como respaldo si su 'generated' tiene menos de estas horas
+# (en 24 h siguen valiendo ~87 % de los hashes de un canal; en 48 h, ~62 %)
+ELCANO_COPIA_MAX_HORAS = float(os.getenv("ELCANO_COPIA_MAX_HORAS", "24"))
 
 # --- Ficheros ---
 OUTPUT_FILE = os.getenv("OUTPUT_FILE", "eventos.json")
@@ -1081,17 +1085,24 @@ def _fmt_fichero_remoto(titulo, c, es_hashes):
     elif c.get("claves") is not None:
         out.append(f"  Canales (claves): {c['claves']} · subcanales: {c.get('subcanales', 0)}")
 
+    if es_hashes and c.get("utiles") is not None:
+        out.append(f"  Útiles:           {c['utiles']} (casan con algún canal de equivalencias)")
     comb = c.get("combinado") if es_hashes else None
     if comb:
-        out.append(
-            f"  Incompleto:       el JSON descargado trae {comb['nuevo']} entradas, menos de la mitad que la "
-            f"copia anterior ({comb['anterior']}, generated {comb.get('generated_anterior') or '?'})"
-        )
-        out.append(
-            f"  Combinado:        se mantiene la copia anterior · {comb['ya_estaban']} ya estaban (actualizadas) "
-            f"· {comb['anadidas']} añadidas"
-            + (f" · {comb['descartadas']} repetidas descartadas" if comb.get("descartadas") else "")
-        )
+        if comb.get("utiles_nuevo") is not None:
+            cuanto = f"{comb['utiles_nuevo']} entradas útiles, menos de la mitad que la copia anterior ({comb['utiles_anterior']}"
+        else:
+            cuanto = f"{comb['nuevo']} entradas, menos de la mitad que la copia anterior ({comb['anterior']}"
+        out.append(f"  Incompleto:       el JSON descargado trae {cuanto}, lista completa de {comb.get('generated_anterior') or '?'})")
+        if comb.get("caducada"):
+            out.append(f"  Sin combinar:     la copia anterior tiene más de {ELCANO_COPIA_MAX_HORAS:g} h; se usa el JSON descargado")
+        else:
+            out.append(
+                f"  Combinado:        se mantiene la copia anterior · {comb['ya_estaban']} ya estaban (actualizadas) "
+                f"· {comb['anadidas']} añadidas"
+                + (f" · {comb['descartadas']} repetidas descartadas" if comb.get("descartadas") else "")
+                + (f" · útiles tras combinar: {comb['utiles_total']}" if comb.get("utiles_total") is not None else "")
+            )
 
     fallidas = _fmt_fuentes_fallidas(c.get("fallos"))
     if fallidas:
@@ -1188,11 +1199,34 @@ def _cargar_copia_elcano():
         return None
 
 
-def _combinar_si_incompleto(nuevo):
+def _subcanales_locales():
+    """Nombres de subcanal de la copia local de equivalencias_canales.json, o None si no hay."""
+    try:
+        with open(EQUIVALENCIAS_FILE, encoding="utf-8") as f:
+            eq = validar_equivalencias(json.load(f))
+    except Exception as e:  # noqa: BLE001
+        log(f"No se pueden contar entradas útiles: sin copia válida de {EQUIVALENCIAS_FILE} ({type(e).__name__})", "WARN")
+        return None
+    return sorted({s for k, v in eq.items() for s in (v or [k])})
+
+
+def contar_utiles(elcano, subcanales):
+    """Entradas de Elcano cuyo título casa con algún subcanal; None si no hay equivalencias."""
+    if subcanales is None:
+        return None
+    return sum(
+        1 for it in elcano.get("hashes", [])
+        if isinstance(it, dict) and any(coincide_canal(it.get("title") or "", s) for s in subcanales)
+    )
+
+
+def _combinar_si_incompleto(nuevo, subcanales=None):
     """
-    Si el hashes.json descargado trae menos de ELCANO_MIN_FRACCION de las entradas de la copia
-    anterior, se toma la copia anterior como base: las entradas nuevas cuyo hash ya está en ella
-    la actualizan y las que no están se añaden. Devuelve (datos, info) con info=None si no se combina.
+    Si el hashes.json descargado trae menos de ELCANO_MIN_FRACCION de las entradas útiles de la
+    copia anterior (o de las totales si no hay equivalencias), y esa copia tiene menos de
+    ELCANO_COPIA_MAX_HORAS, se toma la copia anterior como base: las entradas nuevas cuyo hash ya
+    está en ella la actualizan y las que no están se añaden. Devuelve (datos, info) con info=None
+    si no se combina; info={"caducada": ...} si la copia era demasiado antigua para combinar.
     """
     try:
         with open(ELCANO_FILE, "rb") as f:
@@ -1200,8 +1234,25 @@ def _combinar_si_incompleto(nuevo):
     except Exception:  # noqa: BLE001
         return nuevo, None
     n_nuevo, n_anterior = len(nuevo["hashes"]), len(anterior["hashes"])
-    if n_nuevo >= n_anterior * ELCANO_MIN_FRACCION:
+    u_nuevo, u_anterior = contar_utiles(nuevo, subcanales), contar_utiles(anterior, subcanales)
+    if u_nuevo is not None:
+        incompleto = u_nuevo < u_anterior * ELCANO_MIN_FRACCION
+    else:
+        incompleto = n_nuevo < n_anterior * ELCANO_MIN_FRACCION
+    if not incompleto:
         return nuevo, None
+
+    # Tras una combinación, la copia guarda en 'respaldo_desde' la fecha de la lista completa de la
+    # que vienen sus hashes; la caducidad se cuenta desde ahí y no desde el último JSON incompleto
+    base_desde = anterior.get("respaldo_desde") or anterior.get("generated")
+    fecha_ant = _fecha_generated({"generated": base_desde})
+    edad = (datetime.now(timezone.utc) - fecha_ant).total_seconds() / 3600 if fecha_ant else None
+    if edad is None or edad > ELCANO_COPIA_MAX_HORAS:
+        log(f"AVISO: hashes.json descargado con pocas entradas útiles ({u_nuevo} frente a {u_anterior}), pero la "
+            f"copia anterior es de {base_desde or '?'} (más de {ELCANO_COPIA_MAX_HORAS:g} h): "
+            "se usa el JSON descargado tal cual", "WARN")
+        return nuevo, {"caducada": True, "nuevo": n_nuevo, "anterior": n_anterior, "utiles_nuevo": u_nuevo,
+                       "utiles_anterior": u_anterior, "generated_anterior": base_desde}
 
     def clave(it):
         h = (it.get("hash") or "").strip().lower() if isinstance(it, dict) else ""
@@ -1231,10 +1282,12 @@ def _combinar_si_incompleto(nuevo):
             anadidas += 1
         por_hash[k] = it
     combinadas = list(por_hash.values())
-    datos = dict(nuevo, hashes=combinadas, count=len(combinadas))
+    datos = dict(nuevo, hashes=combinadas, count=len(combinadas), respaldo_desde=base_desde)
     info = {"nuevo": n_nuevo, "anterior": n_anterior, "ya_estaban": ya_estaban, "anadidas": anadidas,
-            "descartadas": descartadas, "generated_anterior": anterior.get("generated")}
-    log(f"AVISO: hashes.json descargado incompleto ({n_nuevo} entradas frente a {n_anterior} de la copia "
+            "descartadas": descartadas, "utiles_nuevo": u_nuevo, "utiles_anterior": u_anterior,
+            "utiles_total": contar_utiles({"hashes": combinadas}, subcanales), "generated_anterior": base_desde}
+    log(f"AVISO: hashes.json descargado incompleto ({n_nuevo} entradas, {u_nuevo} útiles, frente a {n_anterior}, "
+        f"{u_anterior} útiles, de la copia "
         f"anterior); se mantiene la copia anterior: {ya_estaban} entradas ya estaban (actualizadas), "
         f"{anadidas} añadidas, {descartadas} repetidas o sin hash válido descartadas · total {len(combinadas)}", "WARN")
     return datos, info
@@ -1250,7 +1303,8 @@ def ejecutar(errores):
         try:
             elcano, origen_elcano, elcano_cid = fetch_elcano()
             n_descargadas = len(elcano["hashes"])
-            elcano, combinado = _combinar_si_incompleto(elcano)
+            subcanales = _subcanales_locales()
+            elcano, combinado = _combinar_si_incompleto(elcano, subcanales)
             CTRL["hashes"] = {
                 "descargado": True,
                 "origen": origen_elcano + (f" · CID {elcano_cid}" if elcano_cid else ""),
@@ -1259,8 +1313,9 @@ def ejecutar(errores):
                 "count": elcano.get("count"),
                 "fallos": list(_FALLOS_ELCANO),
                 "combinado": combinado,
+                "utiles": contar_utiles(elcano, subcanales),
             }
-            if combinado:
+            if combinado and not combinado.get("caducada"):
                 CTRL["hashes"]["count"] = n_descargadas
         except Exception as e:  # noqa: BLE001
             log(f"ERROR con Elcano: {type(e).__name__}: {e}", "ERROR")
