@@ -1090,6 +1090,7 @@ def _fmt_fichero_remoto(titulo, c, es_hashes):
         out.append(
             f"  Combinado:        se mantiene la copia anterior · {comb['ya_estaban']} ya estaban (actualizadas) "
             f"· {comb['anadidas']} añadidas"
+            + (f" · {comb['descartadas']} repetidas descartadas" if comb.get("descartadas") else "")
         )
 
     fallidas = _fmt_fuentes_fallidas(c.get("fallos"))
@@ -1203,26 +1204,39 @@ def _combinar_si_incompleto(nuevo):
         return nuevo, None
 
     def clave(it):
-        return (it.get("hash") or "").strip().lower() if isinstance(it, dict) else ""
+        h = (it.get("hash") or "").strip().lower() if isinstance(it, dict) else ""
+        return h if HASH_RE.match(h) else ""
 
-    combinadas = list(anterior["hashes"])
-    posicion = {clave(it): i for i, it in enumerate(combinadas) if clave(it)}
-    ya_estaban = anadidas = 0
+    # Un hash solo aparece una vez: se descartan las entradas sin hash válido y las repetidas
+    # (dentro de la copia anterior, dentro de la nueva o entre ambas). El título no sirve de
+    # clave porque Elcano repite títulos con hashes distintos.
+    por_hash, descartadas = {}, 0
+    for it in anterior["hashes"]:
+        k = clave(it)
+        if not k or k in por_hash:
+            descartadas += 1
+            continue
+        por_hash[k] = it
+    hashes_anteriores = set(por_hash)
+    ya_estaban, anadidas, vistos_nuevo = 0, 0, set()
     for it in nuevo["hashes"]:
         k = clave(it)
-        if k and k in posicion:
-            combinadas[posicion[k]] = it
-            ya_estaban += 1
+        if not k or k in vistos_nuevo:
+            descartadas += 1
+            continue
+        vistos_nuevo.add(k)
+        if k in hashes_anteriores:
+            ya_estaban += 1  # se actualiza con los datos nuevos, en la misma posición
         else:
-            posicion[k] = len(combinadas)
-            combinadas.append(it)
             anadidas += 1
+        por_hash[k] = it
+    combinadas = list(por_hash.values())
     datos = dict(nuevo, hashes=combinadas, count=len(combinadas))
     info = {"nuevo": n_nuevo, "anterior": n_anterior, "ya_estaban": ya_estaban, "anadidas": anadidas,
-            "generated_anterior": anterior.get("generated")}
+            "descartadas": descartadas, "generated_anterior": anterior.get("generated")}
     log(f"AVISO: hashes.json descargado incompleto ({n_nuevo} entradas frente a {n_anterior} de la copia "
         f"anterior); se mantiene la copia anterior: {ya_estaban} entradas ya estaban (actualizadas), "
-        f"{anadidas} añadidas · total {len(combinadas)}", "WARN")
+        f"{anadidas} añadidas, {descartadas} repetidas o sin hash válido descartadas · total {len(combinadas)}", "WARN")
     return datos, info
 
 
