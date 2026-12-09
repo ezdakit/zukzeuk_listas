@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # aviso por issue si hashes.json llega vacío o erróneo
 
 # Evita que dos ejecuciones simultáneas se pisen al hacer push
 concurrency:
@@ -114,6 +115,7 @@ jobs:
           # Las URLs directas del worker (una por clave IPNS) las construye el script solo.
           # Opcionales: ELCANO_DIRECT_BASES, ELCANO_FALLBACK_URLS, ELCANO_MAX_SECONDS, EQUIVALENCIAS_URLS
           DEBUG_DIR: debug
+          ELCANO_AVISO_FILE: ${{ runner.temp }}/elcano_aviso.json
         run: python scrape_eventos.py
 
       - name: Recopilar logs de depuración
@@ -163,6 +165,49 @@ jobs:
             exit 1
           fi
           log "Subida completada"
+
+      # Un issue abierto (con su correo de GitHub) mientras hashes.json llegue vacío o erróneo:
+      # se abre la primera vez, se comenta en las siguientes y se cierra cuando vuelve a llegar bien
+      - name: Avisar por issue si hashes.json llega vacío o erróneo
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AVISO: ${{ runner.temp }}/elcano_aviso.json
+          ETIQUETA: elcano-hashes-malo
+          ASIGNADO: ${{ github.repository_owner }}
+        run: |
+          if [ ! -f "$AVISO" ]; then
+            echo "El script no ha dejado aviso de Elcano; no se toca ningún issue"
+            exit 0
+          fi
+          malo=$(jq -r '.malo' "$AVISO")
+          resumen=$(jq -r '.resumen' "$AVISO")
+          ejecucion="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          ahora="$(TZ=Europe/Madrid date +'%d/%m/%Y %H:%M') (Madrid)"
+          num=$(gh issue list --label "$ETIQUETA" --state open --json number -q '.[0].number' 2>/dev/null || true)
+
+          if [ "$malo" = "true" ]; then
+            cuerpo=$(printf '%s\n\n%s\n\nEjecución: %s' "**$ahora**" "$resumen" "$ejecucion")
+            if [ -n "$num" ]; then
+              echo "Sigue el problema: comentario en el issue #$num"
+              gh issue comment "$num" --body "$cuerpo"
+            else
+              gh label create "$ETIQUETA" --color B60205 --force \
+                --description "hashes.json de Elcano vacío o erróneo (lo abre y cierra el workflow)"
+              cuerpo="$cuerpo"$(printf '\n\n---\nEste issue lo abre el workflow. Se comentará en cada ejecución mientras siga el problema y se cerrará solo cuando vuelva a llegar un hashes.json bueno.')
+              gh issue create --title "Elcano: hashes.json vacío o erróneo" --label "$ETIQUETA" \
+                --assignee "$ASIGNADO" --body "$cuerpo" \
+                || gh issue create --title "Elcano: hashes.json vacío o erróneo" --label "$ETIQUETA" --body "$cuerpo"
+            fi
+            echo "::warning::hashes.json vacío o erróneo (ver issue)"
+          elif [ -n "$num" ]; then
+            echo "hashes.json vuelve a estar bien: se cierra el issue #$num"
+            gh issue close "$num" --comment "$(printf '%s\n\n%s\n\nEjecución: %s' "**$ahora** · Resuelto" "$resumen" "$ejecucion")"
+          else
+            echo "hashes.json correcto y sin issue abierto"
+          fi
 
       # Solo si algo falla: capturas/HTML del script y log de IPFS
       - name: Subir logs de depuración si falla
