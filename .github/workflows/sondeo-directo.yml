@@ -22,7 +22,7 @@ jobs:
       - name: Navegador
         run: |
           npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
-          node sondeo/captura.js || true
+          true
           if [ -f sondeo/extra.sh ]; then bash sondeo/extra.sh || true; fi
       - name: Subir resultado a la rama
         run: |
