@@ -93,7 +93,11 @@ html.tv { font-size: 1.9vw; }
 .tv .tabs button { flex: 0 0 auto; flex-direction: row; gap: .5rem; font-size: 1rem;
   padding: .5rem 1.1rem; border-radius: .6rem; }
 .tv .tabs .ico { width: 1.3rem; height: 1.3rem; }
+.tv .tabs button { position: relative; }
+/* Pestaña activa: texto blanco y raya roja debajo, también cuando el foco está en la lista */
 .tv .tabs button[aria-selected="true"] { color: var(--texto); background: var(--tarjeta); }
+.tv .tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 18%; right: 18%;
+  bottom: -.45rem; height: .22rem; border-radius: .11rem; background: var(--acento); }
 .tv .barra { margin: 0; }
 .tv #buscar { display: none; }
 .tv #recargar { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
