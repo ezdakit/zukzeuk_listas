@@ -25,6 +25,8 @@ public class Principal extends Activity {
 
     private WebView web;
     private boolean limpiarHistorial;
+    private static final long SALIR_MS = 2000;
+    private long ultimoAtras;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable reintentar = new Runnable() {
         @Override public void run() { cargarInicio(); }
@@ -107,12 +109,18 @@ public class Principal extends Activity {
         return true;
     }
 
-    /** Atrás del mando: vuelve un paso en la web y, en la primera pantalla, sale. */
+    /**
+     * Atrás del mando: vuelve un paso en la web. En la primera pantalla avisa y,
+     * si se pulsa otra vez en 2 segundos, cierra la app.
+     */
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web.canGoBack()) { web.goBack(); return; }
+        long ahora = System.currentTimeMillis();
+        if (ahora - ultimoAtras < SALIR_MS) { finish(); return; }
+        ultimoAtras = ahora;
+        Toast.makeText(this, "Pulsa Atrás otra vez para salir", Toast.LENGTH_SHORT).show();
     }
 
     @Override protected void onResume() { super.onResume(); web.onResume(); }
