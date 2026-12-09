@@ -7,10 +7,13 @@ const FUENTES = {
   canales: ["../ezdakit.m3u", "https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/ezdakit.m3u"],
 };
 const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
-const DURACION_DIRECTO_MS = 2.5 * 3600 * 1000;
+// Etiquetas de los eventos: "empieza pronto" en los 30 min antes de la hora,
+// "en juego" durante las 2 h siguientes y "terminado" después.
+const PRONTO_MS = 30 * 60 * 1000;
+const DURACION_MS = 2 * 3600 * 1000;
 
 const $ = (s) => document.querySelector(s);
-const estado = { tab: "eventos", eventos: [], canales: [], filtro: "" };
+const estado = { tab: "eventos", comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
 
 // ---------------------------------------------------------------- utilidades
 function quitarAcentos(s) {
@@ -186,50 +189,124 @@ function etiquetaFecha(d) {
   return dif === 0 ? `Hoy · ${txt}` : dif === 1 ? `Mañana · ${txt}` : dif === -1 ? `Ayer · ${txt}` : cap;
 }
 
+// Navegación: cada pestaña tiene dos niveles. Eventos: competiciones -> eventos de una competición.
+// Canales: grupos -> canales de un grupo. Al pulsar un evento o canal se abre la hoja de opciones.
+function instantanea(hoja = false) {
+  return { tab: estado.tab, comp: estado.comp, grupo: estado.grupo, hoja };
+}
+function navegar(cambio) {
+  Object.assign(estado, cambio);
+  history.pushState(instantanea(), "");
+  window.scrollTo(0, 0);
+  pintar();
+}
+
+function situacion(ev, ahora) {
+  const dif = ahora - ev.inicio.getTime();
+  if (dif >= DURACION_MS) return "terminado";
+  if (dif >= 0) return "en-juego";
+  if (dif >= -PRONTO_MS) return "pronto";
+  return "";
+}
+const TEXTO_ETIQUETA = { "en-juego": "● EN JUEGO", terminado: "TERMINADO", pronto: "EMPIEZA PRONTO" };
+const etiqueta = (sit) => (sit ? el("span", { class: "etq " + sit }, TEXTO_ETIQUETA[sit]) : null);
+
+function filaEvento(ev, ahora, conCompeticion) {
+  const sit = situacion(ev, ahora);
+  const det = (conCompeticion ? ev.competicion + " · " : "") + ev.canales.join(" · ");
+  return el("button", { class: "fila" + (sit === "terminado" ? " pasado" : ""), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
+    el("span", { class: "hora" }, ev.hora),
+    el("span", { class: "info" },
+      el("span", { class: "titulo" }, ev.partido, etiqueta(sit)),
+      el("span", { class: "det" }, det)),
+    el("span", { class: "num" }, `${ev.opciones.length} ›`));
+}
+
+// Eventos agrupados por fecha, en orden de hora (ya vienen ordenados).
+function pintarEventosPorFecha(cont, eventos, conCompeticion) {
+  const ahora = Date.now();
+  let fecha = null;
+  for (const ev of eventos) {
+    if (ev.fecha !== fecha) {
+      fecha = ev.fecha;
+      cont.append(el("h2", { class: "fecha" }, etiquetaFecha(ev.inicio)));
+    }
+    cont.append(filaEvento(ev, ahora, conCompeticion));
+  }
+}
+
+function filaGrupo(nombre, det, n, vivo, onclick) {
+  return el("button", { class: "fila", onclick },
+    el("span", { class: "info" },
+      el("span", { class: "titulo" }, nombre, vivo ? etiqueta("en-juego") : null),
+      det ? el("span", { class: "det" }, det) : null),
+    el("span", { class: "num" }, `${n} ›`));
+}
+
+function cabeceraNivel(cont, texto) {
+  cont.append(el("button", { class: "volver", onclick: () => history.back() }, "‹ Volver"),
+    el("h2", { class: "nivel" }, texto));
+}
+
+const ordenEs = (a, b) => a.localeCompare(b, "es", { numeric: true, sensitivity: "base" });
+
 function pintar() {
   const cont = $("#lista");
   cont.replaceChildren();
   const f = quitarAcentos(estado.filtro.trim());
   const pasa = (x) => !f || f.split(/\s+/).every((p) => x.busqueda.includes(p));
+  const vacio = (hay) => cont.append(el("p", { class: "aviso" }, hay ? "Nada coincide con la búsqueda." : "Todavía no hay nada que mostrar."));
 
   if (estado.tab === "eventos") {
-    const lista = estado.eventos.filter(pasa);
-    if (!lista.length) return cont.append(el("p", { class: "aviso" }, estado.eventos.length ? "Nada coincide con la búsqueda." : "No hay eventos."));
+    if (estado.comp) {
+      cabeceraNivel(cont, estado.comp);
+      const lista = estado.eventos.filter((ev) => ev.competicion === estado.comp && pasa(ev));
+      return lista.length ? pintarEventosPorFecha(cont, lista, false) : vacio(true);
+    }
+    if (f) { // Buscando: eventos de todas las competiciones
+      const lista = estado.eventos.filter(pasa);
+      return lista.length ? pintarEventosPorFecha(cont, lista, true) : vacio(true);
+    }
+    if (!estado.eventos.length) return vacio(false);
     const ahora = Date.now();
-    // Agrupar por fecha y, dentro, por competición (en el orden de su primer evento).
-    const porFecha = new Map();
-    for (const ev of lista) {
-      if (!porFecha.has(ev.fecha)) porFecha.set(ev.fecha, new Map());
-      const comps = porFecha.get(ev.fecha);
+    const comps = new Map();
+    for (const ev of estado.eventos) {
       if (!comps.has(ev.competicion)) comps.set(ev.competicion, []);
       comps.get(ev.competicion).push(ev);
     }
-    for (const comps of porFecha.values()) {
-      const primero = comps.values().next().value[0];
-      cont.append(el("h2", { class: "fecha" }, etiquetaFecha(primero.inicio)));
-      for (const [comp, evs] of comps) {
-        cont.append(el("h3", { class: "comp" }, comp));
-        for (const ev of evs) {
-          const empezado = ev.inicio.getTime() <= ahora;
-          const enDirecto = empezado && ahora - ev.inicio.getTime() < DURACION_DIRECTO_MS;
-          cont.append(el("button", { class: "fila" + (empezado && !enDirecto ? " pasado" : ""), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
-            el("span", { class: "hora" }, ev.hora),
-            el("span", { class: "info" },
-              el("span", { class: "titulo" }, ev.partido, enDirecto ? el("span", { class: "vivo" }, "● EN DIRECTO") : null),
-              el("span", { class: "det" }, ev.canales.join(" · "))),
-            el("span", { class: "num" }, `${ev.opciones.length} ›`)));
-        }
-      }
+    for (const nombre of [...comps.keys()].sort(ordenEs)) {
+      const evs = comps.get(nombre);
+      const vivo = evs.some((ev) => situacion(ev, ahora) === "en-juego");
+      const proximo = evs.find((ev) => ev.inicio > ahora);
+      const det = `${evs.length} ${evs.length === 1 ? "evento" : "eventos"}` +
+        (proximo ? ` · próximo: ${etiquetaCorta(proximo.inicio)} ${proximo.hora}` : "");
+      cont.append(filaGrupo(nombre, det, evs.length, vivo, () => navegar({ comp: nombre })));
     }
   } else {
-    const lista = estado.canales.filter(pasa);
-    if (!lista.length) return cont.append(el("p", { class: "aviso" }, estado.canales.length ? "Nada coincide con la búsqueda." : "No hay canales."));
-    for (const c of lista) {
-      cont.append(el("button", { class: "fila", onclick: () => abrir(c.nombre, c.grupo, c.opciones) },
-        el("span", { class: "info" }, el("span", { class: "titulo" }, c.nombre), el("span", { class: "det" }, c.grupo)),
-        el("span", { class: "num" }, `${c.opciones.length} ›`)));
+    if (estado.grupo || f) {
+      if (estado.grupo) cabeceraNivel(cont, estado.grupo);
+      const lista = estado.canales.filter((c) => (!estado.grupo || c.grupo === estado.grupo) && pasa(c));
+      if (!lista.length) return vacio(true);
+      for (const c of lista) {
+        cont.append(filaGrupo(c.nombre, estado.grupo ? "" : c.grupo, c.opciones.length, false, () => abrir(c.nombre, c.grupo, c.opciones)));
+      }
+      return;
+    }
+    if (!estado.canales.length) return vacio(false);
+    const grupos = new Map();
+    for (const c of estado.canales) grupos.set(c.grupo, (grupos.get(c.grupo) || 0) + 1);
+    for (const nombre of [...grupos.keys()].sort(ordenEs)) {
+      const n = grupos.get(nombre);
+      cont.append(filaGrupo(nombre || "Sin grupo", `${n} ${n === 1 ? "canal" : "canales"}`, n, false, () => navegar({ grupo: nombre })));
     }
   }
+}
+
+function etiquetaCorta(d) {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const dia = new Date(d); dia.setHours(0, 0, 0, 0);
+  const dif = Math.round((dia - hoy) / 86400000);
+  return dif === 0 ? "hoy" : dif === 1 ? "mañana" : d.toLocaleDateString("es-ES", { day: "numeric", month: "numeric" });
 }
 
 function abrir(titulo, sub, opciones) {
@@ -240,22 +317,33 @@ function abrir(titulo, sub, opciones) {
       el("span", {}, `${o.canal} (opción ${o.numero})`),
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null))));
   $("#hoja").hidden = false;
-  history.pushState({ hoja: true }, "");
+  history.pushState(instantanea(true), "");
 }
-function cerrar() { if (!$("#hoja").hidden) { $("#hoja").hidden = true; } }
+
+function marcarPestana() {
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === estado.tab));
+}
 
 // ---------------------------------------------------------------- eventos de la página
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
-  estado.tab = b.dataset.tab;
-  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  window.scrollTo(0, 0);
-  pintar();
+  if (b.dataset.tab === estado.tab && !estado.comp && !estado.grupo) return;
+  // Pulsar una pestaña lleva siempre a su primera pantalla.
+  navegar({ tab: b.dataset.tab, comp: null, grupo: null });
+  marcarPestana();
 }));
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
 document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("click", () => history.back()));
-window.addEventListener("popstate", cerrar);
+window.addEventListener("popstate", (e) => {
+  const s = e.state || { tab: "eventos", comp: null, grupo: null, hoja: false };
+  $("#hoja").hidden = !s.hoja;
+  const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
+  Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
+  if (cambia) { marcarPestana(); pintar(); }
+});
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#hoja").hidden) history.back(); });
+// Las etiquetas cambian con la hora: se repinta cada minuto (sin tocar la hoja abierta).
+setInterval(() => { if (document.visibilityState === "visible") pintar(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pintar(); });
 
 // Ajusta la altura de la cabecera para los títulos de fecha fijos.
@@ -264,4 +352,5 @@ window.addEventListener("resize", ajustarCabecera);
 ajustarCabecera();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+history.replaceState(instantanea(), "");
 cargar();
