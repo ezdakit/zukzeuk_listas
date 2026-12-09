@@ -22,6 +22,7 @@ el motor de Acestream funcionando en el mismo equipo que el reproductor.
 En `app/` hay una web instalable (PWA) para navegar las listas, publicada con GitHub Pages en
 https://ezdakit.github.io/zukzeuk_listas/app/
 
+- Dos pestañas fijas abajo: Canales y Eventos.
 - **Eventos**: primero la lista de competiciones; al entrar en una, sus eventos por fecha y hora. Al pulsar un evento salen sus opciones, p. ej. `DAZN 1 (opción 1) FHD`.
 - **Canales**: primero los grupos de `ezdakit.m3u`; al entrar en uno, sus canales. Al pulsar un canal salen sus opciones igual.
 - El buscador busca en todo, sin tener que entrar antes en una competición o grupo.
