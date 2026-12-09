@@ -106,19 +106,18 @@ const Marcador = (() => {
     return { estado: m.estado, texto: m.texto, goles: m.estado === "pre" ? "" : goles };
   }
 
-  const aaaammdd = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  // ESPN agrupa los partidos por día de la hora de Nueva York y no admite rangos de fechas.
+  const diaNY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+  const aaaammdd = (t) => diaNY.format(new Date(t)).replace(/-/g, "");
 
   // Descarga los marcadores de los días que cubren los eventos dados.
   async function descargar(eventos) {
-    const ts = eventos.map((e) => e.inicio.getTime());
-    const desde = new Date(Math.min(...ts) - 86400000), hasta = new Date(Math.max(...ts));
-    const fechas = `${aaaammdd(desde)}-${aaaammdd(hasta)}`;
-    const res = await Promise.allSettled(DEPORTES.map((d) =>
-      fetch(`${BASE}${d}/scoreboard?dates=${fechas}&limit=500`, { cache: "no-store" })
-        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })));
-    const lista = res.filter((r) => r.status === "fulfilled").flatMap((r) => leerEventos(r.value));
-    if (!lista.length && res.every((r) => r.status === "rejected")) throw res[0].reason;
-    return lista;
+    const dias = [...new Set(eventos.map((e) => aaaammdd(e.inicio.getTime())))];
+    const urls = DEPORTES.flatMap((d) => dias.map((f) => `${BASE}${d}/scoreboard?dates=${f}&limit=300`));
+    const res = await Promise.allSettled(urls.map((u) =>
+      fetch(u, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+    if (res.every((r) => r.status === "rejected")) throw res[0].reason;
+    return res.filter((r) => r.status === "fulfilled").flatMap((r) => leerEventos(r.value));
   }
 
   return { descargar, emparejar, parecido, leerEventos, textoEstado };
