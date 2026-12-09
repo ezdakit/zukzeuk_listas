@@ -39,6 +39,11 @@ Nota: GitHub puede retrasar o saltarse ejecuciones programadas, así que además
 el workflow a mano (`workflow_dispatch`) todos los días a las 11:34 y las 16:34 (hora de Madrid)
 desde una tarea programada externa.
 
+## Fuentes externas
+
+Todas las URLs, claves IPNS, pasarelas y demás recursos externos que usan el script y el workflow
+están en [FUENTES.md](FUENTES.md).
+
 ## Configuración
 
 Se ajusta con variables de entorno (todas opcionales); la lista completa está en la cabecera
