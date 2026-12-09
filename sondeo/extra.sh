@@ -1,3 +1,5 @@
-UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-for d in 2026-12-08 2026-12-09; do curl -sSL -A "$UA" -X POST --data-urlencode "date=$d" https://www.futbolenlatv.es/resultados -o out/resultados_$d.html; done
-curl -sSL -A "$UA" -H "Accept-Language: es-ES,es;q=0.9" https://www.futbolenlatv.es/resultados -o out/resultados_es.html
+# Fuente alternativa: marcador de ESPN (sin clave). Mira CORS y contenido.
+for l in uefa.champions esp.1 all; do
+  curl -sS -H "Origin: https://ezdakit.github.io" -D out/espn_$l.headers "https://site.api.espn.com/apis/site/v2/sports/soccer/$l/scoreboard?dates=20261209" -o out/espn_$l.json
+done
+curl -sS -H "Origin: https://ezdakit.github.io" -D out/espn_nba.headers "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" -o out/espn_nba.json
