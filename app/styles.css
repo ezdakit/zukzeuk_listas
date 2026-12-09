@@ -10,8 +10,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
   padding: env(safe-area-inset-top) 12px 8px; border-bottom: 1px solid var(--linea); }
-.marca { margin: 0; padding-top: 12px; text-align: center; font-size: 20px; font-weight: 900;
-  letter-spacing: .08em; color: var(--acento); }
+.marca { margin: 0; padding-top: 12px; text-align: center; font-size: 22px; font-weight: 900;
+  letter-spacing: .02em; color: var(--texto); }
+.marca .rojo { color: var(--acento); }
 /* Pestañas fijas en la parte inferior */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
   background: var(--fondo); border-top: 1px solid var(--linea);
