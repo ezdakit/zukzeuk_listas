@@ -41,7 +41,11 @@ h3.comp { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--su
 .det { display: block; font-size: 13px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .num { font-size: 13px; color: var(--suave); white-space: nowrap; }
 .pasado .hora, .pasado .titulo { color: var(--suave); }
-.vivo { white-space: nowrap; color: var(--vivo); font-size: 11px; font-weight: 700; margin-left: 6px; }
+.etq { display: inline-block; white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: .03em;
+  margin-left: 6px; padding: 1px 6px; border-radius: 5px; vertical-align: 2px; }
+.etq.en-juego { background: var(--acento); color: #fff; }
+.etq.pronto { border: 1px solid var(--acento); color: var(--vivo); }
+.etq.terminado { background: var(--linea); color: var(--suave); }
 
 .hoja { position: fixed; inset: 0; z-index: 10; }
 .fondo { position: absolute; inset: 0; background: rgba(0,0,0,.55); }

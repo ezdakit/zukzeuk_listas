@@ -7,7 +7,10 @@ const FUENTES = {
   canales: ["../ezdakit.m3u", "https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/ezdakit.m3u"],
 };
 const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
-const DURACION_DIRECTO_MS = 2.5 * 3600 * 1000;
+// Etiquetas de los eventos: "empieza pronto" en los 30 min antes de la hora,
+// "en juego" durante las 2 h siguientes y "terminado" después.
+const PRONTO_MS = 30 * 60 * 1000;
+const DURACION_MS = 2 * 3600 * 1000;
 
 const $ = (s) => document.querySelector(s);
 const estado = { tab: "eventos", comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
@@ -198,14 +201,23 @@ function navegar(cambio) {
   pintar();
 }
 
+function situacion(ev, ahora) {
+  const dif = ahora - ev.inicio.getTime();
+  if (dif >= DURACION_MS) return "terminado";
+  if (dif >= 0) return "en-juego";
+  if (dif >= -PRONTO_MS) return "pronto";
+  return "";
+}
+const TEXTO_ETIQUETA = { "en-juego": "● EN JUEGO", terminado: "TERMINADO", pronto: "EMPIEZA PRONTO" };
+const etiqueta = (sit) => (sit ? el("span", { class: "etq " + sit }, TEXTO_ETIQUETA[sit]) : null);
+
 function filaEvento(ev, ahora, conCompeticion) {
-  const empezado = ev.inicio.getTime() <= ahora;
-  const enDirecto = empezado && ahora - ev.inicio.getTime() < DURACION_DIRECTO_MS;
+  const sit = situacion(ev, ahora);
   const det = (conCompeticion ? ev.competicion + " · " : "") + ev.canales.join(" · ");
-  return el("button", { class: "fila" + (empezado && !enDirecto ? " pasado" : ""), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
+  return el("button", { class: "fila" + (sit === "terminado" ? " pasado" : ""), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
     el("span", { class: "hora" }, ev.hora),
     el("span", { class: "info" },
-      el("span", { class: "titulo" }, ev.partido, enDirecto ? el("span", { class: "vivo" }, "● EN DIRECTO") : null),
+      el("span", { class: "titulo" }, ev.partido, etiqueta(sit)),
       el("span", { class: "det" }, det)),
     el("span", { class: "num" }, `${ev.opciones.length} ›`));
 }
@@ -226,7 +238,7 @@ function pintarEventosPorFecha(cont, eventos, conCompeticion) {
 function filaGrupo(nombre, det, n, vivo, onclick) {
   return el("button", { class: "fila", onclick },
     el("span", { class: "info" },
-      el("span", { class: "titulo" }, nombre, vivo ? el("span", { class: "vivo" }, "● EN DIRECTO") : null),
+      el("span", { class: "titulo" }, nombre, vivo ? etiqueta("en-juego") : null),
       det ? el("span", { class: "det" }, det) : null),
     el("span", { class: "num" }, `${n} ›`));
 }
@@ -264,7 +276,7 @@ function pintar() {
     }
     for (const nombre of [...comps.keys()].sort(ordenEs)) {
       const evs = comps.get(nombre);
-      const vivo = evs.some((ev) => ev.inicio <= ahora && ahora - ev.inicio < DURACION_DIRECTO_MS);
+      const vivo = evs.some((ev) => situacion(ev, ahora) === "en-juego");
       const proximo = evs.find((ev) => ev.inicio > ahora);
       const det = `${evs.length} ${evs.length === 1 ? "evento" : "eventos"}` +
         (proximo ? ` · próximo: ${etiquetaCorta(proximo.inicio)} ${proximo.hora}` : "");
@@ -330,6 +342,8 @@ window.addEventListener("popstate", (e) => {
   if (cambia) { marcarPestana(); pintar(); }
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#hoja").hidden) history.back(); });
+// Las etiquetas cambian con la hora: se repinta cada minuto (sin tocar la hoja abierta).
+setInterval(() => { if (document.visibilityState === "visible") pintar(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pintar(); });
 
 // Ajusta la altura de la cabecera para los títulos de fecha fijos.
