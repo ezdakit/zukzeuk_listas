@@ -2,7 +2,14 @@
 // guardada del 9/12/2026, y la hora del navegador fijada a las 22:50 de ese día.
 const { chromium } = require('playwright');
 const fs = require('fs');
-const futbol = fs.readFileSync('sondeo/espn_9dic.json', 'utf8');
+// Dos partidos se ponen "en juego" para ver cómo se pintan: minuto 67 y descanso.
+const datos = JSON.parse(fs.readFileSync('sondeo/espn_9dic.json', 'utf8'));
+for (const e of datos.events) {
+  const st = e.competitions[0].status;
+  if (/Arsenal/.test(e.name)) st.type = { name: 'STATUS_SECOND_HALF', state: 'in', shortDetail: "67'" };
+  if (/Liverpool/.test(e.name)) st.type = { name: 'STATUS_HALFTIME', state: 'in', shortDetail: 'HT' };
+}
+const futbol = JSON.stringify(datos);
 (async () => {
   const b = await chromium.launch();
   for (const [modo, vp] of [['0', { width: 420, height: 900 }], ['1', { width: 1280, height: 720 }]]) {

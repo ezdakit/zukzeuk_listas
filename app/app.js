@@ -189,7 +189,7 @@ async function cargar() {
     ? `No se pudo cargar: ${fallos.join(" y ")}. Pulsa ↻ para reintentar.`
     : `Listas cargadas a las ${hora}`;
   pintar();
-  actualizarMarcadores();
+  actualizarMarcadores(true);
   if (TV) {
     $("#estado").textContent = fallos.length ? `No se pudo cargar: ${fallos.join(" y ")}` : `Actualizado ${hora}`;
     const foco = document.activeElement;
@@ -469,13 +469,17 @@ setInterval(() => { if (document.visibilityState === "visible") { pintar(); actu
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); } });
 
 let pidiendoMarcadores = false;
-async function actualizarMarcadores() {
+// Pide los marcadores de los partidos empezados en las últimas 12 h que aún no han
+// terminado. Cada minuto solo si alguno puede estar en juego (VENTANA_VIVO_MS);
+// tras cargar las listas, también para poner el resultado final a los anteriores.
+async function actualizarMarcadores(tambienAnteriores = false) {
   if (pidiendoMarcadores || typeof Marcador === "undefined") return;
   const ahora = Date.now();
   const candidatos = estado.eventos.filter((ev) => / vs\.? /i.test(ev.partido) &&
-    ev.inicio.getTime() <= ahora + PRONTO_MS && ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS &&
+    ev.inicio.getTime() <= ahora + PRONTO_MS && ahora - ev.inicio.getTime() <= 12 * 3600 * 1000 &&
     (vivo.get(claveEvento(ev)) || {}).estado !== "post");
-  if (!candidatos.length) return;
+  const enVentana = candidatos.some((ev) => ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS);
+  if (!candidatos.length || (!enVentana && !tambienAnteriores)) return;
   pidiendoMarcadores = true;
   try {
     const lista = await Marcador.descargar(candidatos);
