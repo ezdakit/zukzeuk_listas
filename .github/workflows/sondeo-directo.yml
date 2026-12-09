@@ -1,0 +1,27 @@
+name: sondeo-directo
+# Temporal: investiga de dónde saca futbolenlatv.es el directo. Borrar al terminar.
+on:
+  push:
+    branches: [claude/project-thread-rf2jwb]
+    paths: [.github/workflows/sondeo-directo.yml, sondeo/**]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: HTML y scripts
+        run: |
+          mkdir -p out
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+          curl -sSL -A "$UA" -D out/deporte.headers https://www.futbolenlatv.es/deporte -o out/deporte.html || true
+          grep -oE 'src="[^"]+\.js[^"]*"' out/deporte.html | sed -E 's/^src="//; s/"$//' | sort -u > out/scripts.txt || true
+          i=0; while read -r u; do case "$u" in http*) ;; //*) u="https:$u";; /*) u="https://www.futbolenlatv.es$u";; *) u="https://www.futbolenlatv.es/$u";; esac; i=$((i+1)); echo "$i $u" >> out/scripts_idx.txt; curl -sSL -A "$UA" "$u" -o "out/js_$i.js" || true; done < out/scripts.txt
+          grep -oiE "[\"'][^\"']*(api|signalr|hub|live|directo|marcador|resultado|socket|json|ajax)[^\"']*[\"']" out/js_*.js out/deporte.html | sort -u | head -500 > out/candidatos.txt || true
+      - name: Navegador
+        run: |
+          npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          node sondeo/captura.js || true
+          if [ -f sondeo/extra.sh ]; then bash sondeo/extra.sh || true; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: sondeo, path: out }
