@@ -21,6 +21,16 @@ const futbol = fs.readFileSync('sondeo/espn_9dic.json', 'utf8');
     const filas = await p.$$eval('.fila', (fs) => fs.map((f) => f.innerText.replace(/\s+/g, ' ')).filter((t) => /FINAL|●|DESCANSO|EN JUEGO/.test(t)));
     console.log(filas.slice(0, 30).join('\n'));
     await p.screenshot({ path: `out/app_tv${modo}.png` });
+    if (modo === '0') {
+      for (const comp of ['Champions League Fase Liga', 'La Liga EA Sports']) {
+        await p.locator('.fila', { hasText: comp }).first().click().catch((e) => console.log('sin', comp));
+        await p.waitForTimeout(500);
+        console.log('-- ' + comp);
+        console.log((await p.$$eval('.fila', (fs) => fs.map((f) => f.innerText.replace(/\s+/g, ' ')))).join('\n'));
+        await p.screenshot({ path: `out/app_${comp.split(' ')[0]}.png` });
+        await p.goBack(); await p.waitForTimeout(300);
+      }
+    }
     await ctx.close();
   }
   await b.close();
