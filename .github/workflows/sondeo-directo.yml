@@ -3,7 +3,7 @@ name: sondeo-directo
 on:
   push:
     branches: [claude/project-thread-rf2jwb]
-    paths: [.github/workflows/sondeo-directo.yml, sondeo/**]
+    paths: [.github/workflows/sondeo-directo.yml, sondeo/**, app/**]
 jobs:
   sondeo:
     runs-on: ubuntu-latest
@@ -21,8 +21,8 @@ jobs:
           grep -oiE "[\"'][^\"']*(api|signalr|hub|live|directo|marcador|resultado|socket|json|ajax)[^\"']*[\"']" out/js_*.js out/deporte.html | sort -u | head -500 > out/candidatos.txt || true
       - name: Navegador
         run: |
-          true
-          true
+          npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           if [ -f sondeo/extra.sh ]; then bash sondeo/extra.sh || true; fi
       - name: Subir resultado a la rama
         run: |

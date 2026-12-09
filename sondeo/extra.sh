@@ -1,5 +1,5 @@
-# Fuente alternativa: marcador de ESPN (sin clave). Mira CORS y contenido.
-for l in uefa.champions esp.1 all; do
-  curl -sS -H "Origin: https://ezdakit.github.io" -D out/espn_$l.headers "https://site.api.espn.com/apis/site/v2/sports/soccer/$l/scoreboard?dates=20261209" -o out/espn_$l.json
-done
-curl -sS -H "Origin: https://ezdakit.github.io" -D out/espn_nba.headers "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard" -o out/espn_nba.json
+curl -sS "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=20261208-20261210&limit=500" -o out/rango.json
+python3 -c "import json;d=json.load(open('out/rango.json'));print('rango', len(d.get('events',[])))" > out/rango.txt
+python3 -m http.server 8000 >/dev/null 2>&1 &
+sleep 2
+node sondeo/app_prueba.js > out/app_prueba.txt 2>&1

@@ -20,6 +20,12 @@ const RECARGA_TV_MS = 3 * 60 * 1000;
 
 const $ = (s) => document.querySelector(s);
 const estado = { tab: TAB_INICIO, comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
+// Marcadores en directo (marcador.js): se piden cada minuto mientras haya partidos
+// empezados hace menos de VENTANA_VIVO_MS o a punto de empezar.
+const VENTANA_VIVO_MS = 3.5 * 3600 * 1000;
+const MARCADOR_MS = 60 * 1000;
+const vivo = new Map(); // clave del evento -> { estado: pre|in|post, texto, goles }
+const claveEvento = (ev) => ["ev", ev.fecha, ev.hora, ev.competicion, ev.partido].join("¦");
 
 // ---------------------------------------------------------------- utilidades
 function quitarAcentos(s) {
@@ -183,6 +189,7 @@ async function cargar() {
     ? `No se pudo cargar: ${fallos.join(" y ")}. Pulsa ↻ para reintentar.`
     : `Listas cargadas a las ${hora}`;
   pintar();
+  actualizarMarcadores();
   if (TV) {
     $("#estado").textContent = fallos.length ? `No se pudo cargar: ${fallos.join(" y ")}` : `Actualizado ${hora}`;
     const foco = document.activeElement;
@@ -217,6 +224,9 @@ function navegar(cambio, { reemplazar = false } = {}) {
 }
 
 function situacion(ev, ahora) {
+  const v = vivo.get(claveEvento(ev));
+  if (v && v.estado === "in") return "en-juego";
+  if (v && v.estado === "post") return "terminado";
   const dif = ahora - ev.inicio.getTime();
   if (dif >= DURACION_MS) return "terminado";
   if (dif >= 0) return "en-juego";
@@ -225,15 +235,24 @@ function situacion(ev, ahora) {
 }
 const TEXTO_ETIQUETA = { "en-juego": "● EN JUEGO", terminado: "TERMINADO", pronto: "EMPIEZA PRONTO" };
 const etiqueta = (sit) => (sit ? el("span", { class: "etq " + sit }, TEXTO_ETIQUETA[sit]) : null);
+// Con marcador: "● 2-1 · 67'", "DESCANSO · 1-0", "FINAL · 2-4".
+function etiquetaEvento(ev, sit) {
+  const v = vivo.get(claveEvento(ev));
+  if (!v || v.estado === "pre") return etiqueta(sit);
+  const texto = v.estado === "in"
+    ? (/descanso/i.test(v.texto) ? `DESCANSO · ${v.goles}` : `● ${v.goles}${v.texto ? " · " + v.texto : ""}`)
+    : `${(v.texto || "Final").toUpperCase()}${v.goles ? " · " + v.goles : ""}`;
+  return el("span", { class: "etq marcador " + sit }, texto);
+}
 
 function filaEvento(ev, ahora, conCompeticion) {
   const sit = situacion(ev, ahora);
   const det = (conCompeticion ? ev.competicion + " · " : "") + ev.canales.join(" · ");
   return el("button", { class: "fila" + (sit === "terminado" ? " pasado" : ""),
-    "data-clave": ["ev", ev.fecha, ev.hora, ev.competicion, ev.partido].join("¦"), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
+    "data-clave": claveEvento(ev), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
     el("span", { class: "hora" }, ev.hora),
     el("span", { class: "info" },
-      el("span", { class: "titulo" }, ev.partido, etiqueta(sit)),
+      el("span", { class: "titulo" }, ev.partido, etiquetaEvento(ev, sit)),
       el("span", { class: "det" }, det)),
     el("span", { class: "num" }, `${ev.opciones.length} ›`));
 }
@@ -444,9 +463,32 @@ window.addEventListener("popstate", (e) => {
   if (TV && !s.hoja && !enfocarClave(s.foco, "center")) enfocarInicio();
 });
 document.addEventListener("keydown", (e) => { if (!TV && e.key === "Escape" && !$("#hoja").hidden) history.back(); });
-// Las etiquetas cambian con la hora: se repinta cada minuto (sin tocar la hoja abierta).
-setInterval(() => { if (document.visibilityState === "visible") pintar(); }, 60 * 1000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pintar(); });
+// Las etiquetas cambian con la hora: se repinta cada minuto (sin tocar la hoja abierta),
+// con los marcadores al día si hay partidos en marcha.
+setInterval(() => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); } }, MARCADOR_MS);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); } });
+
+let pidiendoMarcadores = false;
+async function actualizarMarcadores() {
+  if (pidiendoMarcadores || typeof Marcador === "undefined") return;
+  const ahora = Date.now();
+  const candidatos = estado.eventos.filter((ev) => / vs\.? /i.test(ev.partido) &&
+    ev.inicio.getTime() <= ahora + PRONTO_MS && ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS &&
+    (vivo.get(claveEvento(ev)) || {}).estado !== "post");
+  if (!candidatos.length) return;
+  pidiendoMarcadores = true;
+  try {
+    const lista = await Marcador.descargar(candidatos);
+    let cambios = false;
+    for (const ev of candidatos) {
+      const m = Marcador.emparejar(ev, lista);
+      const clave = claveEvento(ev);
+      if (m && JSON.stringify(m) !== JSON.stringify(vivo.get(clave))) { vivo.set(clave, m); cambios = true; }
+    }
+    if (cambios) pintar();
+  } catch (e) { /* sin marcadores: se quedan las etiquetas por hora */ }
+  finally { pidiendoMarcadores = false; }
+}
 
 // Ajusta la altura de la cabecera para los títulos de fecha fijos.
 const ajustarCabecera = () => document.documentElement.style.setProperty("--alto-cab", $("header").offsetHeight + "px");
