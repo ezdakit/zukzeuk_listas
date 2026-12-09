@@ -235,12 +235,50 @@ function pintarEventosPorFecha(cont, eventos, conCompeticion) {
   }
 }
 
-function filaGrupo(nombre, det, n, vivo, onclick) {
+function filaGrupo(nombre, det, n, sit, onclick) {
   return el("button", { class: "fila", onclick },
     el("span", { class: "info" },
-      el("span", { class: "titulo" }, nombre, vivo ? etiqueta("en-juego") : null),
+      el("span", { class: "titulo" }, nombre, etiqueta(sit)),
       det ? el("span", { class: "det" }, det) : null),
     el("span", { class: "num" }, `${n} ›`));
+}
+
+// La situación "más viva" de una lista: en juego antes que empieza pronto.
+function mejorSituacion(sits) {
+  return sits.includes("en-juego") ? "en-juego" : sits.includes("pronto") ? "pronto" : "";
+}
+const activa = (sit) => sit === "en-juego" || sit === "pronto";
+
+// Pinta arriba la sección "Ahora" con los elementos activos y debajo el resto.
+function pintarConAhora(cont, items, esActivo, pintarItems, tituloResto) {
+  const ahora = items.filter(esActivo);
+  const resto = items.filter((x) => !esActivo(x));
+  if (ahora.length) {
+    cont.append(el("h3", { class: "seccion ahora" }, "En juego o a punto de empezar"));
+    pintarItems(ahora);
+    if (resto.length) cont.append(el("h3", { class: "seccion" }, tituloResto));
+  }
+  pintarItems(resto);
+}
+
+// Para Canales: situación de cada id de Acestream según los eventos que lo usan.
+function situacionPorId(ahora) {
+  const mapa = new Map();
+  for (const ev of estado.eventos) {
+    const sit = situacion(ev, ahora);
+    if (!activa(sit)) continue;
+    for (const o of ev.opciones) {
+      const prev = mapa.get(o.id);
+      if (!prev || (prev.sit === "pronto" && sit === "en-juego")) mapa.set(o.id, { sit, ev });
+    }
+  }
+  return mapa;
+}
+function situacionCanal(c, porId) {
+  const hits = c.opciones.map((o) => porId.get(o.id)).filter(Boolean);
+  const sit = mejorSituacion(hits.map((h) => h.sit));
+  const ev = (hits.find((h) => h.sit === sit) || {}).ev;
+  return { sit, ev };
 }
 
 function cabeceraNivel(cont, texto) {
@@ -256,49 +294,61 @@ function pintar() {
   const f = quitarAcentos(estado.filtro.trim());
   const pasa = (x) => !f || f.split(/\s+/).every((p) => x.busqueda.includes(p));
   const vacio = (hay) => cont.append(el("p", { class: "aviso" }, hay ? "Nada coincide con la búsqueda." : "Todavía no hay nada que mostrar."));
+  const ahora = Date.now();
+  const activo = (ev) => activa(situacion(ev, ahora));
 
   if (estado.tab === "eventos") {
-    if (estado.comp) {
-      cabeceraNivel(cont, estado.comp);
-      const lista = estado.eventos.filter((ev) => ev.competicion === estado.comp && pasa(ev));
-      return lista.length ? pintarEventosPorFecha(cont, lista, false) : vacio(true);
-    }
-    if (f) { // Buscando: eventos de todas las competiciones
-      const lista = estado.eventos.filter(pasa);
-      return lista.length ? pintarEventosPorFecha(cont, lista, true) : vacio(true);
+    if (estado.comp || f) {
+      if (estado.comp) cabeceraNivel(cont, estado.comp);
+      const lista = estado.eventos.filter((ev) => (!estado.comp || ev.competicion === estado.comp) && pasa(ev));
+      if (!lista.length) return vacio(true);
+      const conComp = !estado.comp;
+      return pintarConAhora(cont, lista, activo, (evs) => pintarEventosPorFecha(cont, evs, conComp), "Resto de partidos");
     }
     if (!estado.eventos.length) return vacio(false);
-    const ahora = Date.now();
-    const comps = new Map();
+    const mapa = new Map();
     for (const ev of estado.eventos) {
-      if (!comps.has(ev.competicion)) comps.set(ev.competicion, []);
-      comps.get(ev.competicion).push(ev);
+      if (!mapa.has(ev.competicion)) mapa.set(ev.competicion, []);
+      mapa.get(ev.competicion).push(ev);
     }
-    for (const nombre of [...comps.keys()].sort(ordenEs)) {
-      const evs = comps.get(nombre);
-      const vivo = evs.some((ev) => situacion(ev, ahora) === "en-juego");
-      const proximo = evs.find((ev) => ev.inicio > ahora);
-      const det = `${evs.length} ${evs.length === 1 ? "evento" : "eventos"}` +
-        (proximo ? ` · próximo: ${etiquetaCorta(proximo.inicio)} ${proximo.hora}` : "");
-      cont.append(filaGrupo(nombre, det, evs.length, vivo, () => navegar({ comp: nombre })));
-    }
+    const comps = [...mapa.keys()].sort(ordenEs).map((nombre) => {
+      const evs = mapa.get(nombre);
+      return { nombre, evs, sit: mejorSituacion(evs.map((ev) => situacion(ev, ahora))) };
+    });
+    pintarConAhora(cont, comps, (c) => activa(c.sit), (lista) => {
+      for (const { nombre, evs, sit } of lista) {
+        const proximo = evs.find((ev) => ev.inicio > ahora);
+        const det = `${evs.length} ${evs.length === 1 ? "evento" : "eventos"}` +
+          (proximo ? ` · próximo: ${etiquetaCorta(proximo.inicio)} ${proximo.hora}` : "");
+        cont.append(filaGrupo(nombre, det, evs.length, sit, () => navegar({ comp: nombre })));
+      }
+    }, "Resto de competiciones");
   } else {
+    const porId = situacionPorId(ahora);
     if (estado.grupo || f) {
       if (estado.grupo) cabeceraNivel(cont, estado.grupo);
-      const lista = estado.canales.filter((c) => (!estado.grupo || c.grupo === estado.grupo) && pasa(c));
+      const lista = estado.canales.filter((c) => (!estado.grupo || c.grupo === estado.grupo) && pasa(c))
+        .map((c) => ({ c, ...situacionCanal(c, porId) }));
       if (!lista.length) return vacio(true);
-      for (const c of lista) {
-        cont.append(filaGrupo(c.nombre, estado.grupo ? "" : c.grupo, c.opciones.length, false, () => abrir(c.nombre, c.grupo, c.opciones)));
-      }
-      return;
+      return pintarConAhora(cont, lista, (x) => activa(x.sit), (items) => {
+        for (const { c, sit, ev } of items) {
+          const det = ev ? `${ev.hora} · ${ev.partido}` : (estado.grupo ? "" : c.grupo);
+          cont.append(filaGrupo(c.nombre, det, c.opciones.length, sit, () => abrir(c.nombre, c.grupo, c.opciones)));
+        }
+      }, "Resto de canales");
     }
     if (!estado.canales.length) return vacio(false);
-    const grupos = new Map();
-    for (const c of estado.canales) grupos.set(c.grupo, (grupos.get(c.grupo) || 0) + 1);
-    for (const nombre of [...grupos.keys()].sort(ordenEs)) {
-      const n = grupos.get(nombre);
-      cont.append(filaGrupo(nombre || "Sin grupo", `${n} ${n === 1 ? "canal" : "canales"}`, n, false, () => navegar({ grupo: nombre })));
+    const mapa = new Map();
+    for (const c of estado.canales) {
+      if (!mapa.has(c.grupo)) mapa.set(c.grupo, []);
+      mapa.get(c.grupo).push(situacionCanal(c, porId).sit);
     }
+    const grupos = [...mapa.keys()].sort(ordenEs).map((nombre) => ({ nombre, n: mapa.get(nombre).length, sit: mejorSituacion(mapa.get(nombre)) }));
+    pintarConAhora(cont, grupos, (g) => activa(g.sit), (lista) => {
+      for (const { nombre, n, sit } of lista) {
+        cont.append(filaGrupo(nombre || "Sin grupo", `${n} ${n === 1 ? "canal" : "canales"}`, n, sit, () => navegar({ grupo: nombre })));
+      }
+    }, "Resto de grupos");
   }
 }
 
