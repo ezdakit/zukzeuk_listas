@@ -1,0 +1,45 @@
+plugins {
+    id "com.android.application"
+}
+
+// Dirección que abre la app. Es una página de redirección: si la web se muda,
+// se cambia esa página y no hace falta reinstalar el APK.
+def urlApp = System.getenv("URL_APP") ?: "https://ezdakit.github.io/zukzeuk_listas/tv/"
+def almacen = System.getenv("FIRMA_ALMACEN")
+
+android {
+    namespace "io.github.ezdakit.kiroltv"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "io.github.ezdakit.kiroltv"
+        minSdk 21
+        targetSdk 35
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
+        versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
+        buildConfigField "String", "URL_APP", "\"" + urlApp + "\""
+    }
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        if (almacen) {
+            firma {
+                storeFile file(almacen)
+                storePassword System.getenv("FIRMA_CLAVE")
+                keyAlias System.getenv("FIRMA_ALIAS")
+                keyPassword System.getenv("FIRMA_CLAVE")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig almacen ? signingConfigs.firma : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

@@ -12,8 +12,14 @@ const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
 const PRONTO_MS = 30 * 60 * 1000;
 const DURACION_MS = 2 * 3600 * 1000;
 
+// Modo TV (lo decide el script de index.html): botones grandes, mando a distancia,
+// pestaña "En juego" y recarga automática de las listas.
+const TV = document.documentElement.classList.contains("tv");
+const TAB_INICIO = TV ? "ahora" : "eventos";
+const RECARGA_TV_MS = 3 * 60 * 1000;
+
 const $ = (s) => document.querySelector(s);
-const estado = { tab: "eventos", comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
+const estado = { tab: TAB_INICIO, comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
 
 // ---------------------------------------------------------------- utilidades
 function quitarAcentos(s) {
@@ -177,6 +183,11 @@ async function cargar() {
     ? `No se pudo cargar: ${fallos.join(" y ")}. Pulsa ↻ para reintentar.`
     : `Listas cargadas a las ${hora}`;
   pintar();
+  if (TV) {
+    $("#estado").textContent = fallos.length ? `No se pudo cargar: ${fallos.join(" y ")}` : `Actualizado ${hora}`;
+    const foco = document.activeElement;
+    if ($("#hoja").hidden && (!foco || foco === document.body)) enfocarInicio();
+  }
 }
 
 // ---------------------------------------------------------------- vista
@@ -194,11 +205,15 @@ function etiquetaFecha(d) {
 function instantanea(hoja = false) {
   return { tab: estado.tab, comp: estado.comp, grupo: estado.grupo, hoja };
 }
-function navegar(cambio) {
+// reemplazar: cambia la pantalla sin añadir un paso al historial (pestañas en la TV,
+// para que Atrás desde una pestaña salga de la app en vez de ir a la anterior).
+function navegar(cambio, { reemplazar = false } = {}) {
+  guardarFoco();
   Object.assign(estado, cambio);
-  history.pushState(instantanea(), "");
+  if (reemplazar) history.replaceState(instantanea(), ""); else history.pushState(instantanea(), "");
   window.scrollTo(0, 0);
   pintar();
+  if (TV && !reemplazar) enfocarInicio();
 }
 
 function situacion(ev, ahora) {
@@ -214,7 +229,8 @@ const etiqueta = (sit) => (sit ? el("span", { class: "etq " + sit }, TEXTO_ETIQU
 function filaEvento(ev, ahora, conCompeticion) {
   const sit = situacion(ev, ahora);
   const det = (conCompeticion ? ev.competicion + " · " : "") + ev.canales.join(" · ");
-  return el("button", { class: "fila" + (sit === "terminado" ? " pasado" : ""), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
+  return el("button", { class: "fila" + (sit === "terminado" ? " pasado" : ""),
+    "data-clave": ["ev", ev.fecha, ev.hora, ev.competicion, ev.partido].join("¦"), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
     el("span", { class: "hora" }, ev.hora),
     el("span", { class: "info" },
       el("span", { class: "titulo" }, ev.partido, etiqueta(sit)),
@@ -235,8 +251,8 @@ function pintarEventosPorFecha(cont, eventos, conCompeticion) {
   }
 }
 
-function filaGrupo(nombre, det, n, sit, onclick) {
-  return el("button", { class: "fila", onclick },
+function filaGrupo(nombre, det, n, sit, onclick, clave) {
+  return el("button", { class: "fila", "data-clave": clave, onclick },
     el("span", { class: "info" },
       el("span", { class: "titulo" }, nombre, etiqueta(sit)),
       det ? el("span", { class: "det" }, det) : null),
@@ -288,7 +304,22 @@ function cabeceraNivel(cont, texto) {
 
 const ordenEs = (a, b) => a.localeCompare(b, "es", { numeric: true, sensitivity: "base" });
 
+// Repinta la lista. En la TV, si el foco estaba en la lista, vuelve al mismo elemento
+// (o al que ocupe su sitio) para que el repintado de cada minuto y la recarga no lo muevan.
 function pintar() {
+  const lista = $("#lista");
+  const act = document.activeElement;
+  const enLista = TV && act && lista.contains(act);
+  const indice = enLista ? [...lista.querySelectorAll("button")].indexOf(act) : -1;
+  pintarContenido();
+  if (enLista && !enfocarClave(act.dataset.clave, "nearest")) {
+    const botones = lista.querySelectorAll("button");
+    if (botones.length) enfocar(botones[Math.min(indice, botones.length - 1)], "nearest");
+    else enfocarInicio();
+  }
+}
+
+function pintarContenido() {
   const cont = $("#lista");
   cont.replaceChildren();
   const f = quitarAcentos(estado.filtro.trim());
@@ -297,6 +328,23 @@ function pintar() {
   const ahora = Date.now();
   const activo = (ev) => activa(situacion(ev, ahora));
 
+  if (estado.tab === "ahora") {
+    // Solo TV: lo que está en juego o empieza pronto y, debajo, los siguientes partidos.
+    if (!estado.eventos.length) return vacio(false);
+    const vivos = estado.eventos.filter(activo);
+    const proximos = estado.eventos.filter((ev) => ev.inicio > ahora && !activo(ev)).slice(0, 12);
+    if (vivos.length) {
+      cont.append(el("h3", { class: "seccion ahora" }, "En juego o a punto de empezar"));
+      for (const ev of vivos) cont.append(filaEvento(ev, ahora, true));
+    } else {
+      cont.append(el("p", { class: "aviso" }, "Ahora mismo no hay nada en juego."));
+    }
+    if (proximos.length) {
+      cont.append(el("h3", { class: "seccion" }, "Próximos"));
+      pintarEventosPorFecha(cont, proximos, true);
+    }
+    return;
+  }
   if (estado.tab === "eventos") {
     if (estado.comp || f) {
       if (estado.comp) cabeceraNivel(cont, estado.comp);
@@ -320,7 +368,7 @@ function pintar() {
         const proximo = evs.find((ev) => ev.inicio > ahora);
         const det = `${evs.length} ${evs.length === 1 ? "evento" : "eventos"}` +
           (proximo ? ` · próximo: ${etiquetaCorta(proximo.inicio)} ${proximo.hora}` : "");
-        cont.append(filaGrupo(nombre, det, evs.length, sit, () => navegar({ comp: nombre })));
+        cont.append(filaGrupo(nombre, det, evs.length, sit, () => navegar({ comp: nombre }), "comp¦" + nombre));
       }
     }, "Resto de competiciones");
   } else {
@@ -333,7 +381,7 @@ function pintar() {
       return pintarConAhora(cont, lista, (x) => activa(x.sit), (items) => {
         for (const { c, sit, ev } of items) {
           const det = ev ? `${ev.hora} · ${ev.partido}` : (estado.grupo ? "" : c.grupo);
-          cont.append(filaGrupo(c.nombre, det, c.opciones.length, sit, () => abrir(c.nombre, c.grupo, c.opciones)));
+          cont.append(filaGrupo(c.nombre, det, c.opciones.length, sit, () => abrir(c.nombre, c.grupo, c.opciones), "canal¦" + c.nombre));
         }
       }, "Resto de canales");
     }
@@ -346,7 +394,7 @@ function pintar() {
     const grupos = [...mapa.keys()].sort(ordenEs).map((nombre) => ({ nombre, n: mapa.get(nombre).length, sit: mejorSituacion(mapa.get(nombre)) }));
     pintarConAhora(cont, grupos, (g) => activa(g.sit), (lista) => {
       for (const { nombre, n, sit } of lista) {
-        cont.append(filaGrupo(nombre || "Sin grupo", `${n} ${n === 1 ? "canal" : "canales"}`, n, sit, () => navegar({ grupo: nombre })));
+        cont.append(filaGrupo(nombre || "Sin grupo", `${n} ${n === 1 ? "canal" : "canales"}`, n, sit, () => navegar({ grupo: nombre }), "grupo¦" + nombre));
       }
     }, "Resto de grupos");
   }
@@ -366,8 +414,10 @@ function abrir(titulo, sub, opciones) {
     el("li", {}, el("a", { href: `acestream://${o.id}` },
       el("span", {}, `${o.canal} (opción ${o.numero})`),
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null))));
+  guardarFoco();
   $("#hoja").hidden = false;
   history.pushState(instantanea(true), "");
+  if (TV) enfocar($("#opciones a"));
 }
 
 function marcarPestana() {
@@ -378,20 +428,22 @@ function marcarPestana() {
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.tab === estado.tab && !estado.comp && !estado.grupo) return;
   // Pulsar una pestaña lleva siempre a su primera pantalla.
-  navegar({ tab: b.dataset.tab, comp: null, grupo: null });
+  navegar({ tab: b.dataset.tab, comp: null, grupo: null }, { reemplazar: TV });
   marcarPestana();
 }));
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
 document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("click", () => history.back()));
 window.addEventListener("popstate", (e) => {
-  const s = e.state || { tab: "eventos", comp: null, grupo: null, hoja: false };
+  const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
   $("#hoja").hidden = !s.hoja;
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
+  // En la TV se vuelve a la fila desde la que se entró.
+  if (TV && !s.hoja && !enfocarClave(s.foco, "center")) enfocarInicio();
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#hoja").hidden) history.back(); });
+document.addEventListener("keydown", (e) => { if (!TV && e.key === "Escape" && !$("#hoja").hidden) history.back(); });
 // Las etiquetas cambian con la hora: se repinta cada minuto (sin tocar la hoja abierta).
 setInterval(() => { if (document.visibilityState === "visible") pintar(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pintar(); });
@@ -412,4 +464,104 @@ if ("serviceWorker" in navigator) {
     .then((reg) => reg.update()).catch(() => {});
 }
 history.replaceState(instantanea(), "");
+if (TV) iniciarTV();
 cargar();
+
+// ---------------------------------------------------------------- TV y mando a distancia
+function enfocar(e, bloque = "center") {
+  if (!e) return false;
+  e.focus({ preventScroll: true });
+  // Las filas de arriba de la lista se ven enteras; el resto se centra.
+  if ($("#lista").contains(e)) e.scrollIntoView({ block: bloque });
+  return true;
+}
+function enfocarClave(clave, bloque) {
+  if (!clave) return false;
+  const e = [...$("#lista").querySelectorAll("[data-clave]")].find((x) => x.dataset.clave === clave);
+  return enfocar(e, bloque);
+}
+function enfocarInicio() {
+  const primero = $("#lista .fila");
+  if (primero) { window.scrollTo(0, 0); primero.focus({ preventScroll: true }); }
+  else enfocar($('.tabs button[aria-selected="true"]'));
+}
+function guardarFoco() {
+  if (!TV) return;
+  const clave = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.clave : null;
+  if (clave) history.replaceState({ ...history.state, foco: clave }, "");
+}
+
+function focables() {
+  const raiz = $("#hoja").hidden ? document : $("#hoja .panel");
+  return [...raiz.querySelectorAll("button, a[href]")].filter((e) => {
+    if (e.closest("[hidden]")) return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  });
+}
+
+// Mueve el foco al elemento más cercano en la dirección de la flecha.
+function mover(dir) {
+  const lista = focables();
+  const act = document.activeElement;
+  if (!lista.includes(act)) {
+    if ($("#hoja").hidden) enfocarInicio(); else enfocar(lista[0]);
+    return;
+  }
+  const r = act.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let mejor = null, mejorD = Infinity;
+  for (const e of lista) {
+    if (e === act) continue;
+    const q = e.getBoundingClientRect();
+    const dx = q.left + q.width / 2 - cx, dy = q.top + q.height / 2 - cy;
+    const umbralV = Math.min(r.height, q.height) / 2, umbralH = Math.min(r.width, q.width) / 2;
+    let d;
+    if (dir === "abajo" && dy > umbralV) d = dy + 3 * Math.abs(dx);
+    else if (dir === "arriba" && -dy > umbralV) d = -dy + 3 * Math.abs(dx);
+    else if (dir === "derecha" && dx > umbralH && Math.abs(dy) < Math.max(r.height, q.height)) d = dx + 3 * Math.abs(dy);
+    else if (dir === "izquierda" && -dx > umbralH && Math.abs(dy) < Math.max(r.height, q.height)) d = -dx + 3 * Math.abs(dy);
+    else continue;
+    if (d < mejorD) { mejorD = d; mejor = e; }
+  }
+  if (mejor) enfocar(mejor);
+  else if (dir === "arriba" && $("#lista").contains(act)) window.scrollTo(0, 0);
+}
+
+const FLECHAS = { ArrowUp: "arriba", ArrowDown: "abajo", ArrowLeft: "izquierda", ArrowRight: "derecha",
+  Up: "arriba", Down: "abajo", Left: "izquierda", Right: "derecha" };
+// Atrás del mando: Android (GoBack/BrowserBack), Samsung Tizen (10009), LG webOS (461).
+const esAtras = (e) => ["GoBack", "BrowserBack", "Backspace", "Escape"].includes(e.key) || e.keyCode === 10009 || e.keyCode === 461;
+
+function iniciarTV() {
+  // Las pestañas van arriba, junto al título, con una más: "En juego".
+  const tabs = $(".tabs");
+  const ahora = el("button", { role: "tab", "data-tab": "ahora", "aria-selected": "false" });
+  ahora.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>En juego';
+  ahora.addEventListener("click", () => { navegar({ tab: "ahora", comp: null, grupo: null }, { reemplazar: true }); marcarPestana(); });
+  tabs.prepend(ahora);
+  $("header").insertBefore(tabs, $(".barra"));
+  const lado = el("div", { class: "lado" }, el("span", { id: "reloj" }), $("#estado"));
+  $("header").append(lado);
+  marcarPestana();
+  const reloj = () => { $("#reloj").textContent = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); };
+  reloj();
+  setInterval(reloj, 15 * 1000);
+  ajustarCabecera();
+
+  document.addEventListener("keydown", (e) => {
+    const dir = FLECHAS[e.key] || { 37: "izquierda", 38: "arriba", 39: "derecha", 40: "abajo" }[e.keyCode];
+    if (dir) { e.preventDefault(); mover(dir); return; }
+    if (esAtras(e) && (!$("#hoja").hidden || estado.comp || estado.grupo)) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+  // Listas al día sin tocar nada: se recargan cada pocos minutos y al volver a la app.
+  setInterval(() => { if (document.visibilityState === "visible") cargar(); }, RECARGA_TV_MS);
+  let oculto = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") oculto = Date.now();
+    else if (oculto && Date.now() - oculto > 60 * 1000) cargar();
+  });
+}

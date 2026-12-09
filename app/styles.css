@@ -78,3 +78,60 @@ h2.nivel { margin: 4px 0 8px; font-size: 18px; }
 h3.seccion { margin: 16px 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em;
   text-transform: uppercase; color: var(--suave); }
 h3.seccion.ahora { color: var(--acento); }
+
+/* ------------------------------------------------------------ Modo TV
+   Todo se mide en rem y 1rem es un % del ancho, así se ve igual de grande en
+   cualquier tele (el navegador de la tele y el APK usan anchos distintos).
+   Margen del 5 % a los lados para las teles que recortan el borde. */
+html.tv { font-size: 1.9vw; }
+.tv body { font-size: 1rem; }
+.tv :focus { outline: none; }
+.tv header { display: flex; align-items: center; gap: 1rem; padding: 1rem 5vw .7rem; }
+.tv .marca { padding: 0; font-size: 1.4rem; white-space: nowrap; }
+.tv .tabs { position: static; flex: 1; justify-content: center; gap: .6rem; padding: 0;
+  border: 0; background: none; }
+.tv .tabs button { flex: 0 0 auto; flex-direction: row; gap: .5rem; font-size: 1rem;
+  padding: .5rem 1.1rem; border-radius: .6rem; }
+.tv .tabs .ico { width: 1.3rem; height: 1.3rem; }
+.tv .tabs button[aria-selected="true"] { color: var(--texto); background: var(--tarjeta); }
+.tv .barra { margin: 0; }
+.tv #buscar { display: none; }
+.tv #recargar { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
+.tv .ico-btn { width: 1.2rem; height: 1.2rem; }
+.tv .lado { text-align: right; min-width: 6rem; }
+.tv #reloj { display: block; font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tv #estado { margin: 0; font-size: .6rem; text-align: right; }
+.tv main { max-width: none; padding: .3rem 5vw 4rem; }
+.tv .aviso { padding: 1.5rem 0; font-size: 1.1rem; }
+
+.tv .fila { gap: 1rem; padding: .75rem 1rem; margin: .4rem 0; border-radius: .7rem;
+  border-left-width: .3rem; }
+.tv .hora { min-width: 3.4rem; font-size: 1.15rem; }
+.tv .titulo { font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+.tv .det, .tv .num { font-size: .8rem; }
+.tv .etq { font-size: .6rem; margin-left: .5rem; padding: .1rem .45rem; border-radius: .3rem; vertical-align: .15rem; }
+.tv h2.fecha { margin: 0 -5vw; padding: .8rem 5vw .4rem; font-size: .9rem; }
+.tv h3.seccion { margin: 1rem 0 .4rem; font-size: .75rem; }
+.tv h2.nivel { margin: .3rem 0 .5rem; font-size: 1.3rem; }
+.tv .volver { margin-top: .6rem; padding: .35rem .8rem; border-radius: .5rem; font-size: .9rem; }
+
+/* Foco del mando: la fila elegida se pone blanca con borde rojo */
+.tv .fila:hover { border-left-color: transparent; }
+.tv .fila:focus, .tv #opciones a:focus { background: var(--texto); color: #000;
+  box-shadow: 0 0 0 .2rem var(--acento); border-left-color: var(--acento); }
+.tv .fila:focus .det, .tv .fila:focus .num, .tv .fila:focus.pasado .hora,
+.tv .fila:focus.pasado .titulo { color: #444; }
+.tv .fila:focus .etq.pronto { color: var(--acento); }
+.tv .tabs button:focus, .tv #recargar:focus, .tv .volver:focus, .tv .cerrar:focus {
+  background: var(--acento); color: var(--texto); box-shadow: 0 0 0 .15rem var(--texto); }
+
+/* Opciones de un partido o canal: ventana en el centro */
+.tv .fondo { background: rgba(0, 0, 0, .8); }
+.tv .panel { top: 50%; bottom: auto; left: 50%; right: auto; transform: translate(-50%, -50%);
+  width: 70vw; max-width: none; max-height: 85vh; border-radius: 1rem; padding: 1.4rem 1.6rem; }
+.tv .cabecera h2 { font-size: 1.4rem; }
+.tv .cabecera p { font-size: .85rem; margin-top: .2rem; }
+.tv .cerrar { font-size: 1rem; padding: .3rem .7rem; border-radius: .5rem; }
+.tv #opciones { margin-top: .8rem; }
+.tv #opciones a { align-items: center; padding: .8rem 1.2rem; margin: .5rem 0; border-radius: .6rem; font-size: 1.1rem; }
+.tv .cal { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
