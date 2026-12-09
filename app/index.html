@@ -13,10 +13,6 @@
 <body>
 <header>
   <h1 class="marca">KIROL-EMANALDIAK</h1>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="eventos" aria-selected="true">Eventos</button>
-    <button role="tab" data-tab="canales" aria-selected="false">Canales</button>
-  </nav>
   <div class="barra">
     <input id="buscar" type="search" placeholder="Buscar…" autocomplete="off">
     <button id="recargar" title="Recargar listas" aria-label="Recargar listas">↻</button>
@@ -24,6 +20,10 @@
 </header>
 <main id="lista" aria-live="polite"><p class="aviso">Cargando listas…</p></main>
 <p id="estado"></p>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="canales" aria-selected="false"><span class="ico">📺</span>Canales</button>
+  <button role="tab" data-tab="eventos" aria-selected="true"><span class="ico">🏆</span>Eventos</button>
+</nav>
 
 <div id="hoja" class="hoja" hidden>
   <div class="fondo" data-cerrar></div>

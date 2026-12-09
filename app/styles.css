@@ -10,11 +10,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
   padding: env(safe-area-inset-top) 12px 8px; border-bottom: 1px solid var(--linea); }
-.marca { margin: 0; padding-top: 10px; text-align: center; font-size: 20px; font-weight: 900;
+.marca { margin: 0; padding-top: 12px; text-align: center; font-size: 20px; font-weight: 900;
   letter-spacing: .08em; color: var(--acento); }
-.tabs { display: flex; gap: 4px; padding-top: 8px; }
-.tabs button { flex: 1; padding: 10px; border-radius: 10px; font-weight: 600; color: var(--suave); }
-.tabs button[aria-selected="true"] { background: var(--acento); color: var(--texto); }
+/* Pestañas fijas en la parte inferior */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
+  background: var(--fondo); border-top: 1px solid var(--linea);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+.tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--suave); }
+.tabs .ico { font-size: 20px; filter: grayscale(1); opacity: .6; }
+.tabs button[aria-selected="true"] { color: var(--acento); }
+.tabs button[aria-selected="true"] .ico { filter: none; opacity: 1; }
 .barra { display: flex; gap: 8px; margin-top: 8px; }
 #buscar:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
 #buscar { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linea);
@@ -25,7 +31,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 
 main { max-width: 760px; margin: 0 auto; padding: 4px 12px 24px; }
 .aviso { color: var(--suave); text-align: center; padding: 32px 0; }
-#estado { color: var(--suave); font-size: 12px; text-align: center; margin: 0 0 24px; }
+#estado { color: var(--suave); font-size: 12px; text-align: center; margin: 0 0 calc(90px + env(safe-area-inset-bottom)); }
 
 h2.fecha { position: sticky; top: var(--alto-cab, 112px); z-index: 2; margin: 0 -12px; padding: 12px 12px 6px;
   background: var(--fondo); font-size: 15px; color: var(--acento); }
