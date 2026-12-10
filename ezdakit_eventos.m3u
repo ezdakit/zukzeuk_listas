@@ -1,16 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="10/12/2026 | AfrAsia Bank Mauritius Open" tvg-name="09:30 - Jornada 1 (M+ Golf) (HD) (562)",09:30 - Jornada 1 (M+ Golf) (HD) (562)
-http://127.0.0.1:6878/ace/getstream?id=562b99e0b5d6877682a539423fb4e4bae48eeb47
-#EXTINF:-1 group-title="10/12/2026 | AfrAsia Bank Mauritius Open" tvg-name="09:30 - Jornada 1 (M+ Golf) (FHD) (0a4)",09:30 - Jornada 1 (M+ Golf) (FHD) (0a4)
-http://127.0.0.1:6878/ace/getstream?id=0a4c66b985bb363736f0a72d65caf18af5fa8a0f
-#EXTINF:-1 group-title="10/12/2026 | AfrAsia Bank Mauritius Open" tvg-name="09:30 - Jornada 1 (Sky Sports Golf) (HD) (07c)",09:30 - Jornada 1 (Sky Sports Golf) (HD) (07c)
-http://127.0.0.1:6878/ace/getstream?id=07c9d15e105b69c046054148960cd9634178a211
-#EXTINF:-1 group-title="10/12/2026 | Master Final" tvg-name="13:00 - 1/4 Final Femenino Premier Padel Finals (M+ Vamos) (HD) (47d)",13:00 - 1/4 Final Femenino Premier Padel Finals (M+ Vamos) (HD) (47d)
-http://127.0.0.1:6878/ace/getstream?id=47d56510611cc08a1210ce1eabf9a309dc50fa0c
-#EXTINF:-1 group-title="10/12/2026 | Master Final" tvg-name="13:00 - 1/4 Final Femenino Premier Padel Finals (M+ Deportes) (HD) (17e)",13:00 - 1/4 Final Femenino Premier Padel Finals (M+ Deportes) (HD) (17e)
-http://127.0.0.1:6878/ace/getstream?id=17ebca67093cf936d6f37ed1be3055a09ce0ab49
 #EXTINF:-1 group-title="10/12/2026 | FIFA Mundial Sub-17 Semifinales" tvg-name="14:00 - España vs Senegal (Teledeporte) (HD) (c95)",14:00 - España vs Senegal (Teledeporte) (HD) (c95)
 http://127.0.0.1:6878/ace/getstream?id=c95c0ba818f3afe7c02a06a34488a4a814d94a78
 #EXTINF:-1 group-title="10/12/2026 | FIFA Mundial Sub-17 Semifinales" tvg-name="14:00 - España vs Senegal (Teledeporte) (FHD) (299)",14:00 - España vs Senegal (Teledeporte) (FHD) (299)
@@ -25,12 +15,6 @@ http://127.0.0.1:6878/ace/getstream?id=7ecc1869aeff2b8eae030e835a6739d073799973
 http://127.0.0.1:6878/ace/getstream?id=47d56510611cc08a1210ce1eabf9a309dc50fa0c
 #EXTINF:-1 group-title="10/12/2026 | Master Final" tvg-name="14:30 - 1/4 Final Masculino Premier Padel Finals (M+ Deportes) (HD) (17e)",14:30 - 1/4 Final Masculino Premier Padel Finals (M+ Deportes) (HD) (17e)
 http://127.0.0.1:6878/ace/getstream?id=17ebca67093cf936d6f37ed1be3055a09ce0ab49
-#EXTINF:-1 group-title="10/12/2026 | EHF Europeo Femenino" tvg-name="15:00 - Hungría vs España (Teledeporte) (HD) (c95)",15:00 - Hungría vs España (Teledeporte) (HD) (c95)
-http://127.0.0.1:6878/ace/getstream?id=c95c0ba818f3afe7c02a06a34488a4a814d94a78
-#EXTINF:-1 group-title="10/12/2026 | EHF Europeo Femenino" tvg-name="15:00 - Hungría vs España (Teledeporte) (FHD) (299)",15:00 - Hungría vs España (Teledeporte) (FHD) (299)
-http://127.0.0.1:6878/ace/getstream?id=299bd6a1886d10bdfa91a0a4a548bb0f39b5ecc6
-#EXTINF:-1 group-title="10/12/2026 | EHF Europeo Femenino" tvg-name="15:00 - Hungría vs España (Teledeporte) (FHD) (c1b)",15:00 - Hungría vs España (Teledeporte) (FHD) (c1b)
-http://127.0.0.1:6878/ace/getstream?id=c1b0b9cc3ae824d1443da6f4202ea1523ed0ec77
 #EXTINF:-1 group-title="10/12/2026 | Next Gen ATP Finals Round Robin" tvg-name="15:30 - M. Kouame vs J. Kumstat (M+ Deportes 2) (HD) (88b)",15:30 - M. Kouame vs J. Kumstat (M+ Deportes 2) (HD) (88b)
 http://127.0.0.1:6878/ace/getstream?id=88b8793a188bd762a5bf32a4098779fc238b00c9
 #EXTINF:-1 group-title="10/12/2026 | Next Gen ATP Finals Round Robin" tvg-name="15:30 - M. Kouame vs J. Kumstat (M+ Deportes 2) (FHD) (7ec)",15:30 - M. Kouame vs J. Kumstat (M+ Deportes 2) (FHD) (7ec)
