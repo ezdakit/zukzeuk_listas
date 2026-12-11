@@ -1,7 +1,7 @@
 // Guarda la app para abrirla rápido y sin conexión. Las listas se piden siempre
 // a la red; si no hay conexión se usa la última copia guardada.
 // Cambiar VERSION (y el ?v= de index.html) en cada cambio de la app.
-const VERSION = "v15";
+const VERSION = "v16";
 const APP = ["./", "index.html", "styles.css", "app.js", "marcador.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
