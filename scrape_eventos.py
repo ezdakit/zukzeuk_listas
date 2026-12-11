@@ -911,7 +911,7 @@ def cruzar_eventos(agenda, equivalencias, elcano):
         if not HASH_RE.match(h):
             invalidos += 1
             continue
-        streams.append((h, item.get("title", "")))
+        streams.append((h, item.get("title", ""), item.get("fuente") or ""))
     if invalidos:
         log(f"{invalidos} entradas de Elcano sin hash válido (ignoradas en el cruce)", "WARN")
     log(f"Cruzando {len(agenda)} eventos · {len(streams)} streams de Elcano · {len(equivalencias)} claves de equivalencias")
@@ -941,7 +941,7 @@ def cruzar_eventos(agenda, equivalencias, elcano):
             log(f"    ✔ {web_channel!r} = clave {clave!r} · subcanales: {subcanales}", "DEBUG")
 
             encontrados = 0
-            for h, titulo in streams:
+            for h, titulo, fuente in streams:
                 coincidentes = [s for s in subcanales if coincide_canal(titulo, s)]
                 if not coincidentes:
                     continue
@@ -961,7 +961,8 @@ def cruzar_eventos(agenda, equivalencias, elcano):
                 name = f"{e['hora']} - {e['partido']} ({nombre_canal})"
                 if calidad:
                     name += f" ({calidad})"
-                name += f" ({h[:3]})"
+                # Los de Telegram llevan "T-" para que la app los marque (TGRAM)
+                name += f" ({'T-' if fuente == 'T' else ''}{h[:3]})"
                 group = f"{e['fecha']} | {e['competicion']}"
                 lines.append(f'#EXTINF:-1 group-title="{attr(group)}" tvg-name="{attr(name)}",{name}')
                 lines.append(EVENTS_URL_TEMPLATE.format(hash=h))

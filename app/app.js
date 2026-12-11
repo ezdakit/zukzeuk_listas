@@ -79,16 +79,16 @@ function leerM3U(texto) {
   return out;
 }
 
-// "18:00 - Equipo A vs Equipo B (DAZN 1) (FHD) (044)"
+// "18:00 - Equipo A vs Equipo B (DAZN 1) (FHD) (044)"; los ids de Telegram acaban en "(T-044)"
 function leerNombreEvento(nombre) {
-  let resto = nombre, calidad = "";
+  let resto = nombre, calidad = "", tg = false;
   let p = ultimoParentesis(resto);
-  if (p && /^[0-9a-f]{3}$/i.test(p[1])) { resto = p[0]; p = ultimoParentesis(resto); }
+  if (p && /^(T-)?[0-9a-f]{3}$/i.test(p[1])) { tg = /^T-/i.test(p[1]); resto = p[0]; p = ultimoParentesis(resto); }
   if (p && p[1] in RANGO_CALIDAD) { calidad = p[1]; resto = p[0]; p = ultimoParentesis(resto); }
   let canal = "";
   if (p) { canal = p[1]; resto = p[0]; }
   const m = /^(\d{1,2}:\d{2})\s*-\s*(.*)$/.exec(resto);
-  return { hora: m ? m[1] : "", partido: (m ? m[2] : resto).trim(), canal: canal.trim(), calidad };
+  return { hora: m ? m[1] : "", partido: (m ? m[2] : resto).trim(), canal: canal.trim(), calidad, tg };
 }
 
 // "DAZN BALONCESTO ** (FHD) (E-38e)"
@@ -130,7 +130,7 @@ function construirEventos(entradas) {
       mapa.set(clave, { fecha, hora: n.hora, competicion: comp.join(" | ") || "Otros",
         partido: n.partido, inicio: fechaHora(fecha, n.hora), opciones: [] });
     }
-    mapa.get(clave).opciones.push({ id, canal: n.canal || "Canal", calidad: n.calidad });
+    mapa.get(clave).opciones.push({ id, canal: n.canal || "Canal", calidad: n.calidad, tg: n.tg });
   }
   const eventos = [...mapa.values()];
   for (const ev of eventos) {
@@ -150,7 +150,7 @@ function construirCanales(entradas) {
     // El tvg-id es el nombre normalizado; se le quita la calidad que a veces lleva ("DAZN 1 HD").
     const nombre = (e.attrs["tvg-id"] || e.nombre).trim().replace(/\s+(UHD|FHD|HD|SD|4K)$/i, "");
     if (!mapa.has(nombre)) mapa.set(nombre, { nombre, grupo: e.attrs["group-title"] || "", opciones: [] });
-    mapa.get(nombre).opciones.push({ id, canal: nombre, calidad: calidadCanal(e.nombre) });
+    mapa.get(nombre).opciones.push({ id, canal: nombre, calidad: calidadCanal(e.nombre), tg: /\(T-[0-9a-f]{3}\)\s*$/i.test(e.nombre) });
   }
   const canales = [...mapa.values()];
   for (const c of canales) {
@@ -432,6 +432,7 @@ function abrir(titulo, sub, opciones) {
   $("#opciones").replaceChildren(...opciones.map((o) =>
     el("li", {}, el("a", { href: `acestream://${o.id}` },
       el("span", {}, `${o.canal} (opción ${o.numero})`),
+      o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null))));
   guardarFoco();
   $("#hoja").hidden = false;
