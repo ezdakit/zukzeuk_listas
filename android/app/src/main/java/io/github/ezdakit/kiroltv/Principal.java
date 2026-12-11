@@ -2,7 +2,9 @@ package io.github.ezdakit.kiroltv;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
+import android.net.VpnService;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -41,8 +43,9 @@ public class Principal extends Activity {
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        // El motor tarda unos segundos en arrancar: se lanza ya para tenerlo listo.
-        MotorServicio.arrancar(this);
+        // La VPN primero (para que el motor ya salga por ella) y luego el motor,
+        // que tarda unos segundos en arrancar: se lanza ya para tenerlo listo.
+        if (estado == null) prepararVpn(); else MotorServicio.arrancar(this);
 
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
@@ -90,6 +93,40 @@ public class Principal extends Activity {
         setContentView(web);
         web.requestFocus();
         if (estado == null || web.restoreState(estado) == null) cargarInicio();
+    }
+
+    private static final int PEDIR_VPN = 1;
+
+    /** La primera vez Android pregunta si se permite la VPN. */
+    private void prepararVpn() {
+        if (!Vpn.quiere(this)) { MotorServicio.arrancar(this); return; }
+        Intent permiso = VpnService.prepare(this);
+        if (permiso == null) { arrancarVpnYMotor(); return; }
+        try {
+            startActivityForResult(permiso, PEDIR_VPN);
+        } catch (Exception e) {
+            MotorServicio.arrancar(this);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int codigo, int resultado, Intent datos) {
+        super.onActivityResult(codigo, resultado, datos);
+        if (codigo != PEDIR_VPN) return;
+        if (resultado == RESULT_OK) arrancarVpnYMotor();
+        else {
+            Toast.makeText(this, "Sin VPN: los canales van por tu conexión normal", Toast.LENGTH_LONG).show();
+            MotorServicio.arrancar(this);
+        }
+    }
+
+    private void arrancarVpnYMotor() {
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            Vpn.activar(app);
+            MotorServicio.arrancar(app);
+            handler.post(() -> Toast.makeText(app, Vpn.estado, Toast.LENGTH_LONG).show());
+        }, "vpn").start();
     }
 
     private void cargarInicio() {
@@ -147,7 +184,10 @@ public class Principal extends Activity {
         handler.removeCallbacks(reintentar);
         web.destroy();
         // Al cerrar la app se para el motor (si no, seguiría compartiendo vídeo).
-        if (isFinishing()) MotorServicio.detener(this);
+        if (isFinishing()) {
+            MotorServicio.detener(this);
+            new Thread(Vpn::desactivar, "vpn-fin").start();
+        }
         super.onDestroy();
     }
 }

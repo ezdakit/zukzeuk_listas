@@ -198,7 +198,7 @@ public class Reproductor extends Activity {
                     mostrar("Este canal no tiene fuentes ahora mismo.\nPrueba otra opción.");
                     return;
                 }
-                mostrar("Cargando…\n" + peers + " fuentes · " + vel + " KB/s");
+                mostrar("Cargando…\n" + peers + " fuentes · " + vel + " KB/s\n" + Vpn.estado);
             } catch (Exception ignored) { }
         }
     }
