@@ -216,12 +216,19 @@ function etiquetaFecha(d) {
 function instantanea(hoja = false) {
   return { tab: estado.tab, comp: estado.comp, grupo: estado.grupo, hoja };
 }
+// En la TV, la primera pantalla de cada pestaña ocupa dos pasos del historial: "arriba"
+// (foco en las pestañas) y encima "lista" (foco en la lista). Así Atrás desde la lista
+// sube primero a las pestañas y solo desde ahí sale de la app (la APK avisa antes).
+function conMarcas(s) {
+  const h = history.state || {};
+  return { ...s, arriba: !!h.arriba, lista: !!h.lista };
+}
 // reemplazar: cambia la pantalla sin añadir un paso al historial (pestañas en la TV,
 // para que Atrás desde una pestaña salga de la app en vez de ir a la anterior).
 function navegar(cambio, { reemplazar = false } = {}) {
   guardarFoco();
   Object.assign(estado, cambio);
-  if (reemplazar) history.replaceState(instantanea(), ""); else history.pushState(instantanea(), "");
+  if (reemplazar) history.replaceState(conMarcas(instantanea()), ""); else history.pushState(instantanea(), "");
   window.scrollTo(0, 0);
   pintar();
   if (TV && !reemplazar) enfocarInicio();
@@ -469,6 +476,14 @@ window.addEventListener("popstate", (e) => {
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
+  if (TV && s.arriba) {
+    // Último paso antes de salir: el foco sube a las pestañas.
+    if (!document.activeElement || !document.activeElement.closest(".tabs")) {
+      window.scrollTo(0, 0);
+      enfocar($('.tabs button[aria-selected="true"]'));
+    }
+    return;
+  }
   // En la TV se vuelve a la fila desde la que se entró.
   if (TV && !s.hoja && !enfocarClave(s.foco, "center")) enfocarInicio();
 });
@@ -519,7 +534,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
     .then((reg) => reg.update()).catch(() => {});
 }
-history.replaceState(instantanea(), "");
+history.replaceState(TV ? { ...instantanea(), arriba: true } : instantanea(), "");
 if (TV) iniciarTV();
 cargar();
 
@@ -615,10 +630,17 @@ function iniciarTV() {
   document.addEventListener("keydown", (e) => {
     const dir = FLECHAS[e.key] || { 37: "izquierda", 38: "arriba", 39: "derecha", 40: "abajo" }[e.keyCode];
     if (dir) { e.preventDefault(); mover(dir); return; }
-    if (esAtras(e) && (!$("#hoja").hidden || estado.comp || estado.grupo)) {
+    if (esAtras(e) && (!$("#hoja").hidden || estado.comp || estado.grupo || (history.state || {}).lista)) {
       e.preventDefault();
       history.back();
     }
+  });
+  // Paso "arriba"/"lista" del historial (ver conMarcas): al bajar de las pestañas a la
+  // lista se añade el paso "lista"; si con las flechas se sube a las pestañas, se quita.
+  document.addEventListener("focusin", (e) => {
+    const h = history.state || {};
+    if (h.arriba && $("#lista").contains(e.target)) history.pushState({ ...instantanea(), lista: true }, "");
+    else if (h.lista && e.target.closest(".tabs")) history.back();
   });
   // Listas al día sin tocar nada: se recargan cada pocos minutos y al volver a la app.
   setInterval(() => { if (document.visibilityState === "visible") cargar(); }, RECARGA_TV_MS);
