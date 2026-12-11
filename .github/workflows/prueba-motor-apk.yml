@@ -29,6 +29,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Ver cómo arranca el motor la app oficial
+        run: bash pruebas/motor-apk/decompilar.sh
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
