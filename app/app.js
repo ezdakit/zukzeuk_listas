@@ -16,10 +16,10 @@ const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
 const PRONTO_MS = 30 * 60 * 1000;
 const DURACION_MS = 2 * 3600 * 1000;
 
-// Modo TV (lo decide el script de index.html): botones grandes, mando a distancia,
-// empieza en la pestaña "En juego" y recarga automática de las listas.
+// Modo TV (lo decide el script de index.html): botones grandes, mando a distancia
+// y recarga automática de las listas.
 const TV = document.documentElement.classList.contains("tv");
-const TAB_INICIO = TV ? "ahora" : "eventos";
+const TAB_INICIO = "ahora";
 const RECARGA_TV_MS = 3 * 60 * 1000;
 
 const $ = (s) => document.querySelector(s);
