@@ -17,7 +17,7 @@ const PRONTO_MS = 30 * 60 * 1000;
 const DURACION_MS = 2 * 3600 * 1000;
 
 // Modo TV (lo decide el script de index.html): botones grandes, mando a distancia,
-// pestaña "En juego" y recarga automática de las listas.
+// empieza en la pestaña "En juego" y recarga automática de las listas.
 const TV = document.documentElement.classList.contains("tv");
 const TAB_INICIO = TV ? "ahora" : "eventos";
 const RECARGA_TV_MS = 3 * 60 * 1000;
@@ -352,15 +352,18 @@ function pintarContenido() {
   const activo = (ev) => activa(situacion(ev, ahora));
 
   if (estado.tab === "ahora") {
-    // Solo TV: lo que está en juego o empieza pronto y, debajo, los siguientes partidos.
+    // Lo que está en juego o empieza pronto y, debajo, los siguientes partidos.
+    // En el móvil el buscador filtra las dos partes.
     if (!estado.eventos.length) return vacio(false);
-    const vivos = estado.eventos.filter(activo);
-    const proximos = estado.eventos.filter((ev) => ev.inicio > ahora && !activo(ev)).slice(0, 12);
+    const evs = estado.eventos.filter(pasa);
+    if (!evs.length) return vacio(true);
+    const vivos = evs.filter(activo);
+    const proximos = evs.filter((ev) => ev.inicio > ahora && !activo(ev)).slice(0, 12);
     if (vivos.length) {
       cont.append(el("h3", { class: "seccion ahora" }, "En juego o a punto de empezar"));
       for (const ev of vivos) cont.append(filaEvento(ev, ahora, true));
     } else {
-      cont.append(el("p", { class: "aviso" }, "Ahora mismo no hay nada en juego."));
+      cont.append(el("p", { class: "aviso" }, f ? "Nada de la búsqueda está en juego ahora." : "Ahora mismo no hay nada en juego."));
     }
     if (proximos.length) {
       cont.append(el("h3", { class: "seccion" }, "Próximos"));
@@ -598,13 +601,8 @@ const FLECHAS = { ArrowUp: "arriba", ArrowDown: "abajo", ArrowLeft: "izquierda",
 const esAtras = (e) => ["GoBack", "BrowserBack", "Backspace", "Escape"].includes(e.key) || e.keyCode === 10009 || e.keyCode === 461;
 
 function iniciarTV() {
-  // Las pestañas van arriba, junto al título, con una más: "En juego".
-  const tabs = $(".tabs");
-  const ahora = el("button", { role: "tab", "data-tab": "ahora", "aria-selected": "false" });
-  ahora.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>En juego';
-  ahora.addEventListener("click", () => { navegar({ tab: "ahora", comp: null, grupo: null }, { reemplazar: true }); marcarPestana(); });
-  tabs.prepend(ahora);
-  $("header").insertBefore(tabs, $(".barra"));
+  // Las pestañas van arriba, junto al título.
+  $("header").insertBefore($(".tabs"), $(".barra"));
   const lado = el("div", { class: "lado" }, el("span", { id: "reloj" }), $("#estado"));
   $("header").append(lado);
   marcarPestana();
