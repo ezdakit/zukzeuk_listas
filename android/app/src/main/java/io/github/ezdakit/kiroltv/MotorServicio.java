@@ -57,6 +57,7 @@ public class MotorServicio extends Service {
     static volatile String estado = "Arrancando el motor…";
 
     private static volatile boolean enMarcha = false;
+    private static volatile int generacion = 0;
     private volatile int pid = -1;
     private volatile boolean parar = false;
     private ServerSocket rpc;
@@ -79,6 +80,14 @@ public class MotorServicio extends Service {
         c.stopService(new Intent(c, MotorServicio.class));
     }
 
+    /** Para el motor y lo vuelve a arrancar (p. ej. al encender o apagar la VPN). */
+    static void reiniciar(Context c) throws InterruptedException {
+        detener(c);
+        for (int i = 0; i < 20 && Motor.responde(); i++) Thread.sleep(500);
+        Thread.sleep(500);
+        arrancar(c);
+    }
+
     @Override public IBinder onBind(Intent intent) { return null; }
 
     @Override
@@ -87,7 +96,8 @@ public class MotorServicio extends Service {
         if (!enMarcha) {
             enMarcha = true;
             parar = false;
-            new Thread(this::bucle, "motor").start();
+            final int mia = ++generacion;
+            new Thread(() -> bucle(mia), "motor").start();
         }
         return START_STICKY;
     }
@@ -120,7 +130,7 @@ public class MotorServicio extends Service {
     }
 
     /** Arranca el motor y lo vuelve a arrancar si se cae (como mucho 5 veces). */
-    private void bucle() {
+    private void bucle(int mia) {
         try {
             if (Motor.responde()) {
                 estado = "Usando el motor de Ace Stream ya instalado";
@@ -139,7 +149,7 @@ public class MotorServicio extends Service {
             estado = "No se pudo arrancar el motor: " + e.getMessage();
             Log.e(TAG, "Fallo del motor", e);
         } finally {
-            enMarcha = false;
+            if (mia == generacion) enMarcha = false;
         }
     }
 

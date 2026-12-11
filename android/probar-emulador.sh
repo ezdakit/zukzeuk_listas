@@ -34,7 +34,12 @@ for id in $(python3 -c "import json,sys;[print(h['hash']) for h in json.load(ope
   if [ -n "$bueno" ]; then
     sleep 20
     echo "Tras 20 s más:"; adb logcat -d -s KirolReproductor:* | grep -c "Error del reproductor" | sed 's/^/errores del reproductor: /'
-    adb shell dumpsys media.player 2>/dev/null | grep -iE "video|codec" | head -5
+    echo "---- OK del mando: quitar la VPN y volver a abrir el canal ----"
+    adb logcat -c; adb shell input keyevent KEYCODE_DPAD_CENTER
+    otra=0
+    for i in $(seq 1 60); do sleep 2; adb logcat -d -s KirolReproductor:I | grep -q "Reproduciendo" && { otra=1; break; }; done
+    adb logcat -d -s KirolVpn:* KirolReproductor:* | tail -8
+    [ $otra = 1 ] && echo "RESULTADO SIN VPN: OK, vuelve a reproducir" || echo "RESULTADO SIN VPN: no vuelve a reproducir"
     break
   fi
   adb shell input keyevent KEYCODE_BACK; sleep 3

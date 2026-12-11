@@ -47,6 +47,8 @@ public class Reproductor extends Activity {
     private volatile String urlStat, urlComando, urlVideo;
     private volatile boolean cerrando;
     private int reintentos;
+    private volatile int sesion;
+    private volatile boolean cambiandoVpn;
     private long inicioSesion;
 
     @Override
@@ -78,20 +80,66 @@ public class Reproductor extends Activity {
             mostrar("Canal no válido");
             return;
         }
-        mostrar("Conectando…");
+        mostrar("Conectando…\n" + Vpn.estado);
         MotorServicio.arrancar(this);
         new Thread(this::abrirSesion, "sesion").start();
     }
 
     private void mostrar(final String texto) {
         handler.post(() -> {
-            aviso.setText(texto);
+            aviso.setText(texto == null ? null : texto + "\n\n" + pista());
             aviso.setVisibility(texto == null ? View.GONE : View.VISIBLE);
         });
     }
 
+    private String pista() {
+        return Vpn.quiere(this) ? "OK: quitar la VPN" : "OK: poner la VPN";
+    }
+
+    /** OK del mando: enciende o apaga la VPN, reinicia el motor y vuelve a abrir el canal. */
+    @Override
+    public boolean onKeyDown(int codigo, android.view.KeyEvent ev) {
+        if (codigo == android.view.KeyEvent.KEYCODE_DPAD_CENTER || codigo == android.view.KeyEvent.KEYCODE_ENTER
+                || codigo == android.view.KeyEvent.KEYCODE_BUTTON_A || codigo == android.view.KeyEvent.KEYCODE_NUMPAD_ENTER) {
+            if (!cambiandoVpn && id != null) cambiarVpn();
+            return true;
+        }
+        return super.onKeyDown(codigo, ev);
+    }
+
+    private void cambiarVpn() {
+        cambiandoVpn = true;
+        final boolean poner = !Vpn.quiere(this);
+        sesion++;
+        if (player != null) { player.release(); player = null; }
+        final String cmd = urlComando;
+        urlStat = urlComando = urlVideo = null;
+        new Thread(() -> {
+            try {
+                if (cmd != null) try { Motor.get(cmd + "?method=stop", 5000); } catch (Exception ignored) { }
+                if (poner && android.net.VpnService.prepare(this) != null) {
+                    mostrar("Para poner la VPN, cierra la app y ábrela otra vez:\nAndroid te pedirá permiso.");
+                    Vpn.guardar(this, true);
+                    return;
+                }
+                Vpn.guardar(this, poner);
+                mostrar(poner ? "Poniendo la VPN…" : "Quitando la VPN…");
+                if (poner) Vpn.activar(this); else Vpn.desactivar();
+                mostrar("Reiniciando el motor…\n" + Vpn.estado);
+                MotorServicio.reiniciar(this);
+                reintentos = 0;
+                new Thread(this::abrirSesion, "sesion").start();
+            } catch (Exception e) {
+                mostrar("Error: " + e.getMessage());
+            } finally {
+                cambiandoVpn = false;
+            }
+        }, "vpn-cambio").start();
+    }
+
     /** Espera al motor, abre la sesión del canal y arranca el reproductor. */
     private void abrirSesion() {
+        final int mia = sesion;
         try {
             long t0 = System.currentTimeMillis();
             while (!Motor.responde()) {
@@ -116,7 +164,7 @@ public class Reproductor extends Activity {
             inicioSesion = System.currentTimeMillis();
             Log.i(TAG, "Sesión abierta: " + urlVideo);
             handler.post(this::reproducir);
-            vigilar();
+            vigilar(mia);
         } catch (Exception e) {
             Log.w(TAG, "Fallo al abrir el canal", e);
             if (!cerrando) mostrar("No se pudo abrir el canal.\n" + e.getMessage());
@@ -184,8 +232,8 @@ public class Reproductor extends Activity {
     }
 
     /** Mientras no hay imagen, enseña cuántas fuentes tiene el canal. */
-    private void vigilar() {
-        while (!cerrando && urlStat != null) {
+    private void vigilar(int mia) {
+        while (!cerrando && urlStat != null && mia == sesion) {
             try {
                 Thread.sleep(2000);
                 boolean listo = player != null && aviso.getVisibility() == View.GONE;
@@ -198,6 +246,7 @@ public class Reproductor extends Activity {
                     mostrar("Este canal no tiene fuentes ahora mismo.\nPrueba otra opción.");
                     return;
                 }
+                if (mia != sesion) return;
                 mostrar("Cargando…\n" + peers + " fuentes · " + vel + " KB/s\n" + Vpn.estado);
             } catch (Exception ignored) { }
         }

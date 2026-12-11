@@ -60,6 +60,10 @@ final class Vpn {
         return prefs(c).getBoolean("activa", true);
     }
 
+    static void guardar(Context c, boolean activa) {
+        prefs(c).edit().putBoolean("activa", activa).apply();
+    }
+
     private static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences("vpn", Context.MODE_PRIVATE);
     }
