@@ -1,0 +1,23 @@
+# Temporal: diagnóstico del aviso de "premium" del motor. Se borrará.
+name: Diagnóstico motor
+on:
+  push:
+    branches: [claude/project-thread-1khyns]
+    paths: [".github/workflows/diagnostico-motor.yml"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar
+        run: |
+          curl -fsSL -o core.apk https://download.acestream.media/products/android/acestream-core/x86/latest
+          mkdir x && unzip -q core.apk -d x
+          mkdir py && unzip -q x/assets/engine/x86_private_res.zip -d py
+          echo "== ficheros .py raíz"; ls py
+          echo "== grep premium/proxy en .py"; grep -rniE "premium|proxy_server|proxy-server|disable_ads|show_ads|bonus" py --include=*.py | grep -v "data/plugins" | cut -c1-220 | head -60
+          echo "== cadenas en .so"; for f in py/acestreamengine/*.so; do strings "$f" | grep -iE "premium|proxy server|external player|show_dialog|showDialog|startInternalActivity|need_premium|ads" | sort -u | head -25 | sed "s|^|$(basename $f): |"; done
+          curl -sSL -o jadx.zip https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip && unzip -q jadx.zip -d jadx
+          jadx/bin/jadx -q -d dec core.apk >/dev/null 2>&1 || true
+          echo "== Java: premium/proxy"; grep -rniE "premium|ProxyServer|proxy_server|product_key|productKey" dec/sources/org/acestream --include=*.java | cut -c1-220 | head -60
+          echo "== RPC module"; f=$(grep -rl "class PyRpcModule" dec/sources | head -1); grep -n "public .*(" "$f" | head -70
