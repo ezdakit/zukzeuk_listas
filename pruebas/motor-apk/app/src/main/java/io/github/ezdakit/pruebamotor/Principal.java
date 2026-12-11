@@ -303,6 +303,11 @@ public class Principal extends Activity {
                 hacerEjecutable(new File(p.getString(1)));
                 return true;
             }
+            case "getLocale": return Locale.getDefault().toString();
+            case "isAndroidTv": return true;
+            case "hasBrowser": return false;
+            case "hasWebView": return true;
+            case "onEvent":
             case "logDebug":
             case "makeToast":
             case "showNotification":
