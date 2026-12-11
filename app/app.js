@@ -440,6 +440,7 @@ function abrir(titulo, sub, opciones) {
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null))));
   guardarFoco();
   $("#hoja").hidden = false;
+  $("#hoja .panel").scrollTop = 0;
   history.pushState(instantanea(true), "");
   if (TV) enfocar($("#opciones a"));
 }
@@ -524,7 +525,19 @@ function enfocar(e, bloque = "center") {
   e.focus({ preventScroll: true });
   // Las filas de arriba de la lista se ven enteras; el resto se centra.
   if ($("#lista").contains(e)) e.scrollIntoView({ block: bloque });
+  else verEnPanel(e);
   return true;
+}
+// En la ventana de opciones (canal o partido con muchos enlaces) la lista se desplaza
+// dentro del panel: el enlace con el foco se queda siempre a la vista, con margen
+// para ver también el siguiente.
+function verEnPanel(e) {
+  const panel = e.closest(".panel");
+  if (!panel || panel.scrollHeight <= panel.clientHeight) return;
+  const p = panel.getBoundingClientRect(), q = e.getBoundingClientRect();
+  const margen = Math.min(q.height * 1.2, p.height / 4);
+  if (q.bottom > p.bottom - margen) panel.scrollTop += q.bottom - p.bottom + margen;
+  else if (q.top < p.top + margen) panel.scrollTop -= p.top + margen - q.top;
 }
 function enfocarClave(clave, bloque) {
   if (!clave) return false;
