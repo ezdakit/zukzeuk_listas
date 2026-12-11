@@ -1,82 +1,8 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "QmbDUfswzCrwSRtU8JbL7GQpp5Q1M3SCeFWjbFxkcsEAnL",
-  "generado_utc": "2026-12-11T10:35:11+00:00",
+  "elcano_cid": "QmT6ZymJAivAjnVip4ThjjfszoUnneNdWi5i7e5r93GGzk",
+  "generado_utc": "2026-12-11T15:35:28+00:00",
   "agenda": [
-    {
-      "fecha": "11/12/2026",
-      "hora": "09:00",
-      "competicion": "A-League Women",
-      "partido": "Western Sydney Women vs Newcastle Jets Women",
-      "canales": [
-        "A-Leagues YouTube"
-      ],
-      "local": "Western Sydney Women",
-      "visitante": "Newcastle Jets Women",
-      "canales_equivalencia": []
-    },
-    {
-      "fecha": "11/12/2026",
-      "hora": "09:30",
-      "competicion": "AfrAsia Bank Mauritius Open",
-      "partido": "Jornada 2",
-      "canales": [
-        "Movistar Golf (M68)"
-      ],
-      "canales_equivalencia": [
-        "Movistar Golf (M68)"
-      ]
-    },
-    {
-      "fecha": "11/12/2026",
-      "hora": "09:40",
-      "competicion": "A-League",
-      "partido": "Adelaide Utd. vs Macarthur FC",
-      "canales": [
-        "A-Leagues YouTube"
-      ],
-      "local": "Adelaide Utd.",
-      "visitante": "Macarthur FC",
-      "canales_equivalencia": []
-    },
-    {
-      "fecha": "11/12/2026",
-      "hora": "11:45",
-      "competicion": "A-League",
-      "partido": "Perth Glory vs Melbourne City",
-      "canales": [
-        "A-Leagues YouTube"
-      ],
-      "local": "Perth Glory",
-      "visitante": "Melbourne City",
-      "canales_equivalencia": []
-    },
-    {
-      "fecha": "11/12/2026",
-      "hora": "12:00",
-      "competicion": "UEFA Youth League",
-      "partido": "Sorteo Dieciseisavos de Final",
-      "canales": [
-        "UEFA TV"
-      ],
-      "canales_equivalencia": []
-    },
-    {
-      "fecha": "11/12/2026",
-      "hora": "13:00",
-      "competicion": "Master Final",
-      "partido": "1/4 Final Femenino Premier Padel Finals",
-      "canales": [
-        "Red Bull TV",
-        "M+ Vamos (11 y 50)",
-        "M+ #Vamos Bar (307)",
-        "M+ Deportes (63)"
-      ],
-      "canales_equivalencia": [
-        "M+ Vamos (11 y 50)",
-        "M+ Deportes (63)"
-      ]
-    },
     {
       "fecha": "11/12/2026",
       "hora": "14:00",
@@ -176,6 +102,7 @@
         "DAZN (Ver en directo)",
         "DAZN App Gratis (Ver gratis)",
         "DAZN Baloncesto 3 (M76 O128)",
+        "RTVE Play",
         "Marca YouTube",
         "Esport3 (Cataluña)"
       ],
@@ -207,11 +134,13 @@
       "partido": "Sorteo Brasil 2027",
       "canales": [
         "Movistar Plus+ (M8)",
+        "M+ Liga de Campeones (M60 O115)",
         "Teledeporte",
         "RTVE Play"
       ],
       "canales_equivalencia": [
         "Movistar Plus+ (M8)",
+        "M+ Liga de Campeones (M60 O115)",
         "Teledeporte"
       ]
     },
@@ -297,12 +226,14 @@
       "partido": "Al-Ittihad Jeddah Club vs Al Ahli",
       "canales": [
         "M+ Vamos 2 (51)",
-        "M+ #Vamos Bar 2 (308)"
+        "M+ #Vamos Bar 2 (308)",
+        "M+ Liga de Campeones 2 (M61 O117)"
       ],
       "local": "Al-Ittihad Jeddah Club",
       "visitante": "Al Ahli",
       "canales_equivalencia": [
-        "M+ Vamos 2 (51)"
+        "M+ Vamos 2 (51)",
+        "M+ Liga de Campeones 2 (M61 O117)"
       ]
     },
     {
@@ -465,6 +396,21 @@
     {
       "fecha": "11/12/2026",
       "hora": "20:30",
+      "competicion": "EHF Europeo Femenino Main Round",
+      "partido": "Holanda vs Francia",
+      "canales": [
+        "Teledeporte",
+        "RTVE Play"
+      ],
+      "local": "Holanda",
+      "visitante": "Francia",
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
+    },
+    {
+      "fecha": "11/12/2026",
+      "hora": "20:30",
       "competicion": "2. Liga",
       "partido": "ASK Voitsberg vs Blau Weiß Linz",
       "canales": [
@@ -543,8 +489,7 @@
       "partido": "BC Partizan Beograd vs Barça Basket",
       "canales": [
         "Movistar Plus+ (M8)",
-        "M+ Baloncesto (M66)",
-        "M+ #Vamos Bar (307)"
+        "M+ Baloncesto (M66)"
       ],
       "local": "BC Partizan Beograd",
       "visitante": "Barça Basket",
@@ -677,6 +622,18 @@
       ],
       "local": "Talleres Córdoba Femenino",
       "visitante": "Boca Juniors Femenino",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "00:00",
+      "competicion": "Título Mundial Peso Pesado",
+      "partido": "T. Fury vs A. Joshua",
+      "canales": [
+        "Netflix"
+      ],
+      "local": "T. Fury",
+      "visitante": "A. Joshua",
       "canales_equivalencia": []
     },
     {
@@ -940,6 +897,21 @@
     },
     {
       "fecha": "12/12/2026",
+      "hora": "11:00",
+      "competicion": "Primera Federación Femenina",
+      "partido": "Ourense FSF vs FSF O Castro",
+      "canales": [
+        "Teledeporte",
+        "RTVE Play"
+      ],
+      "local": "Ourense FSF",
+      "visitante": "FSF O Castro",
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
+    },
+    {
+      "fecha": "12/12/2026",
       "hora": "12:00",
       "competicion": "Bundesliga Femenina",
       "partido": "Werder Bremen Femenino vs Eintracht Frankfurt Femenino",
@@ -993,6 +965,22 @@
     {
       "fecha": "12/12/2026",
       "hora": "12:00",
+      "competicion": "Tercera Federación Grupo 6",
+      "partido": "Villarreal C vs Hércules B",
+      "canales": [
+        "Villarreal TV",
+        "VillarrealCF YouTube",
+        "Twitch VillarrealCF",
+        "Facebook Live Villarreal CF",
+        "Twitter Villarreal CF"
+      ],
+      "local": "Villarreal C",
+      "visitante": "Hércules B",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "12:00",
       "competicion": "Tercera Federación Grupo 12",
       "partido": "Real Unión Tenerife vs SD Villaverde Norte",
       "canales": [
@@ -1033,11 +1021,15 @@
       "competicion": "Liga Prime Torneo Apertura",
       "partido": "Palma Futsal vs Barça FS",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "Teledeporte",
+        "RTVE Play"
       ],
       "local": "Palma Futsal",
       "visitante": "Barça FS",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "12/12/2026",
@@ -1071,6 +1063,30 @@
       "canales_equivalencia": [
         "Primera Federación (M53 O125)"
       ]
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "13:00",
+      "competicion": "Tercera Federación Grupo 12",
+      "partido": "Panadería Pulido vs UD San Fernando",
+      "canales": [
+        "Deportes TVCanaria YouTube"
+      ],
+      "local": "Panadería Pulido",
+      "visitante": "UD San Fernando",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "13:00",
+      "competicion": "División Honor Juvenil Grupo 4",
+      "partido": "Sevilla FC Academy vs UD Almería Academy",
+      "canales": [
+        "Sevilla FC +"
+      ],
+      "local": "Sevilla FC Academy",
+      "visitante": "UD Almería Academy",
+      "canales_equivalencia": []
     },
     {
       "fecha": "12/12/2026",
@@ -1170,6 +1186,21 @@
       "local": "Mantova 1911",
       "visitante": "Benevento",
       "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "15:00",
+      "competicion": "EHF Europeo Femenino Main Round",
+      "partido": "Montenegro vs España",
+      "canales": [
+        "Teledeporte",
+        "RTVE Play"
+      ],
+      "local": "Montenegro",
+      "visitante": "España",
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "12/12/2026",
@@ -1283,15 +1314,12 @@
       "partido": "Madrid CFF vs FC Badalona Women",
       "canales": [
         "DAZN (Ver en directo)",
-        "Teledeporte",
         "RTVE Play",
         "Esport3 Web"
       ],
       "local": "Madrid CFF",
       "visitante": "FC Badalona Women",
-      "canales_equivalencia": [
-        "Teledeporte"
-      ]
+      "canales_equivalencia": []
     },
     {
       "fecha": "12/12/2026",
@@ -1360,6 +1388,18 @@
     {
       "fecha": "12/12/2026",
       "hora": "16:00",
+      "competicion": "División de Honor",
+      "partido": "UE Santboiana vs Alcobendas Rugby",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "UE Santboiana",
+      "visitante": "Alcobendas Rugby",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "16:00",
       "competicion": "Ultimate Tennis Showdown 1/4 de Final",
       "partido": "F. Auger-Aliassime vs L. Borg",
       "canales": [
@@ -1379,13 +1419,11 @@
       "canales": [
         "TV FootballClub (Acceder)",
         "FANPLAY TV",
-        "Esport3 (Cataluña)",
         "LaLiga TV M4"
       ],
       "local": "Juventud Torremolinos CF",
       "visitante": "CE Europa",
       "canales_equivalencia": [
-        "Esport3 (Cataluña)",
         "LaLiga TV M4"
       ]
     },
@@ -1515,7 +1553,8 @@
       "competicion": "Primera Federación Femenina",
       "partido": "Torreblanca Melilla vs LBTL Alcantarilla FS",
       "canales": [
-        "FutsalRFEF YouTube"
+        "FutsalRFEF YouTube",
+        "TV Melilla"
       ],
       "local": "Torreblanca Melilla",
       "visitante": "LBTL Alcantarilla FS",
@@ -1560,15 +1599,11 @@
       "competicion": "Primera Federación Grupo 1",
       "partido": "Zamora vs Barakaldo",
       "canales": [
-        "TV FootballClub (Acceder)",
-        "FANPLAY TV",
-        "LaLiga TV M4"
+        "APLAZADO"
       ],
       "local": "Zamora",
       "visitante": "Barakaldo",
-      "canales_equivalencia": [
-        "LaLiga TV M4"
-      ]
+      "canales_equivalencia": []
     },
     {
       "fecha": "12/12/2026",
@@ -1634,15 +1669,11 @@
       "competicion": "Liga Prime Torneo Apertura",
       "partido": "ElPozo Murcia vs Viña Albali Valdepeñas",
       "canales": [
-        "DAZN (Ver en directo)",
-        "Teledeporte",
-        "RTVE Play"
+        "DAZN (Ver en directo)"
       ],
       "local": "ElPozo Murcia",
       "visitante": "Viña Albali Valdepeñas",
-      "canales_equivalencia": [
-        "Teledeporte"
-      ]
+      "canales_equivalencia": []
     },
     {
       "fecha": "12/12/2026",
@@ -1698,18 +1729,6 @@
     {
       "fecha": "12/12/2026",
       "hora": "17:00",
-      "competicion": "Primera Federación Femenina",
-      "partido": "Ourense FSF vs FSF O Castro",
-      "canales": [
-        "FutsalRFEF YouTube"
-      ],
-      "local": "Ourense FSF",
-      "visitante": "FSF O Castro",
-      "canales_equivalencia": []
-    },
-    {
-      "fecha": "12/12/2026",
-      "hora": "17:00",
       "competicion": "Segunda Federación Grupo 2",
       "partido": "Peña Sport vs CD Ebro",
       "canales": [
@@ -1742,6 +1761,18 @@
       ],
       "local": "Intercity",
       "visitante": "Orihuela",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "17:00",
+      "competicion": "Tercera Federación Grupo 8",
+      "partido": "Cristo Atlético vs Calasanz",
+      "canales": [
+        "Elviphotoss YouTube"
+      ],
+      "local": "Cristo Atlético",
+      "visitante": "Calasanz",
       "canales_equivalencia": []
     },
     {
@@ -1926,6 +1957,18 @@
       ],
       "local": "CD Laguna",
       "visitante": "CD San Miguel",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "18:00",
+      "competicion": "Tercera Federación Grupo 17",
+      "partido": "At. Monzón vs Andorra CF",
+      "canales": [
+        "Lacronicadeportes.es"
+      ],
+      "local": "At. Monzón",
+      "visitante": "Andorra CF",
       "canales_equivalencia": []
     },
     {
@@ -2207,6 +2250,19 @@
     },
     {
       "fecha": "12/12/2026",
+      "hora": "18:45",
+      "competicion": "Título Interino Peso Pluma",
+      "partido": "J. Quiles vs A. Segovia",
+      "canales": [
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
+      ],
+      "local": "J. Quiles",
+      "visitante": "A. Segovia",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "12/12/2026",
       "hora": "19:00",
       "competicion": "Primera FEB Liga Regular",
       "partido": "Albacete Basket vs Coviran Granada",
@@ -2265,6 +2321,18 @@
       "canales_equivalencia": [
         "M+ Deportes 2 (64)"
       ]
+    },
+    {
+      "fecha": "12/12/2026",
+      "hora": "19:00",
+      "competicion": "WSE Women's Champions League",
+      "partido": "CP Vila-Sana vs Club Patín Fraga",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "CP Vila-Sana",
+      "visitante": "Club Patín Fraga",
+      "canales_equivalencia": []
     },
     {
       "fecha": "12/12/2026",
@@ -2779,12 +2847,14 @@
       "canales": [
         "M+ Vamos (11 y 50)",
         "M+ #Vamos Bar (307)",
-        "Fanatiz (Ver en directo)"
+        "Fanatiz (Ver en directo)",
+        "M+ Liga de Campeones (M60 O115)"
       ],
       "local": "Rosario Central",
       "visitante": "River Plate",
       "canales_equivalencia": [
-        "M+ Vamos (11 y 50)"
+        "M+ Vamos (11 y 50)",
+        "M+ Liga de Campeones (M60 O115)"
       ]
     },
     {
@@ -3419,7 +3489,8 @@
       "competicion": "Segunda Federación Grupo 5",
       "partido": "Valladolid Promesas vs Salamanca UDS",
       "canales": [
-        "TV FootballClub (Acceder)"
+        "TV FootballClub (Acceder)",
+        "La 7 (Castilla y León)"
       ],
       "local": "Valladolid Promesas",
       "visitante": "Salamanca UDS",
@@ -3597,6 +3668,7 @@
       "competicion": "Tercera Federación Grupo 6",
       "partido": "At. Levante vs CD Acero",
       "canales": [
+        "FFCV YouTube",
         "La Ocho Mediterráneo"
       ],
       "local": "At. Levante",
@@ -3796,6 +3868,18 @@
     {
       "fecha": "13/12/2026",
       "hora": "12:30",
+      "competicion": "Tercera Federación Grupo 5",
+      "partido": "L'Hospitalet vs Vilassar de Mar",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "L'Hospitalet",
+      "visitante": "Vilassar de Mar",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "13/12/2026",
+      "hora": "12:30",
       "competicion": "Tercera Federación Grupo 9",
       "partido": "At. Marbella Bpié. vs FC Marbellí",
       "canales": [
@@ -3937,9 +4021,12 @@
       "partido": "Glasgow (Escocia) Carrera femenina",
       "canales": [
         "HBO MAX",
+        "Teledeporte",
         "RTVE Play"
       ],
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "13/12/2026",
@@ -4091,10 +4178,12 @@
       "canales": [
         "HBO MAX",
         "DAZN (Ver en directo)",
+        "Teledeporte",
         "RTVE Play",
         "Eurosport 2"
       ],
       "canales_equivalencia": [
+        "Teledeporte",
         "Eurosport 2"
       ]
     },
@@ -4257,6 +4346,18 @@
       "canales_equivalencia": [
         "LaLiga TV M3"
       ]
+    },
+    {
+      "fecha": "13/12/2026",
+      "hora": "16:00",
+      "competicion": "Liga Élite Cataluña",
+      "partido": "Martorell vs Singuerlin CF",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "Martorell",
+      "visitante": "Singuerlin CF",
+      "canales_equivalencia": []
     },
     {
       "fecha": "13/12/2026",
@@ -4771,6 +4872,18 @@
       "canales_equivalencia": [
         "DAZN Baloncesto 3 (M76 O128)"
       ]
+    },
+    {
+      "fecha": "13/12/2026",
+      "hora": "18:00",
+      "competicion": "Tercera Federación Grupo 5",
+      "partido": "Badalona vs FE Grama",
+      "canales": [
+        "La Xarxa+"
+      ],
+      "local": "Badalona",
+      "visitante": "FE Grama",
+      "canales_equivalencia": []
     },
     {
       "fecha": "13/12/2026",
