@@ -357,7 +357,8 @@ function pintarContenido() {
     if (!estado.eventos.length) return vacio(false);
     const evs = estado.eventos.filter(pasa);
     if (!evs.length) return vacio(true);
-    const vivos = evs.filter(activo);
+    // Los que empiezan más tarde, arriba.
+    const vivos = evs.filter(activo).sort((a, b) => b.inicio - a.inicio);
     const proximos = evs.filter((ev) => ev.inicio > ahora && !activo(ev)).slice(0, 12);
     if (vivos.length) {
       cont.append(el("h3", { class: "seccion ahora" }, "En juego o a punto de empezar"));
