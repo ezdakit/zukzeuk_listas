@@ -8,7 +8,10 @@ Variables de entorno:
     TG_API_ID, TG_API_HASH, TG_SESSION   credenciales (secretos de Actions)
     TG_CHAT        id del grupo (t.me/c/2228968918/... -> -1002228968918)
     TG_TOPIC       id del tema dentro del grupo (61); vacío = todo el grupo
-    TG_HORAS       solo mensajes de las últimas N horas (por defecto 36)
+    TG_HORAS       solo mensajes de las últimas N horas (por defecto 48)
+    TG_TANDA       horas de una tanda: solo se toman los mensajes hasta N horas más
+                   antiguos que el más reciente (por defecto 6), para no mezclar la
+                   publicación de hoy con la de ayer
     TG_SALIDA      fichero de salida (telegram.json)
 """
 import json
@@ -64,7 +67,8 @@ def main():
         return 0
     chat = int(os.getenv("TG_CHAT", "-1002228968918"))
     tema = os.getenv("TG_TOPIC", "61").strip()
-    horas = float(os.getenv("TG_HORAS", "36"))
+    horas = float(os.getenv("TG_HORAS", "48"))
+    tanda = float(os.getenv("TG_TANDA", "6"))
     salida = os.getenv("TG_SALIDA", "telegram.json")
     desde = datetime.now(timezone.utc) - timedelta(hours=horas)
 
@@ -77,6 +81,11 @@ def main():
         for msg in client.iter_messages(grupo, limit=200, **kwargs):
             if msg.date < desde:
                 break
+            if not extraer(msg.message):
+                continue
+            if mensajes == 0:
+                # El primero con ids es el más reciente: la tanda va hasta TG_TANDA horas antes.
+                desde = max(desde, msg.date - timedelta(hours=tanda))
             mensajes += 1
             for titulo, h in extraer(msg.message):
                 if h in vistos:
@@ -91,16 +100,19 @@ def main():
                     "fecha": msg.date.isoformat(),
                     "primera_linea": (msg.message or "").strip().splitlines()[0] if msg.message else "",
                 })
+    if not entradas:
+        print(f"Ningún id en las últimas {horas:g} h; no se toca {salida}.")
+        return 0
     datos = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "fuente": f"telegram {chat}/{tema or '-'}",
+        "fuente": "telegram",
         "mensajes": mensajes,
         "count": len(entradas),
         "hashes": entradas,
     }
     with open(salida, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False, indent=2)
-    print(f"{mensajes} mensajes de las últimas {horas:g} h, {len(entradas)} ids -> {salida}")
+    print(f"{mensajes} mensajes con ids (tanda de {tanda:g} h dentro de las últimas {horas:g} h), {len(entradas)} ids -> {salida}")
     for e in entradas[:15]:
         print(f"  {e['title']:<40} {e['hash']}")
     return 0

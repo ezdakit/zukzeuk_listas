@@ -134,3 +134,18 @@ El workflow sube las salidas a la raíz de la rama `main`, así que se pueden us
 | `eventos.json` | https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/eventos.json |
 | `elcano.json` | https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/elcano.json |
 | `scraper.log` | https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/scraper.log |
+
+## Telegram: canal "Eventos Acestream"
+
+Segunda fuente de ids. El paso "Leer ids del canal de Telegram" de `scrape.yml` ejecuta
+`telegram/leer_canal.py`, que entra con una cuenta miembro del grupo y guarda en `telegram.json`
+los pares "Canal calidad estrellas" + id de la última tanda publicada (por defecto, los mensajes
+hasta 6 h más antiguos que el más reciente, dentro de las últimas 48 h).
+
+- Secretos de Actions: `TG_API_ID`, `TG_API_HASH`, `TG_SESSION` (la sesión se crea una vez con
+  `telegram/generar_sesion.py`). Si faltan o la sesión deja de valer, el paso falla sin parar el resto.
+- Variables: `TG_CHAT`, `TG_TOPIC`, `TG_HORAS`, `TG_TANDA` (en `leer_canal.py`); en el script,
+  `TELEGRAM_FILE` y `TELEGRAM_MAX_HORAS` (30 h: un `telegram.json` más viejo no se usa).
+- Los ids se añaden a los de Elcano sin repetir hashes y salen en `ezdakit.m3u` con la marca `(T-xxx)`
+  (los de Elcano llevan `(E-xxx)`) y en `ezdakit_eventos.m3u` igual que los demás. Grupo, logo y
+  `tvg-id` se copian de la entrada de Elcano con el mismo nombre de canal.

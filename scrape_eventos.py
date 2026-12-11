@@ -98,6 +98,10 @@ ELCANO_COPIA_MAX_HORAS = float(os.getenv("ELCANO_COPIA_MAX_HORAS", "24"))
 OUTPUT_FILE = os.getenv("OUTPUT_FILE", "eventos.json")
 ELCANO_FILE = os.getenv("ELCANO_FILE", "elcano.json")
 CHANNELS_M3U = os.getenv("CHANNELS_M3U", "ezdakit.m3u")
+# Ids del canal de Telegram "Eventos Acestream" (los deja telegram/leer_canal.py antes del script).
+# Se añaden a los de Elcano con la marca (T-xxx); se ignoran si son más viejos que TELEGRAM_MAX_HORAS.
+TELEGRAM_FILE = os.getenv("TELEGRAM_FILE", "telegram.json")
+TELEGRAM_MAX_HORAS = float(os.getenv("TELEGRAM_MAX_HORAS", "30"))
 EVENTS_M3U = os.getenv("EVENTS_M3U", "ezdakit_eventos.m3u")
 EQUIVALENCIAS_FILE = os.getenv("EQUIVALENCIAS_FILE", "equivalencias_canales.json")
 SCRAPER_LOG_FILE = os.getenv("SCRAPER_LOG_FILE", "scraper.log")        # control de ejecuciones
@@ -556,13 +560,14 @@ def build_channels_m3u(elcano, path):
             omitidos += 1
             continue
         base, quality, stars = split_title(item.get("title"))
-        partes = [base.upper(), stars, f"({quality})" if quality else "", f"(E-{h[:3]})"]
+        marca = item.get("fuente") or "E"
+        partes = [base.upper(), stars, f"({quality})" if quality else "", f"({marca}-{h[:3]})"]
         name = " ".join(p for p in partes if p)
         tvg_id, group = attr(item.get("tvg_id") or base or "Unknown"), attr(item.get("group", ""))
         lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{attr(name)}" group-title="{group}",{name}')
         lines.append(CHANNELS_URL_TEMPLATE.format(hash=h))
     if omitidos:
-        log(f"{omitidos} entradas de Elcano sin hash válido omitidas en {path}", "WARN")
+        log(f"{omitidos} entradas sin hash válido omitidas en {path}", "WARN")
     if lines:
         write_m3u(path, lines)
     else:
@@ -1107,6 +1112,10 @@ def _fmt_fichero_remoto(titulo, c, es_hashes):
                 + (f" · útiles tras combinar: {comb['utiles_total']}" if comb.get("utiles_total") is not None else "")
             )
 
+    tg = c.get("telegram") if es_hashes else None
+    if tg is not None:
+        out.append(f"  Telegram:         {tg.get('anadidos', 0)} ids añadidos (T-xxx) · telegram.json de {tg.get('fecha_json') or '—'}")
+
     fallidas = _fmt_fuentes_fallidas(c.get("fallos"))
     if fallidas:
         out.append(f"  Fuentes fallidas: {fallidas}")
@@ -1193,6 +1202,52 @@ def actualizar_scraper_log(ctrl):
 # ============================================================================
 # Hilo principal
 # ============================================================================
+def cargar_telegram():
+    """Entradas de telegram.json si es reciente; [] si no hay o está caducado."""
+    try:
+        with open(TELEGRAM_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        gen = datetime.fromisoformat(data["generated"])
+        edad = (datetime.now(timezone.utc) - gen).total_seconds() / 3600
+        entradas = [x for x in data.get("hashes", []) if HASH_RE.match((x.get("hash") or "").strip())]
+    except FileNotFoundError:
+        log(f"Sin {TELEGRAM_FILE}: no se añaden ids de Telegram")
+        return [], None
+    except Exception as e:  # noqa: BLE001
+        log(f"{TELEGRAM_FILE} no se puede leer: {type(e).__name__}: {e}", "WARN")
+        return [], None
+    if edad > TELEGRAM_MAX_HORAS:
+        log(f"{TELEGRAM_FILE} tiene {edad:.0f} h (máximo {TELEGRAM_MAX_HORAS:g}); no se usa", "WARN")
+        return [], data.get("generated")
+    log(f"Telegram: {len(entradas)} ids de {TELEGRAM_FILE} ({edad:.1f} h)")
+    return entradas, data.get("generated")
+
+
+def combinar_telegram(elcano, entradas_tg):
+    """Copia de elcano con los ids de Telegram añadidos (marca T, sin repetir hashes).
+    Grupo, logo y tvg-id se toman de la entrada de Elcano con el mismo nombre base."""
+    if not entradas_tg:
+        return elcano, 0
+    por_base = {}
+    for it in elcano.get("hashes", []):
+        por_base.setdefault(norm(split_title(it.get("title"))[0]), it)
+    vistos = {(it.get("hash") or "").strip().lower() for it in elcano.get("hashes", [])}
+    extra = []
+    for x in entradas_tg:
+        h = x["hash"].strip().lower()
+        if h in vistos:
+            continue
+        vistos.add(h)
+        base = split_title(x.get("title"))[0]
+        ref = por_base.get(norm(base), {})
+        extra.append({
+            "title": x.get("title") or base, "hash": h, "fuente": "T",
+            "group": ref.get("group", "TELEGRAM"), "logo": ref.get("logo", ""),
+            "tvg_id": ref.get("tvg_id") or base,
+        })
+    return dict(elcano, hashes=list(elcano.get("hashes", [])) + extra), len(extra)
+
+
 def _cargar_copia_elcano():
     try:
         with open(ELCANO_FILE, "rb") as f:
@@ -1344,10 +1399,14 @@ def ejecutar(errores):
                     "error": "no se pudo descargar y no hay copia válida", "fallos": list(_FALLOS_ELCANO),
                 }
 
-        if elcano and CTRL["hashes"].get("descargado"):
+        tg_entradas, tg_fecha = cargar_telegram()
+        elcano_mas_tg, n_tg = combinar_telegram(elcano, tg_entradas) if elcano else (None, 0)
+        CTRL["hashes"]["telegram"] = {"fecha_json": tg_fecha, "anadidos": n_tg}
+        if elcano and (CTRL["hashes"].get("descargado") or n_tg):
             try:
-                write_json_if_changed(ELCANO_FILE, elcano)
-                n = build_channels_m3u(elcano, CHANNELS_M3U)
+                if CTRL["hashes"].get("descargado"):
+                    write_json_if_changed(ELCANO_FILE, elcano)
+                n = build_channels_m3u(elcano_mas_tg, CHANNELS_M3U)
                 log(f"{ELCANO_FILE} y {CHANNELS_M3U} actualizados ({n} canales)")
             except Exception as e:  # noqa: BLE001
                 log(f"ERROR guardando los ficheros de Elcano: {type(e).__name__}: {e}", "ERROR")
@@ -1355,6 +1414,9 @@ def ejecutar(errores):
                 errores.append("elcano")
     tabla.append(("Origen de hashes.json", origen_elcano))
     tabla.append(("Streams en Elcano", len(elcano["hashes"]) if elcano else 0))
+    tabla.append(("Streams añadidos de Telegram", n_tg))
+    if elcano:
+        elcano = elcano_mas_tg
 
     stats = None
     equivalencias, origen_eq = {}, "—"
