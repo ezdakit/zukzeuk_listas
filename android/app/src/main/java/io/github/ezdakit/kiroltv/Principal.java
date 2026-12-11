@@ -14,14 +14,19 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 /**
  * Abre la web de KirolEmanaldiak a pantalla completa. La dirección es fija
  * (BuildConfig.URL_APP) y no se puede cambiar desde la tele.
- * Los enlaces acestream:// se pasan a la app de Ace Stream.
+ * Los enlaces acestream:// se abren en el reproductor propio, con el motor de
+ * Acestream que va dentro de la APK (no hace falta instalar Ace Stream).
  */
 public class Principal extends Activity {
 
     private static final long REINTENTO_MS = 15000;
+    private static final Pattern ACESTREAM = Pattern.compile("^acestream://([0-9a-fA-F]{40})");
 
     private WebView web;
     private boolean limpiarHistorial;
@@ -36,6 +41,8 @@ public class Principal extends Activity {
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // El motor tarda unos segundos en arrancar: se lanza ya para tenerlo listo.
+        MotorServicio.arrancar(this);
 
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
@@ -90,9 +97,17 @@ public class Principal extends Activity {
         web.loadUrl(BuildConfig.URL_APP);
     }
 
-    /** Las páginas web se abren dentro; el resto (acestream://, intent://…) en su app. */
+    /**
+     * Las páginas web se abren dentro; acestream:// en el reproductor propio; el
+     * resto (intent://…) en su app.
+     */
     private boolean abrirFuera(String url) {
         if (url.startsWith("http://") || url.startsWith("https://")) return false;
+        Matcher m = ACESTREAM.matcher(url);
+        if (m.find()) {
+            startActivity(new Intent(this, Reproductor.class).putExtra(Reproductor.EXTRA_ID, m.group(1).toLowerCase()));
+            return true;
+        }
         try {
             Intent intent = url.startsWith("intent:")
                 ? Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
@@ -131,6 +146,8 @@ public class Principal extends Activity {
     protected void onDestroy() {
         handler.removeCallbacks(reintentar);
         web.destroy();
+        // Al cerrar la app se para el motor (si no, seguiría compartiendo vídeo).
+        if (isFinishing()) MotorServicio.detener(this);
         super.onDestroy();
     }
 }

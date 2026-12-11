@@ -7,6 +7,14 @@ plugins {
 def urlApp = System.getenv("URL_APP") ?: "https://ezdakit.github.io/zukzeuk_listas/tv/"
 def almacen = System.getenv("FIRMA_ALMACEN")
 
+// Motor de Acestream: lo deja en android/motor/ el script descargar-motor.sh
+// (no se sube al repositorio). Se empaquetan las arquitecturas que haya.
+def dirMotor = rootProject.file("motor")
+def abisMotor = (new File(dirMotor, "jniLibs").listFiles() ?: []).findAll { it.isDirectory() }.collect { it.name }
+if (abisMotor.isEmpty()) {
+    throw new GradleException("Falta el motor de Acestream: ejecuta android/descargar-motor.sh antes de compilar")
+}
+
 android {
     namespace "io.github.ezdakit.kiroltv"
     compileSdk 35
@@ -18,7 +26,16 @@ android {
         versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
         versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
         buildConfigField "String", "URL_APP", "\"" + urlApp + "\""
+        ndk { abiFilters(*abisMotor) }
     }
+    sourceSets {
+        main {
+            jniLibs.srcDirs = [new File(dirMotor, "jniLibs")]
+            assets.srcDirs = [new File(dirMotor, "assets")]
+        }
+    }
+    // El python del motor se ejecuta desde la carpeta de librerías: tienen que ir descomprimidas.
+    packaging { jniLibs { useLegacyPackaging true } }
     buildFeatures { buildConfig true }
 
     signingConfigs {
@@ -42,4 +59,9 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
     lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    // Reproductor de vídeo (MPEG-TS que sirve el motor).
+    implementation "androidx.media3:media3-exoplayer:1.5.1"
 }
