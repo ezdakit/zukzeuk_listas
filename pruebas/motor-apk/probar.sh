@@ -17,10 +17,12 @@ done
 adb logcat -d -s PruebaMotor:* > $OUT/logcat-prueba.txt
 adb logcat -d > $OUT/logcat-todo.txt
 adb shell cat /sdcard/Android/data/$PKG/files/acestream.log > $OUT/acestream.log 2>/dev/null || true
+adb shell cat /sdcard/Android/data/$PKG/files/acestream_std.log > $OUT/std.log 2>/dev/null || true
 echo "---- log de la app ----"; grep -v "\] \|RPC " $OUT/logcat-prueba.txt | head -60
 echo "---- RPC llamadas ----"; grep "RPC " $OUT/logcat-prueba.txt | cut -c1-200 | sort | uniq | head -40
 echo "---- salida del motor (últimas) ----"; grep "\[motor\]" $OUT/logcat-prueba.txt | tail -40
 echo "---- acestream.log (últimas) ----"; tail -40 $OUT/acestream.log
+echo "---- acestream_std.log (últimas) ----"; tail -40 $OUT/std.log
 echo "---- ficheros del motor ----"; adb shell run-as $PKG sh -c 'cd files; ls; ls python python/bin python/lib 2>/dev/null | head -40' 
 if [ $ok = 0 ]; then
   echo "---- crash ----"; adb logcat -d -b crash | tail -80

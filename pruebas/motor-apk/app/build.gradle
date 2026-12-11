@@ -13,9 +13,9 @@ android {
     defaultConfig {
         applicationId "io.github.ezdakit.pruebamotor"
         minSdk 21
-        // 28: a partir de 29 Android no deja ejecutar binarios desde la carpeta
-        // de datos de la app, y el motor arranca su propio python desde ahí.
-        targetSdk 28
+        // El python del motor va como librería nativa (libpython38.so), igual que
+        // en la app oficial, así que vale un targetSdk actual.
+        targetSdk 34
         versionCode 1
         versionName "0.1"
         ndk { abiFilters "x86", "armeabi-v7a" }

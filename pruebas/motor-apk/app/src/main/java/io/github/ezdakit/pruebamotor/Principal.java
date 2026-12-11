@@ -17,7 +17,6 @@ import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileDescriptor;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileReader;
@@ -92,7 +91,8 @@ public class Principal extends Activity {
 
             desempaquetar();
 
-            File python = new File(dirPrivado, "python/bin/python");
+            // Como la app oficial: en Android 10+ el python va como librería nativa (se puede ejecutar).
+            File python = new File(getApplicationInfo().nativeLibraryDir, "libpython38.so");
             File script = new File(dirPrivado, "main.py");
             log("python existe: " + python.exists() + ", main.py existe: " + script.exists());
             for (String d : new String[]{"", "python", "python/bin", "python/lib"}) {
@@ -131,8 +131,8 @@ public class Principal extends Activity {
 
             List<String> env = new ArrayList<>();
             env.add("PYTHONHOME=" + priv + "/python");
-            env.add("PYTHONPATH=" + priv + "/python/lib/python2.7/lib-dynload:" + priv + "/python/lib/python27.zip:" + priv + "/python/lib/python2.7");
-            env.add("LD_LIBRARY_PATH=" + getApplicationInfo().nativeLibraryDir + ":" + priv + "/python/lib:" + priv + "/python/lib/python2.7/lib-dynload");
+            env.add("PYTHONPATH=" + priv + "/python/lib:" + priv + "/python/lib/modules:" + priv + "/python/lib/stdlib.zip:" + priv);
+            env.add("LD_LIBRARY_PATH=" + priv + "/python/lib:" + getApplicationInfo().nativeLibraryDir);
             env.add("TEMP=" + pub + "/tmp");
             env.add("ACESTREAM_HOME=" + pub);
             env.add("ANDROID_ROOT=/system");
@@ -144,18 +144,10 @@ public class Principal extends Activity {
             log("Lanzando el motor...");
             final PyEmbedded py = new PyEmbedded();
             final int[] pid = new int[1];
-            FileDescriptor fd = py.runScript(python.getAbsolutePath(), args.toArray(new String[0]),
-                    env.toArray(new String[0]), script.getParent(), pid);
-            log("Motor arrancado, pid " + pid[0]);
-
-            final InputStream in = new FileInputStream(fd);
-            new Thread(() -> {
-                try {
-                    BufferedReader r = new BufferedReader(new InputStreamReader(in));
-                    String l;
-                    while ((l = r.readLine()) != null) Log.i(TAG, "[motor] " + l);
-                } catch (Exception ignored) { }
-            }).start();
+            int res = py.runScript(this, python.getAbsolutePath(), args.toArray(new String[0]),
+                    env.toArray(new String[0]), script.getParent(), pub + "/acestream_std.log", pid);
+            log("runScript devuelve " + res + ", pid " + pid[0]);
+            if (res < 0) return;
             new Thread(() -> {
                 int code = py.waitPid(pid[0]);
                 log("MOTOR TERMINADO, código " + code);
