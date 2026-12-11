@@ -13,6 +13,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 .marca { margin: 0; padding-top: 12px; text-align: center; font-size: 22px; font-weight: 900;
   letter-spacing: .02em; color: var(--texto); }
 .marca .rojo { color: var(--acento); }
+#version { font-size: 11px; font-weight: 600; color: var(--suave); letter-spacing: 0; vertical-align: middle; }
 /* Pestañas fijas en la parte inferior */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
   background: var(--fondo); border-top: 1px solid var(--linea);
@@ -72,6 +73,9 @@ h3.comp { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--su
 #opciones a:active { background: var(--linea); }
 .cal { font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--linea); color: var(--suave); }
 .cal.FHD, .cal.UHD { background: var(--acento); color: var(--texto); }
+/* Opción que viene del canal de Telegram */
+.tgram { margin-left: auto; align-self: center; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  padding: 2px 6px; border-radius: 6px; background: #1e9e4a; color: #fff; }
 .volver { color: var(--acento); font-weight: 600; padding: 12px 0 0; }
 h2.nivel { margin: 4px 0 8px; font-size: 18px; }
 .fila { border-left: 3px solid transparent; }
@@ -89,6 +93,7 @@ html.tv { font-size: 1.9vw; }
 .tv :focus { outline: none; }
 .tv header { display: flex; align-items: center; gap: 1rem; padding: 1rem 5vw .7rem; }
 .tv .marca { padding: 0; font-size: 1.4rem; white-space: nowrap; }
+.tv #version { font-size: .6rem; }
 .tv .tabs { position: static; flex: 1; justify-content: center; gap: .6rem; padding: 0;
   border: 0; background: none; }
 .tv .tabs button { flex: 0 0 auto; flex-direction: row; gap: .5rem; font-size: 1rem;
@@ -141,3 +146,4 @@ html.tv { font-size: 1.9vw; }
 .tv #opciones { margin-top: .8rem; }
 .tv #opciones a { align-items: center; padding: .8rem 1.2rem; margin: .5rem 0; border-radius: .6rem; font-size: 1.1rem; }
 .tv .cal { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
+.tv .tgram { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
