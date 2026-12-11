@@ -69,7 +69,9 @@ jobs:
         env:
           URL_APP: ${{ inputs.url }}
           VERSION_CODE: ${{ github.run_number }}
+          APP_SUFIJO: ${{ github.ref == 'refs/heads/claude/project-thread-qdkffl' && '.prueba' || '' }}
         run: |
+          [ -n "$APP_SUFIJO" ] || unset APP_SUFIJO
           [ -n "$URL_APP" ] || unset URL_APP
           gradle -p android --no-daemon assembleRelease
           cp android/app/build/outputs/apk/release/app-release.apk KirolEmanaldiak-TV.apk
@@ -90,3 +92,16 @@ jobs:
               --notes "APK para Android TV / Google TV. Se actualiza solo al cambiar la carpeta android/."
           fi
           gh release upload tv-apk KirolEmanaldiak-TV.apk --clobber
+
+      # PRUEBA: la rama de la prueba del motor publica su APK en una pre-release aparte.
+      - name: Publicar la APK de prueba del motor
+        if: github.ref == 'refs/heads/claude/project-thread-qdkffl'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp KirolEmanaldiak-TV.apk KirolEmanaldiak-TV-prueba.apk
+          if ! gh release view tv-apk-prueba >/dev/null 2>&1; then
+            gh release create tv-apk-prueba --prerelease --target "$GITHUB_SHA" --title "PRUEBA motor Ace Stream" \
+              --notes "APK de prueba: se instala junto a la normal. Abre 'Prueba motor' en el menú de la tele."
+          fi
+          gh release upload tv-apk-prueba KirolEmanaldiak-TV-prueba.apk --clobber
