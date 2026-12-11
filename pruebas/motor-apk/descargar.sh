@@ -27,10 +27,13 @@ for arq in x86 armv7; do
     echo "$base: usaremos $(find /tmp/x/lib -name '*.so' | wc -l) librerías de $(dirname $so) y assets/engine: $(ls /tmp/x/assets/engine 2>/dev/null | tr '\n' ' ')"
     abi=$(basename "$(dirname "$so")")
     mkdir -p motor/jniLibs/$abi
-    cp /tmp/x/lib/$abi/*.so motor/jniLibs/$abi/
+    for l in /tmp/x/lib/$abi/*.so; do case $(basename $l) in libvlc*|libmla.so) ;; *) cp $l motor/jniLibs/$abi/;; esac; done
     cp -r /tmp/x/assets/engine/. motor/assets/engine/ 2>/dev/null || true
     break
   done
 done
+echo "---- contenido x86_private_py.zip ----"; unzip -l motor/assets/engine/x86_private_py.zip | awk 'NR>3{print $1, $4}' | head -80
+echo "---- x86_private_res.zip (carpetas) ----"; unzip -l motor/assets/engine/x86_private_res.zip | awk 'NR>3{print $4}' | cut -d/ -f1-3 | sort -u | head -40
+echo "---- libpyembedded.so ----"; strings motor/jniLibs/x86/libpyembedded.so | grep -iE "Java_|python|PYTHON|exec|/bin|\.so" | head -40
 echo "---- motor/ ----"; find motor -type f | xargs ls -l | awk '{print $5, $9}'
 [ -n "$(find motor -name libpyembedded.so)" ]

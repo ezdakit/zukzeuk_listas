@@ -95,6 +95,11 @@ public class Principal extends Activity {
             File python = new File(dirPrivado, "python/bin/python");
             File script = new File(dirPrivado, "main.py");
             log("python existe: " + python.exists() + ", main.py existe: " + script.exists());
+            for (String d : new String[]{"", "python", "python/bin", "python/lib"}) {
+                String[] l = new File(dirPrivado, d).list();
+                log("ls " + d + ": " + (l == null ? "-" : String.join(" ", l)));
+            }
+            log("nativeLibraryDir: " + String.join(" ", new File(getApplicationInfo().nativeLibraryDir).list()));
             if (!python.exists() || !script.exists()) {
                 listar(dirPrivado, 0);
                 return;
@@ -127,7 +132,7 @@ public class Principal extends Activity {
             List<String> env = new ArrayList<>();
             env.add("PYTHONHOME=" + priv + "/python");
             env.add("PYTHONPATH=" + priv + "/python/lib/python2.7/lib-dynload:" + priv + "/python/lib/python27.zip:" + priv + "/python/lib/python2.7");
-            env.add("LD_LIBRARY_PATH=" + priv + "/python/lib:" + priv + "/python/lib/python2.7/lib-dynload");
+            env.add("LD_LIBRARY_PATH=" + getApplicationInfo().nativeLibraryDir + ":" + priv + "/python/lib:" + priv + "/python/lib/python2.7/lib-dynload");
             env.add("TEMP=" + pub + "/tmp");
             env.add("ACESTREAM_HOME=" + pub);
             env.add("ANDROID_ROOT=/system");
@@ -136,6 +141,7 @@ public class Principal extends Activity {
             env.add("AP_PORT=" + ss.getLocalPort());
             env.add("AP_HANDSHAKE=" + secreto);
 
+            log("Lanzando el motor...");
             final PyEmbedded py = new PyEmbedded();
             final int[] pid = new int[1];
             FileDescriptor fd = py.runScript(python.getAbsolutePath(), args.toArray(new String[0]),

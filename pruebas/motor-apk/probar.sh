@@ -21,7 +21,10 @@ echo "---- log de la app ----"; grep -v "\] \|RPC " $OUT/logcat-prueba.txt | hea
 echo "---- RPC llamadas ----"; grep "RPC " $OUT/logcat-prueba.txt | cut -c1-200 | sort | uniq | head -40
 echo "---- salida del motor (últimas) ----"; grep "\[motor\]" $OUT/logcat-prueba.txt | tail -40
 echo "---- acestream.log (últimas) ----"; tail -40 $OUT/acestream.log
+echo "---- ficheros del motor ----"; adb shell run-as $PKG sh -c 'cd files; ls; ls python python/bin python/lib 2>/dev/null | head -40' 
 if [ $ok = 0 ]; then
+  echo "---- crash ----"; adb logcat -d -b crash | tail -80
+  echo "---- proceso de la app ----"; pid=$(grep -m1 "PruebaMotor" $OUT/logcat-prueba.txt | awk '{print $3}'); grep -E " $pid | DEBUG |AndroidRuntime|libc  " $OUT/logcat-todo.txt | grep -v PruebaMotor | tail -60
   echo "---- errores del sistema ----"; grep -iE "pyembedded|fatal|denied|avc:" $OUT/logcat-todo.txt | tail -30
   echo "RESULTADO: el motor NO responde en el puerto 6878"; exit 1
 fi
