@@ -13,6 +13,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 .marca { margin: 0; padding-top: 12px; text-align: center; font-size: 22px; font-weight: 900;
   letter-spacing: .02em; color: var(--texto); }
 .marca .rojo { color: var(--acento); }
+#version { font-size: 11px; font-weight: 600; color: var(--suave); letter-spacing: 0; vertical-align: middle; }
 /* Pestañas fijas en la parte inferior */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
   background: var(--fondo); border-top: 1px solid var(--linea);
@@ -92,6 +93,7 @@ html.tv { font-size: 1.9vw; }
 .tv :focus { outline: none; }
 .tv header { display: flex; align-items: center; gap: 1rem; padding: 1rem 5vw .7rem; }
 .tv .marca { padding: 0; font-size: 1.4rem; white-space: nowrap; }
+.tv #version { font-size: .6rem; }
 .tv .tabs { position: static; flex: 1; justify-content: center; gap: .6rem; padding: 0;
   border: 0; background: none; }
 .tv .tabs button { flex: 0 0 auto; flex-direction: row; gap: .5rem; font-size: 1rem;

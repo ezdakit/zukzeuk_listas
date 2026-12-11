@@ -2,6 +2,10 @@
 
 // Las listas están en la raíz del repositorio. Primero se piden a GitHub Pages
 // (misma web) y, si falla, a raw.githubusercontent.com.
+// Versión visible junto al título: sale del ?v= con que index.html carga este script
+// (el mismo número que se sube en cada cambio de la app).
+const VERSION_APP = "v" + (new URL(document.currentScript.src).searchParams.get("v") || "?");
+document.getElementById("version").textContent = VERSION_APP;
 const FUENTES = {
   eventos: ["../ezdakit_eventos.m3u", "https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/ezdakit_eventos.m3u"],
   canales: ["../ezdakit.m3u", "https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/ezdakit.m3u"],
