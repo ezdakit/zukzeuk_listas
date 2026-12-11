@@ -85,7 +85,15 @@ final class Vpn {
             estado = "VPN WARP activa";
             Log.i(TAG, estado);
             // El túnel tarda un poco en dar paso al tráfico: se comprueba varias veces.
-            for (int i = 0; i < 6 && !comprobar(); i++) Thread.sleep(3000);
+            // Si no pasa nada por él, se quita para que los canales sigan funcionando.
+            boolean va = false;
+            for (int i = 0; i < 5 && !(va = comprobar()); i++) Thread.sleep(2000);
+            if (!va) {
+                backend.setState(TUNEL, Tunnel.State.DOWN, null);
+                activa = false;
+                estado = "La VPN no conecta: sin VPN por ahora";
+                Log.w(TAG, estado);
+            }
         } catch (Throwable e) {
             activa = false;
             estado = "VPN no disponible (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")";
@@ -97,8 +105,8 @@ final class Vpn {
     private static boolean comprobar() {
         try {
             HttpsURLConnection con = (HttpsURLConnection) new URL("https://www.cloudflare.com/cdn-cgi/trace").openConnection();
-            con.setConnectTimeout(10000);
-            con.setReadTimeout(10000);
+            con.setConnectTimeout(5000);
+            con.setReadTimeout(5000);
             ByteArrayOutputStream b = new ByteArrayOutputStream();
             try (InputStream in = con.getInputStream()) {
                 byte[] buf = new byte[4096];
@@ -118,7 +126,7 @@ final class Vpn {
             }
             estado = "VPN montada pero el tráfico no sale por WARP (warp=" + warp + ")";
         } catch (Exception e) {
-            Log.w(TAG, "No se pudo comprobar la VPN", e);
+            Log.w(TAG, "No se pudo comprobar la VPN: " + e);
         }
         return false;
     }

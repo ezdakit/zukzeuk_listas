@@ -10,7 +10,7 @@ adb logcat -c
 adb shell am start -n $PKG/.Principal
 adb forward tcp:6878 tcp:6878
 ok=0
-for i in $(seq 1 40); do
+for i in $(seq 1 60); do
   sleep 5
   if curl -s -m 4 "http://127.0.0.1:6878/webui/api/service?method=get_version" | grep -q version; then
     echo "Motor responde tras $((i*5)) s"; ok=1; break
