@@ -1,35 +1,36 @@
 #!/bin/bash
-# Descarga los ficheros cerrados del motor (los mismos que usa el script
-# bootstrap_acestream_engine.sh del repositorio oficial acestream-engine-android).
+# Saca el motor (ficheros cerrados) de las APK oficiales actuales de Acestream,
+# enlazadas en https://docs.acestream.net/products/ . Nada de esto se sube al repo.
 set -u
 cd "$(dirname "$0")"
-BASE="acestream.org/downloads/bintray/android/acestream-engine"
-fallos=0
-bajar() { # ruta_remota destino
-  mkdir -p "$(dirname "$2")"
-  for esquema in https http; do
-    code=$(curl -sSL -m 120 -o "$2" -w '%{http_code}' "$esquema://$BASE/$1" || echo "000")
-    if [ "$code" = "200" ] && [ -s "$2" ]; then
-      echo "OK   $1 ($(stat -c %s "$2") bytes, $esquema)"
-      return 0
-    fi
+mkdir -p descargas motor/jniLibs motor/assets/engine
+for prod in "android/acestream-core" "acestream-engine/android"; do
+  for arq in x86 armv7; do
+    nombre="$(echo $prod | tr / _)_$arq.apk"
+    if [ "$prod" = "acestream-engine/android" ]; then url="https://download.acestream.media/products/acestream-engine/android/$arq/latest"
+    else url="https://download.acestream.media/products/android/acestream-core/$arq/latest"; fi
+    code=$(curl -sSL -m 300 -A "Mozilla/5.0" -o "descargas/$nombre" -w '%{http_code} %{url_effective}' "$url")
+    echo "== $nombre: $code, $(stat -c %s descargas/$nombre) bytes"
+    unzip -l "descargas/$nombre" > "descargas/$nombre.lista" 2>&1 || { head -c 300 "descargas/$nombre"; echo; continue; }
+    grep -E " (lib/|assets/)" "descargas/$nombre.lista" | awk '{print $1, $4}' | grep -vE "assets/(fonts|images|webui)/" | head -40
+    aapt=$(ls $ANDROID_HOME/build-tools/*/aapt 2>/dev/null | tail -1)
+    [ -n "$aapt" ] && $aapt dump badging "descargas/$nombre" 2>/dev/null | grep -E "^package|sdkVersion|targetSdk|native-code"
   done
-  echo "FALLO $1 (HTTP $code)"
-  rm -f "$2"
-  fallos=$((fallos+1))
-}
-bajar common/assets/public_res.zip motor/assets/engine/public_res.zip
-for a in armv7:armeabi-v7a x86:x86; do
-  d=${a%%:*}; abi=${a##*:}
-  bajar "$d/assets/${abi}_private_py.zip"  "motor/assets/engine/${abi}_private_py.zip"
-  bajar "$d/assets/${abi}_private_res.zip" "motor/assets/engine/${abi}_private_res.zip"
-  bajar "$d/jni/libpyembedded.so"          "motor/jniLibs/$abi/libpyembedded.so"
 done
-echo "Fallos: $fallos"
-for z in motor/assets/engine/*.zip; do
-  [ -f "$z" ] || continue
-  echo "== $z: $(unzip -l "$z" | tail -1)"
-  unzip -l "$z" | awk 'NR>3{print $4}' | grep -v '^$' | head -15
+# Para la prueba usamos el motor de la APK "acestream-engine" (si no, la "core").
+for arq in x86 armv7; do
+  for base in acestream-engine_android_$arq.apk android_acestream-core_$arq.apk; do
+    f=descargas/$base; [ -s "$f" ] || continue
+    rm -rf /tmp/x && mkdir /tmp/x && unzip -q -o "$f" -d /tmp/x 2>/dev/null || continue
+    so=$(find /tmp/x/lib -name 'libpyembedded.so' | head -1)
+    [ -n "$so" ] || { echo "$base: sin libpyembedded.so"; continue; }
+    echo "$base: usaremos $(find /tmp/x/lib -name '*.so' | wc -l) librerías de $(dirname $so) y assets/engine: $(ls /tmp/x/assets/engine 2>/dev/null | tr '\n' ' ')"
+    abi=$(basename "$(dirname "$so")")
+    mkdir -p motor/jniLibs/$abi
+    cp /tmp/x/lib/$abi/*.so motor/jniLibs/$abi/
+    cp -r /tmp/x/assets/engine/. motor/assets/engine/ 2>/dev/null || true
+    break
+  done
 done
-[ -f motor/jniLibs/x86/libpyembedded.so ] && file motor/jniLibs/*/libpyembedded.so
-exit $fallos
+echo "---- motor/ ----"; find motor -type f | xargs ls -l | awk '{print $5, $9}'
+[ -n "$(find motor -name libpyembedded.so)" ]

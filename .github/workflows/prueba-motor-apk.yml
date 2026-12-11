@@ -21,9 +21,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Buscar la APK oficial del motor
-        run: bash pruebas/motor-apk/buscar.sh
-
       - name: Descargar el motor de acestream.org
         run: bash pruebas/motor-apk/descargar.sh
 
