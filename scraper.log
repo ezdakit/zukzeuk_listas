@@ -1,4 +1,33 @@
 ================================================================================
+EJECUCIÓN 2026-12-11 05:58:11 UTC · 2026-12-11 06:58:11 Madrid
+================================================================================
+hashes.json
+  Estado:           DESCARGADO
+  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmXkVmdPEemxRmGZwMoLMCnQDNxZx3ZRQJEDh6pDpjoyV7
+  Fecha en el JSON: 2026-12-11T05:30:09Z
+  Entradas:         93 (campo 'count' del JSON: 93)
+  Útiles:           86 (casan con algún canal de equivalencias)
+
+equivalencias_canales.json
+  Estado:           DESCARGADO
+  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
+  Fecha en el JSON: el fichero no incluye fecha
+  Canales (claves): 108 · subcanales: 114
+
+eventos (futbolenlatv.es)
+  Total extraídos:  433 · ya pasados (quitados): 30
+  En las listas:    403
+    11/12/2026: 50
+    12/12/2026: 160
+    13/12/2026: 193
+  ezdakit_eventos.m3u: 268 entradas · 113 eventos con streams
+    11/12/2026: 58 entradas · 26 eventos
+    12/12/2026: 94 entradas · 37 eventos
+    13/12/2026: 116 entradas · 50 eventos
+
+Resultado: OK · duración 5.4s
+
+================================================================================
 EJECUCIÓN 2026-12-10 15:34:58 UTC · 2026-12-10 16:34:58 Madrid
 ================================================================================
 hashes.json
@@ -616,30 +645,3 @@ eventos (futbolenlatv.es)
     06/12/2026: 73 entradas · 33 eventos
 
 Resultado: OK · duración 6.8s
-
-================================================================================
-EJECUCIÓN 2026-12-04 01:13:28 UTC · 2026-12-04 02:13:28 Madrid
-================================================================================
-hashes.json
-  Estado:           DESCARGADO
-  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmNkXEyf7b4TuwKBXU54cjiSHFaUXP94zCcAbrbC16i247
-  Fecha en el JSON: 2026-12-04T01:12:29Z
-  Entradas:         54 (campo 'count' del JSON: 54)
-
-equivalencias_canales.json
-  Estado:           DESCARGADO
-  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
-  Fecha en el JSON: el fichero no incluye fecha
-  Canales (claves): 108 · subcanales: 113
-
-eventos (futbolenlatv.es)
-  Total extraídos:  447
-    04/12/2026: 84
-    05/12/2026: 190
-    06/12/2026: 173
-  ezdakit_eventos.m3u: 163 entradas · 81 eventos con streams
-    04/12/2026: 39 entradas · 20 eventos
-    05/12/2026: 66 entradas · 31 eventos
-    06/12/2026: 58 entradas · 30 eventos
-
-Resultado: OK · duración 8.6s
