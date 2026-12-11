@@ -38,7 +38,7 @@ for id in $(python3 -c "import json,sys;[print(h['hash']) for h in json.load(ope
     adb logcat -c; adb shell input keyevent KEYCODE_DPAD_CENTER
     otra=0
     for i in $(seq 1 60); do sleep 2; adb logcat -d -s KirolReproductor:I | grep -q "Reproduciendo" && { otra=1; break; }; done
-    adb logcat -d -s KirolVpn:* KirolReproductor:* | tail -8
+    adb logcat -d -s KirolVpn:* KirolReproductor:* KirolMotor:* AndroidRuntime:E | tail -25
     [ $otra = 1 ] && echo "RESULTADO SIN VPN: OK, vuelve a reproducir" || echo "RESULTADO SIN VPN: no vuelve a reproducir"
     break
   fi
