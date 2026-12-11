@@ -108,6 +108,18 @@ jobs:
             tail -n 80 "$RUNNER_TEMP/ipfs.log"
           fi
 
+      - name: Leer ids del canal de Telegram
+        # Si falla (secretos ausentes, sesión cerrada...), se sigue solo con Elcano.
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: |
+          pip install "telethon==1.46.0" >/dev/null
+          python telegram/leer_canal.py
+
       - name: Ejecutar script
         timeout-minutes: 9
         env:
@@ -124,7 +136,7 @@ jobs:
           mkdir -p debug
           if [ -f "$RUNNER_TEMP/ipfs.log" ]; then cp "$RUNNER_TEMP/ipfs.log" debug/ipfs.log; else echo "(no hay log de IPFS)"; fi
           echo "Ficheros generados:"
-          ls -la elcano.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log 2>&1 || true
+          ls -la elcano.json telegram.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log 2>&1 || true
 
       - name: Subir ficheros a la raíz del repositorio
         if: always()
@@ -133,7 +145,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in elcano.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log; do
+          for f in elcano.json telegram.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log; do
             if [ -f "$f" ]; then
               git add -- "$f"
               log "preparado: $f"
