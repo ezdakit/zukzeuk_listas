@@ -84,7 +84,8 @@ final class Vpn {
             activa = true;
             estado = "VPN WARP activa";
             Log.i(TAG, estado);
-            comprobar();
+            // El túnel tarda un poco en dar paso al tráfico: se comprueba varias veces.
+            for (int i = 0; i < 6 && !comprobar(); i++) Thread.sleep(3000);
         } catch (Throwable e) {
             activa = false;
             estado = "VPN no disponible (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")";
@@ -93,7 +94,7 @@ final class Vpn {
     }
 
     /** Pregunta a Cloudflare por dónde salimos (warp=on si va por el túnel). */
-    private static void comprobar() {
+    private static boolean comprobar() {
         try {
             HttpsURLConnection con = (HttpsURLConnection) new URL("https://www.cloudflare.com/cdn-cgi/trace").openConnection();
             con.setConnectTimeout(10000);
@@ -111,11 +112,15 @@ final class Vpn {
                 if (l.startsWith("loc=")) loc = l.substring(4);
             }
             Log.i(TAG, "Comprobación: warp=" + warp + " país=" + loc);
-            if ("on".equals(warp) || "plus".equals(warp)) estado = "VPN WARP activa (salida " + loc + ")";
-            else estado = "VPN montada pero el tráfico no sale por WARP (warp=" + warp + ")";
+            if ("on".equals(warp) || "plus".equals(warp)) {
+                estado = "VPN WARP activa (salida " + loc + ")";
+                return true;
+            }
+            estado = "VPN montada pero el tráfico no sale por WARP (warp=" + warp + ")";
         } catch (Exception e) {
             Log.w(TAG, "No se pudo comprobar la VPN", e);
         }
+        return false;
     }
 
     static synchronized void desactivar() {
