@@ -1,0 +1,68 @@
+# Prueba de concepto: ¿arranca el motor de Acestream dentro de una APK propia?
+# Ver pruebas/motor-apk/LEEME.md
+name: Prueba motor Acestream en APK
+
+on:
+  push:
+    branches: [claude/project-thread-1khyns]
+    paths:
+      - "pruebas/motor-apk/**"
+      - ".github/workflows/prueba-motor-apk.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: prueba-motor-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar el motor de acestream.org
+        run: bash pruebas/motor-apk/descargar.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Compilar la APK de prueba
+        run: |
+          gradle -p pruebas/motor-apk --no-daemon assembleRelease
+          cp pruebas/motor-apk/app/build/outputs/apk/release/app-release.apk prueba-motor.apk
+          ls -l prueba-motor.apk
+          unzip -l prueba-motor.apk | grep -E "\.so|engine/"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prueba-motor-apk
+          path: prueba-motor.apk
+
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Probar en emulador Android (x86, API 30)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash pruebas/motor-apk/probar.sh prueba-motor.apk ezdakit.m3u
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registros
+          path: resultado/
