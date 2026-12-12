@@ -271,7 +271,7 @@ function filaEvento(ev, ahora, conCompeticion) {
     "data-clave": claveEvento(ev), onclick: () => abrir(ev.partido, `${ev.hora} · ${ev.competicion}`, ev.opciones) },
     el("span", { class: "hora" }, ev.hora),
     el("span", { class: "info" },
-      el("span", { class: "titulo" }, ev.partido, etiquetaEvento(ev, sit)),
+      el("span", { class: "titulo" }, ev.partido, etiquetaEvento(ev, sit), etiquetaDisp(ev.opciones)),
       el("span", { class: "det" }, det)),
     el("span", { class: "num" }, `${ev.opciones.length} ›`));
 }
@@ -289,10 +289,10 @@ function pintarEventosPorFecha(cont, eventos, conCompeticion) {
   }
 }
 
-function filaGrupo(nombre, det, n, sit, onclick, clave) {
+function filaGrupo(nombre, det, n, sit, onclick, clave, opciones) {
   return el("button", { class: "fila", "data-clave": clave, onclick },
     el("span", { class: "info" },
-      el("span", { class: "titulo" }, nombre, etiqueta(sit)),
+      el("span", { class: "titulo" }, nombre, etiqueta(sit), opciones ? etiquetaDisp(opciones) : null),
       det ? el("span", { class: "det" }, det) : null),
     el("span", { class: "num" }, `${n} ›`));
 }
@@ -423,7 +423,7 @@ function pintarContenido() {
       return pintarConAhora(cont, lista, (x) => activa(x.sit), (items) => {
         for (const { c, sit, ev } of items) {
           const det = ev ? `${ev.hora} · ${ev.partido}` : (estado.grupo ? "" : c.grupo);
-          cont.append(filaGrupo(c.nombre, det, c.opciones.length, sit, () => abrir(c.nombre, c.grupo, c.opciones), "canal¦" + c.nombre));
+          cont.append(filaGrupo(c.nombre, det, c.opciones.length, sit, () => abrir(c.nombre, c.grupo, c.opciones), "canal¦" + c.nombre, c.opciones));
         }
       }, "Resto de canales");
     }
@@ -465,6 +465,20 @@ function abrir(titulo, sub, opciones) {
   Calidad.pedir(opciones.map((o) => o.id), true);
 }
 
+// Etiqueta naranja en la lista (solo TV con motor): cuántas opciones funcionan
+// ("3 ACTIVOS") o "SIN SEÑAL" si se han probado todas y ninguna va.
+function etiquetaDisp(opciones) {
+  if (!Calidad.activo) return null;
+  let ok = 0, probadas = 0;
+  for (const o of opciones) {
+    const r = Calidad.resultado(o.id);
+    if (r) { probadas++; if (r.ok) ok++; }
+  }
+  if (ok) return el("span", { class: "etq activo" }, ok === 1 ? "1 ACTIVO" : `${ok} ACTIVOS`);
+  if (probadas && probadas === opciones.length) return el("span", { class: "etq sin-senal" }, "SIN SEÑAL");
+  return null;
+}
+
 // Pinta las opciones de la hoja. Con el motor de la tele, las que funcionan van arriba
 // (más peers primero), luego las que aún se están probando y abajo las que no arrancan.
 // Cada opción lleva su código fijo (E1, T1…), que no depende del orden.
@@ -476,7 +490,7 @@ function pintarOpciones() {
   $("#opciones").replaceChildren(...lista.map((o) => {
     const r = Calidad.activo ? Calidad.resultado(o.id) : null;
     const probando = Calidad.activo && !r && Calidad.pendiente(o.id);
-    const disp = r ? (r.ok ? el("span", { class: "disp ok", title: "Funciona" }, `✓ ${r.peers} ${r.peers === 1 ? "peer" : "peers"}`)
+    const disp = r ? (r.ok ? el("span", { class: "disp ok", title: "Activo" }, `✓ ${r.peers} ${r.peers === 1 ? "peer" : "peers"}`)
       : el("span", { class: "disp mal", title: "No arranca" }, "✗ no va"))
       : probando ? el("span", { class: "disp probando" }, "…") : null;
     return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: r && !r.ok ? "falla" : "",
@@ -550,7 +564,7 @@ const Calidad = (() => {
   const resultados = new Map(); // id -> { ok, peers, vel, t }
   const cola = [];               // ids por probar, en orden
   const enCurso = new Set();
-  let pausado = false, sinMotorHasta = 0, repintar = 0;
+  let pausado = false, sinMotorHasta = 0, repintar = 0, repintarLista = 0;
   try {
     const guardado = JSON.parse(localStorage.getItem("calidadIds") || "{}");
     for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
@@ -591,6 +605,8 @@ const Calidad = (() => {
     if (hojaAbierta && hojaAbierta.opciones.some((o) => o.id === r.id) && !repintar) {
       repintar = setTimeout(() => { repintar = 0; pintarOpciones(); }, 300);
     }
+    // Y la lista de partidos/canales, como mucho una vez cada 2 s.
+    if (!repintarLista) repintarLista = setTimeout(() => { repintarLista = 0; pintar(); }, 2000);
     siguiente();
   };
 
