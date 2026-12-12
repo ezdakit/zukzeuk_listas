@@ -456,13 +456,13 @@ function abrir(titulo, sub, opciones) {
   $("#hoja-titulo").textContent = titulo;
   $("#hoja-sub").textContent = sub;
   hojaAbierta = { opciones, movido: false };
+  Calidad.pedir(opciones.map((o) => o.id), true);
   pintarOpciones();
   guardarFoco();
   $("#hoja").hidden = false;
   $("#hoja .panel").scrollTop = 0;
   history.pushState(instantanea(true), "");
   if (TV) enfocar($("#opciones a"));
-  Calidad.pedir(opciones.map((o) => o.id), true);
 }
 
 // Etiqueta naranja en la lista (solo TV con motor): cuántas opciones funcionan
@@ -591,6 +591,8 @@ const Calidad = (() => {
   window.resultadoMotor = (r) => {
     if (!r || !r.id) return;
     enCurso.delete(r.id);
+    Calidad.ultimo = r.estado;
+    mostrarMotor();
     if (r.estado === "sin-motor") {
       // Motor apagado o sin Ace Stream: se vuelve a intentar en 2 minutos.
       sinMotorHasta = Date.now() + 2 * 60 * 1000;
@@ -612,6 +614,13 @@ const Calidad = (() => {
 
   return {
     activo: !!motor,
+    ultimo: null,
+    ocupado: () => enCurso.size > 0,
+    cuenta() {
+      let ok = 0, total = 0;
+      for (const id of resultados.keys()) { const r = reciente(id); if (r) { total++; if (r.ok) ok++; } }
+      return { ok, total };
+    },
     resultado: reciente,
     pendiente: (id) => enCurso.has(id) || cola.includes(id),
     // Añade ids a la cola; con prioridad van delante (hoja recién abierta).
@@ -648,9 +657,23 @@ const Calidad = (() => {
   };
 })();
 
+// En la tele, junto a la hora de actualización: en qué está el motor de Ace Stream.
+function mostrarMotor() {
+  if (!TV) return;
+  let e = $("#motor");
+  if (!e) { const lado = $(".lado"); if (!lado) return; e = el("span", { id: "motor" }); lado.append(e); }
+  const c = Calidad.cuenta();
+  e.textContent = !Calidad.activo ? "Motor: no disponible (APK antigua)"
+    : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
+    : Calidad.ultimo === "error" ? "Motor: error al comprobar"
+    : c.total ? `Motor: ${c.ok} activos de ${c.total}`
+    : Calidad.ocupado() ? "Motor: comprobando…" : "Motor: sin pruebas";
+}
+
 // Los partidos en juego o a punto de empezar se comprueban solos; cada minuto se
 // añaden los que acaban de entrar y los que llevan más de 10 min sin probar.
 function comprobarEnJuego() {
+  mostrarMotor();
   if (!Calidad.activo) return;
   const ahora = Date.now();
   const vivos = estado.eventos.filter((ev) => activa(situacion(ev, ahora))).sort((a, b) => b.inicio - a.inicio);
