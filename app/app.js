@@ -118,6 +118,13 @@ function numerarOpciones(lista) {
     a.orden - b.orden);
   const cuenta = {};
   for (const o of unicas) o.numero = cuenta[o.canal] = (cuenta[o.canal] || 0) + 1;
+  // Código fijo de cada opción: E1, E2… (Elcano) y T1, T2… (Telegram) por canal, en el
+  // orden del M3U. No cambia aunque las opciones se reordenen por disponibilidad.
+  const porFuente = {};
+  for (const o of [...unicas].sort((a, b) => a.orden - b.orden)) {
+    const f = o.tg ? "T" : "E", k = o.canal + "¦" + f;
+    o.codigo = f + (porFuente[k] = (porFuente[k] || 0) + 1);
+  }
   return unicas;
 }
 
@@ -460,15 +467,13 @@ function abrir(titulo, sub, opciones) {
 
 // Pinta las opciones de la hoja. Con el motor de la tele, las que funcionan van arriba
 // (más peers primero), luego las que aún se están probando y abajo las que no arrancan.
-// "opción N" se numera en el orden en que se ven, para que no quede desordenado.
+// Cada opción lleva su código fijo (E1, T1…), que no depende del orden.
 function pintarOpciones() {
   if (!hojaAbierta) return;
   const act = document.activeElement;
   const focoId = act && $("#opciones").contains(act) ? act.dataset.id : null;
   const lista = Calidad.ordenar(hojaAbierta.opciones);
-  const cuenta = {};
   $("#opciones").replaceChildren(...lista.map((o) => {
-    const n = cuenta[o.canal] = (cuenta[o.canal] || 0) + 1;
     const r = Calidad.activo ? Calidad.resultado(o.id) : null;
     const probando = Calidad.activo && !r && Calidad.pendiente(o.id);
     const disp = r ? (r.ok ? el("span", { class: "disp ok", title: "Funciona" }, `✓ ${r.peers} ${r.peers === 1 ? "peer" : "peers"}`)
@@ -480,7 +485,7 @@ function pintarOpciones() {
         // Si no se llega a abrir Ace Stream (la página sigue a la vista), se reanuda.
         setTimeout(() => { if (document.visibilityState === "visible") Calidad.reanudar(); }, 10000);
       } },
-      el("span", {}, `${o.canal} (opción ${n})`),
+      el("span", {}, `${o.canal} · ${o.codigo}`),
       disp,
       o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
