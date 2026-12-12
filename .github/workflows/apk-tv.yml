@@ -90,3 +90,12 @@ jobs:
               --notes "APK para Android TV / Google TV. Se actualiza solo al cambiar la carpeta android/."
           fi
           gh release upload tv-apk KirolEmanaldiak-TV.apk --clobber
+
+      # TEMPORAL (quitar antes de fusionar): la APK de esta rama, para probarla en la tele.
+      - name: Publicar la APK de prueba
+        if: github.ref == 'refs/heads/claude/project-thread-qdkffl'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp KirolEmanaldiak-TV.apk KirolEmanaldiak-TV-prueba.apk
+          gh release upload tv-apk-prueba KirolEmanaldiak-TV-prueba.apk --clobber
