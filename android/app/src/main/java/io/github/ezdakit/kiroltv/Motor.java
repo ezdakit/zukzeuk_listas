@@ -26,7 +26,8 @@ public class Motor {
     interface Aviso { void resultado(String json); }
 
     private static final String MOTOR = "http://127.0.0.1:6878";
-    private static final long ESPERA_MS = 8000;   // un id bueno responde en 1-3 s
+    private static final long ESPERA_MS = 8000;        // un id bueno responde en 1-3 s
+    private static final long ESPERA_LARGA_MS = 20000; // segunda prueba de un id que falló
 
     private final Aviso aviso;
     private final ExecutorService hilos = Executors.newFixedThreadPool(3);
@@ -38,12 +39,17 @@ public class Motor {
     Motor(Aviso aviso) { this.aviso = aviso; }
 
     @JavascriptInterface
-    public void comprobar(final String id) {
+    public void comprobar(String id) { lanzar(id, ESPERA_MS); }
+
+    @JavascriptInterface
+    public void comprobarLargo(String id) { lanzar(id, ESPERA_LARGA_MS); }
+
+    private void lanzar(final String id, final long espera) {
         if (id == null || !id.matches("[0-9a-f]{40}")) return;
         final int gen = generacion.get();
         try {
             hilos.execute(new Runnable() {
-                @Override public void run() { aviso.resultado(probar(id, gen)); }
+                @Override public void run() { aviso.resultado(probar(id, gen, espera)); }
             });
         } catch (Exception cerrado) { /* app cerrándose */ }
     }
@@ -56,7 +62,7 @@ public class Motor {
         hilos.shutdownNow();
     }
 
-    private String probar(String id, int gen) {
+    private String probar(String id, int gen, long espera) {
         String estado = "mal", cmd = null;
         int peers = 0, vel = 0;
         long t0 = System.currentTimeMillis();
@@ -67,7 +73,7 @@ public class Motor {
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");
             cmd = resp.optString("command_url", null);
-            while (System.currentTimeMillis() - t0 < ESPERA_MS) {
+            while (System.currentTimeMillis() - t0 < espera) {
                 if (gen != generacion.get()) { estado = "cancelado"; break; }
                 JSONObject s = new JSONObject(get(stat, 5000)).optJSONObject("response");
                 if (s != null) {

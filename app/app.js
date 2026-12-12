@@ -561,7 +561,9 @@ const Calidad = (() => {
   const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
   const RECIENTE_MS = 10 * 60 * 1000;
   const A_LA_VEZ = 3;
-  const resultados = new Map(); // id -> { ok, peers, vel, t }
+  // Un id que falla una vez queda "en duda" (se ve como pendiente) y se vuelve a probar,
+  // esperando más, en la siguiente pasada; solo se da por malo tras dos fallos seguidos.
+  const resultados = new Map(); // id -> { ok, peers, vel, t, fallos }
   const cola = [];               // ids por probar, en orden
   const enCurso = new Set();
   let pausado = false, sinMotorHasta = 0, repintar = 0, repintarLista = 0;
@@ -570,7 +572,10 @@ const Calidad = (() => {
     for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
   } catch (e) { /* sin copia */ }
 
-  const reciente = (id) => { const r = resultados.get(id); return r && Date.now() - r.t < RECIENTE_MS ? r : null; };
+  const fresco = (id) => { const r = resultados.get(id); return r && Date.now() - r.t < RECIENTE_MS ? r : null; };
+  // Resultado firme: funciona, o ha fallado dos veces seguidas.
+  const reciente = (id) => { const r = fresco(id); return r && (r.ok || (r.fallos || 0) >= 2) ? r : null; };
+  const enDuda = (id) => { const r = fresco(id); return !!r && !r.ok && (r.fallos || 0) < 2; };
   function guardar() {
     try {
       const obj = {};
@@ -584,7 +589,10 @@ const Calidad = (() => {
       const id = cola.shift();
       if (enCurso.has(id) || reciente(id)) continue;
       enCurso.add(id);
-      try { motor.comprobar(id); } catch (e) { enCurso.delete(id); }
+      try {
+        // Segunda prueba de un id que falló: con más tiempo, si la APK lo permite.
+        if (enDuda(id) && motor.comprobarLargo) motor.comprobarLargo(id); else motor.comprobar(id);
+      } catch (e) { enCurso.delete(id); }
     }
   }
   // Respuesta de la APK: { id, estado: ok|mal|cancelado|sin-motor|error, peers, vel }
@@ -600,8 +608,12 @@ const Calidad = (() => {
     } else if (r.estado === "cancelado") {
       if (!cola.includes(r.id)) cola.unshift(r.id);
     } else {
-      resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, t: Date.now() });
+      const ok = r.estado === "ok";
+      const fallos = ok ? 0 : (enDuda(r.id) ? 2 : 1);
+      resultados.set(r.id, { ok, peers: r.peers || 0, vel: r.vel || 0, t: Date.now(), fallos });
       guardar();
+      // Primer fallo: se repite al final de la cola, con más tiempo.
+      if (fallos === 1 && !cola.includes(r.id)) cola.push(r.id);
     }
     // Se agrupan los repintados de la hoja para no mover la lista a cada resultado.
     if (hojaAbierta && hojaAbierta.opciones.some((o) => o.id === r.id) && !repintar) {
@@ -622,7 +634,7 @@ const Calidad = (() => {
       return { ok, total };
     },
     resultado: reciente,
-    pendiente: (id) => enCurso.has(id) || cola.includes(id),
+    pendiente: (id) => enCurso.has(id) || cola.includes(id) || enDuda(id),
     // Añade ids a la cola; con prioridad van delante (hoja recién abierta).
     pedir(ids, prioridad = false) {
       if (!motor) return;
@@ -678,6 +690,8 @@ function comprobarEnJuego() {
   const ahora = Date.now();
   const vivos = estado.eventos.filter((ev) => activa(situacion(ev, ahora))).sort((a, b) => b.inicio - a.inicio);
   Calidad.pedir(vivos.flatMap((ev) => ev.opciones.map((o) => o.id)));
+  // Y las del partido o canal que esté abierto.
+  if (hojaAbierta) Calidad.pedir(hojaAbierta.opciones.map((o) => o.id), true);
 }
 
 let pidiendoMarcadores = false;
