@@ -558,7 +558,8 @@ document.addEventListener("visibilitychange", () => {
 // (127.0.0.1:6878) si un id arranca y con cuántos peers. Se prueban 3 a la vez; el
 // resultado vale RECIENTE_MS. Mientras se ve un canal (app en segundo plano) se pausa.
 const Calidad = (() => {
-  const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
+  // En algunos WebView los métodos de Java no dan typeof "function": basta con que exista.
+  const motor = TV && window.KirolMotor && window.KirolMotor.comprobar ? window.KirolMotor : null;
   const RECIENTE_MS = 10 * 60 * 1000;
   const A_LA_VEZ = 3;
   const resultados = new Map(); // id -> { ok, peers, vel, t }
@@ -663,7 +664,8 @@ function mostrarMotor() {
   let e = $("#motor");
   if (!e) { const lado = $(".lado"); if (!lado) return; e = el("span", { id: "motor" }); lado.append(e); }
   const c = Calidad.cuenta();
-  e.textContent = !Calidad.activo ? "Motor: no disponible (APK antigua)"
+  const ua = /KirolEmanaldiakTV/.test(navigator.userAgent) ? "APK" : "sin APK";
+  e.textContent = !Calidad.activo ? `Motor: no disponible (${ua}, puente ${typeof window.KirolMotor}/${window.KirolMotor ? typeof window.KirolMotor.comprobar : "-"})`
     : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
     : Calidad.ultimo === "error" ? "Motor: error al comprobar"
     : c.total ? `Motor: ${c.ok} activos de ${c.total}`
