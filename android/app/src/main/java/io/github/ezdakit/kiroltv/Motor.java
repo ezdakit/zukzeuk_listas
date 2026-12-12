@@ -63,13 +63,13 @@ public class Motor {
     }
 
     private String probar(String id, int gen, long espera) {
-        String estado = "mal", cmd = null;
+        String estado = "mal", cmd = null, detalle = null;
         int peers = 0, vel = 0;
         long t0 = System.currentTimeMillis();
         try {
-            if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0); }
-            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));
-            if (!r.isNull("error")) return json(id, "mal", 0, 0);
+            if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0, null); }
+            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 15000));
+            if (!r.isNull("error")) return json(id, "mal", 0, 0, String.valueOf(r.opt("error")));
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");
             cmd = resp.optString("command_url", null);
@@ -89,17 +89,24 @@ public class Motor {
             estado = "cancelado";
         } catch (Exception e) {
             estado = "error";
+            detalle = e.getClass().getSimpleName() + ": " + e.getMessage();
         } finally {
             if (cmd != null) {
                 try { get(cmd + "?method=stop", 3000); } catch (Exception ignorado) { }
             }
         }
-        return json(id, estado, peers, vel);
+        return json(id, estado, peers, vel, detalle);
     }
 
-    private static String json(String id, String estado, int peers, int vel) {
+    private static String json(String id, String estado, int peers, int vel, String detalle) {
         try {
-            return new JSONObject().put("id", id).put("estado", estado).put("peers", peers).put("vel", vel).toString();
+            JSONObject o = new JSONObject().put("id", id).put("estado", estado).put("peers", peers).put("vel", vel);
+            if (detalle != null) {
+                // Texto corto y sin caracteres raros: va dentro de un trozo de JavaScript.
+                String d = detalle.replaceAll("[^\\x20-\\x7E\\u00A0-\\u00FF]", " ");
+                o.put("detalle", d.length() > 160 ? d.substring(0, 160) : d);
+            }
+            return o.toString();
         } catch (Exception e) {
             return "{}";
         }
@@ -111,8 +118,16 @@ public class Motor {
         c.setReadTimeout(timeout);
         try {
             int codigo = c.getResponseCode();
-            if (codigo >= 400) throw new Exception("HTTP " + codigo);
-            InputStream flujo = c.getInputStream();
+            InputStream flujo = codigo < 400 ? c.getInputStream() : c.getErrorStream();
+            if (codigo >= 400) {
+                String cuerpo = "";
+                if (flujo != null) {
+                    byte[] b = new byte[200];
+                    int n = flujo.read(b);
+                    if (n > 0) cuerpo = new String(b, 0, n, "UTF-8");
+                }
+                throw new Exception("HTTP " + codigo + " " + cuerpo);
+            }
             BufferedReader r = new BufferedReader(new InputStreamReader(flujo, "UTF-8"));
             StringBuilder s = new StringBuilder();
             for (String l; (l = r.readLine()) != null; ) s.append(l).append('\n');
