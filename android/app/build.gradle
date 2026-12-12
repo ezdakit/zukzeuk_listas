@@ -18,11 +18,6 @@ android {
         versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
         versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
         buildConfigField "String", "URL_APP", "\"" + urlApp + "\""
-        // PRUEBA: con APP_SUFIJO se instala junto a la app normal, sin desinstalarla.
-        if (System.getenv("APP_SUFIJO")) {
-            applicationIdSuffix System.getenv("APP_SUFIJO")
-        }
-        manifestPlaceholders = [etiqueta: System.getenv("APP_SUFIJO") ? "Prueba motor" : "@string/app_name"]
     }
     buildFeatures { buildConfig true }
 

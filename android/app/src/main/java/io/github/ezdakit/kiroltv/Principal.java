@@ -28,6 +28,15 @@ public class Principal extends Activity {
     private static final long SALIR_MS = 2000;
     private long ultimoAtras;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Motor motor = new Motor(new Motor.Aviso() {
+        @Override public void resultado(final String json) {
+            handler.post(new Runnable() {
+                @Override public void run() {
+                    if (web != null) web.evaluateJavascript("window.resultadoMotor && resultadoMotor(" + json + ")", null);
+                }
+            });
+        }
+    });
     private final Runnable reintentar = new Runnable() {
         @Override public void run() { cargarInicio(); }
     };
@@ -35,12 +44,6 @@ public class Principal extends Activity {
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
-        // PRUEBA: la APK de prueba (id terminado en .prueba) abre directamente la prueba del motor.
-        if (getPackageName().endsWith(".prueba")) {
-            startActivity(new Intent(this, PruebaMotor.class));
-            finish();
-            return;
-        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
@@ -50,6 +53,9 @@ public class Principal extends Activity {
         ajustes.setDomStorageEnabled(true);
         // La web reconoce esta marca y se pone en modo TV aunque se pierda el ?tv=1.
         ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV");
+
+        // La web pregunta al motor de Ace Stream del aparato si cada id funciona.
+        web.addJavascriptInterface(motor, "KirolMotor");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -129,14 +135,14 @@ public class Principal extends Activity {
         Toast.makeText(this, "Pulsa Atrás otra vez para salir", Toast.LENGTH_SHORT).show();
     }
 
-    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
-    @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
-    @Override protected void onSaveInstanceState(Bundle estado) { super.onSaveInstanceState(estado); if (web != null) web.saveState(estado); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onPause() { web.onPause(); super.onPause(); }
+    @Override protected void onSaveInstanceState(Bundle estado) { super.onSaveInstanceState(estado); web.saveState(estado); }
 
     @Override
     protected void onDestroy() {
-        if (web == null) { super.onDestroy(); return; }
         handler.removeCallbacks(reintentar);
+        motor.cerrar();
         web.destroy();
         super.onDestroy();
     }

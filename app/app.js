@@ -194,6 +194,7 @@ async function cargar() {
     : `Listas cargadas a las ${hora}`;
   pintar();
   actualizarMarcadores(true);
+  comprobarEnJuego();
   if (TV) {
     $("#estado").textContent = fallos.length ? `No se pudo cargar: ${fallos.join(" y ")}` : `Actualizado ${hora}`;
     const foco = document.activeElement;
@@ -441,19 +442,55 @@ function etiquetaCorta(d) {
   return dif === 0 ? "hoy" : dif === 1 ? "mañana" : d.toLocaleDateString("es-ES", { day: "numeric", month: "numeric" });
 }
 
+// Hoja de opciones abierta: { opciones } (para repintarla al llegar resultados del motor).
+let hojaAbierta = null;
+
 function abrir(titulo, sub, opciones) {
   $("#hoja-titulo").textContent = titulo;
   $("#hoja-sub").textContent = sub;
-  $("#opciones").replaceChildren(...opciones.map((o) =>
-    el("li", {}, el("a", { href: `acestream://${o.id}` },
-      el("span", {}, `${o.canal} (opción ${o.numero})`),
-      o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
-      o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null))));
+  hojaAbierta = { opciones, movido: false };
+  pintarOpciones();
   guardarFoco();
   $("#hoja").hidden = false;
   $("#hoja .panel").scrollTop = 0;
   history.pushState(instantanea(true), "");
   if (TV) enfocar($("#opciones a"));
+  Calidad.pedir(opciones.map((o) => o.id), true);
+}
+
+// Pinta las opciones de la hoja. Con el motor de la tele, las que funcionan van arriba
+// (más peers primero), luego las que aún se están probando y abajo las que no arrancan.
+// "opción N" se numera en el orden en que se ven, para que no quede desordenado.
+function pintarOpciones() {
+  if (!hojaAbierta) return;
+  const act = document.activeElement;
+  const focoId = act && $("#opciones").contains(act) ? act.dataset.id : null;
+  const lista = Calidad.ordenar(hojaAbierta.opciones);
+  const cuenta = {};
+  $("#opciones").replaceChildren(...lista.map((o) => {
+    const n = cuenta[o.canal] = (cuenta[o.canal] || 0) + 1;
+    const r = Calidad.activo ? Calidad.resultado(o.id) : null;
+    const probando = Calidad.activo && !r && Calidad.pendiente(o.id);
+    const disp = r ? (r.ok ? el("span", { class: "disp ok", title: "Funciona" }, `✓ ${r.peers} ${r.peers === 1 ? "peer" : "peers"}`)
+      : el("span", { class: "disp mal", title: "No arranca" }, "✗ no va"))
+      : probando ? el("span", { class: "disp probando" }, "…") : null;
+    return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: r && !r.ok ? "falla" : "",
+      onclick: () => {
+        Calidad.pausar();
+        // Si no se llega a abrir Ace Stream (la página sigue a la vista), se reanuda.
+        setTimeout(() => { if (document.visibilityState === "visible") Calidad.reanudar(); }, 10000);
+      } },
+      el("span", {}, `${o.canal} (opción ${n})`),
+      disp,
+      o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
+      o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
+  }));
+  // Mientras no se haya movido el cursor, se queda en la primera (la mejor); si ya se
+  // ha movido, sigue en la misma opción aunque cambie de sitio.
+  if (TV && !$("#hoja").hidden) {
+    const e = hojaAbierta.movido && focoId ? $(`#opciones a[data-id="${focoId}"]`) : $("#opciones a");
+    if (e) enfocar(e);
+  }
 }
 
 function marcarPestana() {
@@ -473,6 +510,7 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("cl
 window.addEventListener("popstate", (e) => {
   const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
   $("#hoja").hidden = !s.hoja;
+  if (!s.hoja) hojaAbierta = null;
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
@@ -490,8 +528,113 @@ window.addEventListener("popstate", (e) => {
 document.addEventListener("keydown", (e) => { if (!TV && e.key === "Escape" && !$("#hoja").hidden) history.back(); });
 // Las etiquetas cambian con la hora: se repinta cada minuto (sin tocar la hoja abierta),
 // con los marcadores al día si hay partidos en marcha.
-setInterval(() => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); } }, MARCADOR_MS);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); } });
+setInterval(() => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); comprobarEnJuego(); } }, MARCADOR_MS);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") { Calidad.reanudar(); pintar(); actualizarMarcadores(); comprobarEnJuego(); }
+  else Calidad.pausar();
+});
+
+// ---------------------------------------------------------------- calidad de los ids (solo APK de la tele)
+// La APK expone window.KirolMotor, que pregunta al motor de Ace Stream del aparato
+// (127.0.0.1:6878) si un id arranca y con cuántos peers. Se prueban 3 a la vez; el
+// resultado vale RECIENTE_MS. Mientras se ve un canal (app en segundo plano) se pausa.
+const Calidad = (() => {
+  const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
+  const RECIENTE_MS = 10 * 60 * 1000;
+  const A_LA_VEZ = 3;
+  const resultados = new Map(); // id -> { ok, peers, vel, t }
+  const cola = [];               // ids por probar, en orden
+  const enCurso = new Set();
+  let pausado = false, sinMotorHasta = 0, repintar = 0;
+  try {
+    const guardado = JSON.parse(localStorage.getItem("calidadIds") || "{}");
+    for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
+  } catch (e) { /* sin copia */ }
+
+  const reciente = (id) => { const r = resultados.get(id); return r && Date.now() - r.t < RECIENTE_MS ? r : null; };
+  function guardar() {
+    try {
+      const obj = {};
+      for (const [id, r] of resultados) if (Date.now() - r.t < RECIENTE_MS) obj[id] = r;
+      localStorage.setItem("calidadIds", JSON.stringify(obj));
+    } catch (e) { /* lleno o sin permiso */ }
+  }
+  function siguiente() {
+    if (!motor || pausado || Date.now() < sinMotorHasta) return;
+    while (enCurso.size < A_LA_VEZ && cola.length) {
+      const id = cola.shift();
+      if (enCurso.has(id) || reciente(id)) continue;
+      enCurso.add(id);
+      try { motor.comprobar(id); } catch (e) { enCurso.delete(id); }
+    }
+  }
+  // Respuesta de la APK: { id, estado: ok|mal|cancelado|sin-motor|error, peers, vel }
+  window.resultadoMotor = (r) => {
+    if (!r || !r.id) return;
+    enCurso.delete(r.id);
+    if (r.estado === "sin-motor") {
+      // Motor apagado o sin Ace Stream: se vuelve a intentar en 2 minutos.
+      sinMotorHasta = Date.now() + 2 * 60 * 1000;
+      if (!cola.includes(r.id)) cola.push(r.id);
+    } else if (r.estado === "cancelado") {
+      if (!cola.includes(r.id)) cola.unshift(r.id);
+    } else {
+      resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, t: Date.now() });
+      guardar();
+    }
+    // Se agrupan los repintados de la hoja para no mover la lista a cada resultado.
+    if (hojaAbierta && hojaAbierta.opciones.some((o) => o.id === r.id) && !repintar) {
+      repintar = setTimeout(() => { repintar = 0; pintarOpciones(); }, 300);
+    }
+    siguiente();
+  };
+
+  return {
+    activo: !!motor,
+    resultado: reciente,
+    pendiente: (id) => enCurso.has(id) || cola.includes(id),
+    // Añade ids a la cola; con prioridad van delante (hoja recién abierta).
+    pedir(ids, prioridad = false) {
+      if (!motor) return;
+      const nuevos = ids.filter((id) => !reciente(id) && !enCurso.has(id));
+      for (const id of nuevos) { const i = cola.indexOf(id); if (i >= 0) cola.splice(i, 1); }
+      if (prioridad) cola.unshift(...nuevos); else cola.push(...nuevos);
+      siguiente();
+    },
+    // Al abrir un canal en Ace Stream: se cortan las pruebas para no quitarle ancho de banda.
+    pausar() {
+      if (!motor || pausado) return;
+      pausado = true;
+      for (const id of enCurso) if (!cola.includes(id)) cola.unshift(id);
+      enCurso.clear();
+      try { motor.cancelar(); } catch (e) { /* nada */ }
+    },
+    reanudar() { if (pausado) { pausado = false; siguiente(); } },
+    // Funcionan (más peers y velocidad primero), sin resultado y no arrancan; si no, el orden de siempre.
+    ordenar(opciones) {
+      if (!motor) return opciones;
+      const grupo = (o) => { const r = reciente(o.id); return r ? (r.ok ? 0 : 2) : 1; };
+      return opciones.map((o, i) => ({ o, i })).sort((a, b) => {
+        const ga = grupo(a.o), gb = grupo(b.o);
+        if (ga !== gb) return ga - gb;
+        if (ga === 0) {
+          const ra = reciente(a.o.id), rb = reciente(b.o.id);
+          return rb.peers - ra.peers || rb.vel - ra.vel || a.i - b.i;
+        }
+        return a.i - b.i;
+      }).map((x) => x.o);
+    },
+  };
+})();
+
+// Los partidos en juego o a punto de empezar se comprueban solos; cada minuto se
+// añaden los que acaban de entrar y los que llevan más de 10 min sin probar.
+function comprobarEnJuego() {
+  if (!Calidad.activo) return;
+  const ahora = Date.now();
+  const vivos = estado.eventos.filter((ev) => activa(situacion(ev, ahora))).sort((a, b) => b.inicio - a.inicio);
+  Calidad.pedir(vivos.flatMap((ev) => ev.opciones.map((o) => o.id)));
+}
 
 let pidiendoMarcadores = false;
 // Pide los marcadores de los partidos empezados en las últimas 12 h que aún no han
@@ -585,6 +728,7 @@ function focables() {
 
 // Mueve el foco al elemento más cercano en la dirección de la flecha.
 function mover(dir) {
+  if (hojaAbierta) hojaAbierta.movido = true;
   const lista = focables();
   const act = document.activeElement;
   if (!lista.includes(act)) {
