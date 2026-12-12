@@ -66,6 +66,7 @@ public class PruebaMotor extends Activity {
     private final List<Button> botones = new ArrayList<>();
     private String elegido, elegidoNombre;
     private boolean volviendoDeAce;
+    private static volatile int pidSiguiente = 1;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -77,7 +78,8 @@ public class PruebaMotor extends Activity {
 
         LinearLayout barra = new LinearLayout(this);
         barra.addView(boton("Motor", new Runnable() { public void run() { version(); } }));
-        barra.addView(boton("Probar todos (3 a la vez)", new Runnable() { public void run() { probarTodos(); } }));
+        barra.addView(boton("Probar todos (3 a la vez)", new Runnable() { public void run() { probarTodos(3); } }));
+        barra.addView(boton("Probar todos (de 1 en 1)", new Runnable() { public void run() { probarTodos(1); } }));
         barra.addView(boton("Parar", new Runnable() { public void run() { parar.set(true); log("Parando…"); } }));
         barra.addView(boton("Abrir en Ace Stream", new Runnable() { public void run() { abrirEnAce(); } }));
         barra.addView(boton("Apps Ace Stream", new Runnable() { public void run() { apps(); } }));
@@ -112,6 +114,7 @@ public class PruebaMotor extends Activity {
         if (volviendoDeAce && elegido != null) {
             volviendoDeAce = false;
             final String id = elegido, nombre = elegidoNombre;
+            parar.set(false);
             log("— De vuelta de Ace Stream: leo el estado de " + nombre + " SIN pararlo");
             uno.execute(new Runnable() { public void run() { probar(id, nombre, false, 10, null); } });
         }
@@ -133,13 +136,14 @@ public class PruebaMotor extends Activity {
         });
     }
 
-    private void probarTodos() {
+    private void probarTodos(int aLaVez) {
         if (canales.isEmpty()) { log("La lista aún no ha cargado"); return; }
         parar.set(false);
+        synchronized (this) { buenos = 0; total = 0; }
         if (varios != null) varios.shutdownNow();
-        varios = Executors.newFixedThreadPool(3);
+        varios = Executors.newFixedThreadPool(aLaVez);
         final long t0 = System.currentTimeMillis();
-        log("— Probando " + canales.size() + " canales, 3 a la vez (la pantalla sigue respondiendo)");
+        log("— Probando " + canales.size() + " canales, " + aLaVez + " a la vez (la pantalla sigue respondiendo)");
         final int[] quedan = { canales.size() };
         for (int i = 0; i < canales.size(); i++) {
             final String[] c = canales.get(i);
@@ -147,8 +151,10 @@ public class PruebaMotor extends Activity {
             varios.execute(new Runnable() {
                 public void run() {
                     if (!parar.get()) probar(c[1], c[0], true, ESPERA_S, b);
+                    resumen(c[1]);
                     synchronized (quedan) {
-                        if (--quedan[0] == 0) log("— Terminado en " + (System.currentTimeMillis() - t0) / 1000 + " s");
+                        if (--quedan[0] == 0) log("— Terminado en " + (System.currentTimeMillis() - t0) / 1000 + " s: "
+                            + buenos + " de " + total + " funcionan");
                     }
                 }
             });
@@ -168,7 +174,13 @@ public class PruebaMotor extends Activity {
     }
 
     private void apps() {
-        StringBuilder s = new StringBuilder("Apps instaladas con \"ace\" en el nombre:");
+        StringBuilder s = new StringBuilder("Apps que abren acestream://:");
+        for (android.content.pm.ResolveInfo ri : getPackageManager().queryIntentActivities(
+                new Intent(Intent.ACTION_VIEW, Uri.parse("acestream://" + "0000000000000000000000000000000000000000")), 0)) {
+            s.append("\n  ").append(ri.activityInfo.packageName).append(" / ").append(ri.activityInfo.name)
+             .append("  (").append(ri.loadLabel(getPackageManager())).append(")");
+        }
+        s.append("\nApps instaladas con \"ace\" en el nombre:");
         for (ApplicationInfo a : getPackageManager().getInstalledApplications(0)) {
             if (a.packageName.toLowerCase(Locale.ROOT).contains("ace")) {
                 s.append("\n  ").append(a.packageName).append("  (").append(getPackageManager().getApplicationLabel(a)).append(")");
@@ -176,6 +188,10 @@ public class PruebaMotor extends Activity {
         }
         log(s.toString());
     }
+
+    private int buenos, total;
+
+    private synchronized void resumen(String id) { total++; }
 
     // ------------------------------------------------------------------ prueba de un id
 
@@ -187,7 +203,10 @@ public class PruebaMotor extends Activity {
         String cmd = null, estado = "?";
         int peers = 0, vel = 0;
         try {
-            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json", 30000));
+            // Cada comprobación con su pid: sin él, el motor corta la anterior ("got newer download").
+            // Al volver de Ace Stream (cerrar=false) se pide sin pid, para ver si da la sesión de Ace Stream.
+            String pid = cerrar ? "&pid=kirol" + (pidSiguiente++) : "";
+            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json" + pid, 30000));
             if (!r.isNull("error")) {
                 log("✗ " + corto + " " + nombre + ": error del motor: " + r.get("error"));
                 poner(b, "✗ " + nombre + "  (error)");
@@ -220,6 +239,7 @@ public class PruebaMotor extends Activity {
         }
         long s = (System.currentTimeMillis() - t0) / 1000;
         boolean ok = peers > 0 && vel > 0;
+        if (ok && cerrar && b != null) synchronized (this) { buenos++; }
         String res = (ok ? "✓ " : "✗ ") + "peers " + peers + "  " + vel + " KB/s  " + estado + "  " + s + " s";
         log(res + "  " + corto + " " + nombre);
         poner(b, res + "  " + nombre);
