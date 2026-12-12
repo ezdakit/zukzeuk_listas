@@ -101,7 +101,9 @@ html.tv { font-size: 1.9vw; }
 .tv body { font-size: 1rem; }
 .tv :focus { outline: none; }
 .tv header { display: flex; align-items: center; gap: 1rem; padding: 1rem 5vw .7rem; }
-.tv .marca { padding: 0; font-size: 1.4rem; white-space: nowrap; }
+.tv .marca { padding: 0; font-size: 1.4rem; white-space: nowrap; line-height: 1.05; text-align: left; }
+/* En la tele el nombre va en dos filas (Kirol / Emanaldiak) para dejar sitio a la derecha */
+.tv .marca .rojo { display: block; }
 .tv #version { font-size: .6rem; }
 .tv .tabs { position: static; flex: 1; justify-content: center; gap: .6rem; padding: 0;
   border: 0; background: none; }
@@ -117,7 +119,7 @@ html.tv { font-size: 1.9vw; }
 .tv #buscar { display: none; }
 .tv #recargar { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
 .tv .ico-btn { width: 1.2rem; height: 1.2rem; }
-.tv .lado { text-align: right; min-width: 6rem; }
+.tv .lado { text-align: right; min-width: 6rem; white-space: nowrap; }
 .tv #reloj { display: block; font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .tv #estado { margin: 0; font-size: .6rem; text-align: right; }
 .tv main { max-width: none; padding: .3rem 5vw 4rem; }
