@@ -28,6 +28,15 @@ public class Principal extends Activity {
     private static final long SALIR_MS = 2000;
     private long ultimoAtras;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Motor motor = new Motor(new Motor.Aviso() {
+        @Override public void resultado(final String json) {
+            handler.post(new Runnable() {
+                @Override public void run() {
+                    if (web != null) web.evaluateJavascript("window.resultadoMotor && resultadoMotor(" + json + ")", null);
+                }
+            });
+        }
+    });
     private final Runnable reintentar = new Runnable() {
         @Override public void run() { cargarInicio(); }
     };
@@ -44,6 +53,9 @@ public class Principal extends Activity {
         ajustes.setDomStorageEnabled(true);
         // La web reconoce esta marca y se pone en modo TV aunque se pierda el ?tv=1.
         ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV");
+
+        // La web pregunta al motor de Ace Stream del aparato si cada id funciona.
+        web.addJavascriptInterface(motor, "KirolMotor");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -130,6 +142,7 @@ public class Principal extends Activity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacks(reintentar);
+        motor.cerrar();
         web.destroy();
         super.onDestroy();
     }

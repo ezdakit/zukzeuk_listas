@@ -12,6 +12,7 @@
         android:banner="@drawable/banner"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/red"
         android:theme="@style/Tema">
         <activity
             android:name=".Principal"
