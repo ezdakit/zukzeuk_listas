@@ -600,6 +600,7 @@ const Calidad = (() => {
     if (!r || !r.id) return;
     enCurso.delete(r.id);
     Calidad.ultimo = r.estado;
+    if (r.detalle) Calidad.detalle = r.detalle;
     mostrarMotor();
     if (r.estado === "sin-motor") {
       // Motor apagado o sin Ace Stream: se vuelve a intentar en 2 minutos.
@@ -627,6 +628,7 @@ const Calidad = (() => {
   return {
     activo: !!motor,
     ultimo: null,
+    detalle: "",
     ocupado: () => enCurso.size > 0,
     cuenta() {
       let ok = 0, total = 0;
@@ -677,7 +679,7 @@ function mostrarMotor() {
   const c = Calidad.cuenta();
   e.textContent = !Calidad.activo ? "Motor: no disponible (APK antigua)"
     : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
-    : Calidad.ultimo === "error" ? "Motor: error al comprobar"
+    : Calidad.ultimo === "error" ? `Motor: error al comprobar${Calidad.detalle ? " · " + Calidad.detalle : ""}`
     : c.total ? `Motor: ${c.ok} activos de ${c.total}`
     : Calidad.ocupado() ? "Motor: comprobando…" : "Motor: sin pruebas";
 }
