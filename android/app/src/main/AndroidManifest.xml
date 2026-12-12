@@ -11,7 +11,7 @@
         android:allowBackup="false"
         android:banner="@drawable/banner"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="${etiqueta}"
         android:networkSecurityConfig="@xml/red"
         android:theme="@style/Tema">
         <activity
@@ -26,17 +26,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- PRUEBA: pantalla para consultar el motor de Ace Stream (127.0.0.1:6878). -->
+        <!-- PRUEBA: pantalla para consultar (la abre Principal en la APK .prueba) el motor de Ace Stream (127.0.0.1:6878). -->
         <activity
             android:name=".PruebaMotor"
-            android:exported="true"
-            android:label="Prueba motor"
-            android:screenOrientation="landscape">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>

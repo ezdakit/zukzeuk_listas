@@ -35,6 +35,12 @@ public class Principal extends Activity {
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        // PRUEBA: la APK de prueba (id terminado en .prueba) abre directamente la prueba del motor.
+        if (getPackageName().endsWith(".prueba")) {
+            startActivity(new Intent(this, PruebaMotor.class));
+            finish();
+            return;
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
@@ -123,12 +129,13 @@ public class Principal extends Activity {
         Toast.makeText(this, "Pulsa Atrás otra vez para salir", Toast.LENGTH_SHORT).show();
     }
 
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
-    @Override protected void onPause() { web.onPause(); super.onPause(); }
-    @Override protected void onSaveInstanceState(Bundle estado) { super.onSaveInstanceState(estado); web.saveState(estado); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
+    @Override protected void onSaveInstanceState(Bundle estado) { super.onSaveInstanceState(estado); if (web != null) web.saveState(estado); }
 
     @Override
     protected void onDestroy() {
+        if (web == null) { super.onDestroy(); return; }
         handler.removeCallbacks(reintentar);
         web.destroy();
         super.onDestroy();
