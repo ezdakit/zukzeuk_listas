@@ -159,3 +159,6 @@ html.tv { font-size: 1.9vw; }
 .tv .cal { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
 .tv .disp { font-size: .75rem; padding: .15rem .5rem; border-radius: .35rem; }
 .tv .tgram { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
+
+/* Estado del motor de Ace Stream (tele) */
+#motor { display: block; font-size: .7rem; color: var(--suave); }
