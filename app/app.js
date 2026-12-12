@@ -560,7 +560,8 @@ document.addEventListener("visibilitychange", () => {
 const Calidad = (() => {
   const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
   const RECIENTE_MS = 10 * 60 * 1000;
-  const A_LA_VEZ = 3;
+  // 3 a la vez; si el motor da errores (algunos Ace Stream no aguantan varias sesiones), 1 a la vez.
+  let aLaVez = 3, errores = 0, buenos = 0;
   // Un id que falla una vez queda "en duda" (se ve como pendiente) y se vuelve a probar,
   // esperando más, en la siguiente pasada; solo se da por malo tras dos fallos seguidos.
   const resultados = new Map(); // id -> { ok, peers, vel, t, fallos }
@@ -585,7 +586,7 @@ const Calidad = (() => {
   }
   function siguiente() {
     if (!motor || pausado || Date.now() < sinMotorHasta) return;
-    while (enCurso.size < A_LA_VEZ && cola.length) {
+    while (enCurso.size < aLaVez && cola.length) {
       const id = cola.shift();
       if (enCurso.has(id) || reciente(id)) continue;
       enCurso.add(id);
@@ -600,6 +601,9 @@ const Calidad = (() => {
     if (!r || !r.id) return;
     enCurso.delete(r.id);
     Calidad.ultimo = r.estado;
+    if (r.estado === "error") { errores++; aLaVez = 1; }
+    if (r.estado === "ok" || r.estado === "mal") buenos++;
+    Calidad.estadistica = { errores, respuestas: buenos, aLaVez };
     if (r.detalle) Calidad.detalle = r.detalle;
     mostrarMotor();
     if (r.estado === "sin-motor") {
@@ -608,6 +612,8 @@ const Calidad = (() => {
       if (!cola.includes(r.id)) cola.push(r.id);
     } else if (r.estado === "cancelado") {
       if (!cola.includes(r.id)) cola.unshift(r.id);
+    } else if (r.estado === "error") {
+      // Fallo del motor, no del id: no cuenta; se reintenta en la pasada del minuto siguiente.
     } else {
       const ok = r.estado === "ok";
       const fallos = ok ? 0 : (enDuda(r.id) ? 2 : 1);
@@ -628,6 +634,7 @@ const Calidad = (() => {
   return {
     activo: !!motor,
     ultimo: null,
+    estadistica: { errores: 0, respuestas: 0, aLaVez: 3 },
     detalle: "",
     ocupado: () => enCurso.size > 0,
     cuenta() {
@@ -679,7 +686,7 @@ function mostrarMotor() {
   const c = Calidad.cuenta();
   e.textContent = !Calidad.activo ? "Motor: no disponible (APK antigua)"
     : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
-    : Calidad.ultimo === "error" ? `Motor: error al comprobar${Calidad.detalle ? " · " + Calidad.detalle : ""}`
+    : Calidad.ultimo === "error" ? `Motor: error al comprobar${Calidad.detalle ? " · " + Calidad.detalle : ""} (${Calidad.estadistica.errores} errores, ${Calidad.estadistica.respuestas} respuestas, ${Calidad.estadistica.aLaVez} a la vez)`
     : c.total ? `Motor: ${c.ok} activos de ${c.total}`
     : Calidad.ocupado() ? "Motor: comprobando…" : "Motor: sin pruebas";
 }
