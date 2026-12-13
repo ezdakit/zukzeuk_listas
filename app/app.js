@@ -469,12 +469,30 @@ function abrir(titulo, sub, opciones) {
 
 // Etiqueta naranja en la lista (solo TV con motor): cuántas opciones funcionan
 // ("3 ACTIVOS") o "SIN SEÑAL" si se han probado todas y ninguna va.
+// Ids marcados a mano como defectuosos (vídeo que se repite, se corta…): pulsación
+// larga de OK en la tele, o pulsación larga en el móvil. Duran 2 horas y se quitan igual.
+const Defectuosos = (() => {
+  const DURA_MS = 2 * 3600 * 1000;
+  let marcas = {};
+  try { marcas = JSON.parse(localStorage.getItem("idsDefectuosos") || "{}"); } catch (e) { /* sin copia */ }
+  const guardar = () => { try { localStorage.setItem("idsDefectuosos", JSON.stringify(marcas)); } catch (e) { /* nada */ } };
+  return {
+    es: (id) => !!marcas[id] && Date.now() - marcas[id] < DURA_MS,
+    cambiar(id) {
+      if (this.es(id)) delete marcas[id]; else marcas[id] = Date.now();
+      for (const k of Object.keys(marcas)) if (Date.now() - marcas[k] >= DURA_MS) delete marcas[k];
+      guardar();
+      return this.es(id);
+    },
+  };
+})();
+
 function etiquetaDisp(opciones) {
   if (!Calidad.activo) return null;
   let ok = 0, probadas = 0;
   for (const o of opciones) {
     const r = Calidad.resultado(o.id);
-    if (r) { probadas++; if (r.ok) ok++; }
+    if (r) { probadas++; if (r.ok && !Defectuosos.es(o.id)) ok++; }
   }
   if (ok) return el("span", { class: "etq activo" }, ok === 1 ? "1 ACTIVO" : `${ok} ACTIVOS`);
   if (probadas && probadas === opciones.length) return el("span", { class: "etq sin-senal" }, "SIN SEÑAL");
@@ -484,6 +502,22 @@ function etiquetaDisp(opciones) {
 // Pinta las opciones de la hoja. Con el motor de la tele, las que funcionan van arriba
 // (más peers primero), luego las que aún se están probando y abajo las que no arrancan.
 // Cada opción lleva su código fijo (E1, T1…), que no depende del orden.
+function marcarDefectuoso(id) {
+  const ahora = Defectuosos.cambiar(id);
+  avisar(ahora ? "Marcado como defectuoso durante 2 horas" : "Quitada la marca de defectuoso");
+  pintarOpciones();
+  pintar();
+}
+// Aviso breve abajo en la pantalla.
+function avisar(texto) {
+  let t = $("#aviso-breve");
+  if (!t) { t = el("div", { id: "aviso-breve" }); document.body.append(t); }
+  t.textContent = texto;
+  t.classList.add("visible");
+  clearTimeout(avisar.temporizador);
+  avisar.temporizador = setTimeout(() => t.classList.remove("visible"), 2500);
+}
+
 function pintarOpciones() {
   if (!hojaAbierta) return;
   const act = document.activeElement;
@@ -495,13 +529,17 @@ function pintarOpciones() {
     const disp = r ? (r.ok ? el("span", { class: "disp ok", title: "Activo" }, `✓ ${r.peers} ${r.peers === 1 ? "peer" : "peers"}`)
       : el("span", { class: "disp mal", title: "No arranca" }, "✗ no va"))
       : probando ? el("span", { class: "disp probando" }, "…") : null;
-    return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: r && !r.ok ? "falla" : "",
+    const def = Defectuosos.es(o.id);
+    return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: (r && !r.ok) || def ? "falla" : "",
+      // Pulsación larga en el móvil: marcar o desmarcar como defectuoso.
+      oncontextmenu: (e) => { e.preventDefault(); marcarDefectuoso(o.id); },
       onclick: () => {
         Calidad.pausar();
         // Si no se llega a abrir Ace Stream (la página sigue a la vista), se reanuda.
         setTimeout(() => { if (document.visibilityState === "visible") Calidad.reanudar(); }, 10000);
       } },
       el("span", {}, `${o.canal} · ${o.codigo}`),
+      def ? el("span", { class: "disp defectuoso", title: "Marcado como defectuoso (2 h)" }, "⚠ defectuoso") : null,
       disp,
       o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
@@ -665,12 +703,15 @@ const Calidad = (() => {
     reanudar() { if (pausado) { pausado = false; siguiente(); } },
     // Funcionan (más peers y velocidad primero), sin resultado y no arrancan; si no, el orden de siempre.
     ordenar(opciones) {
-      if (!motor) return opciones;
-      const grupo = (o) => { const r = reciente(o.id); return r ? (r.ok ? 0 : 2) : 1; };
+      const grupo = (o) => {
+        if (Defectuosos.es(o.id)) return 3;
+        if (!motor) return 1;
+        const r = reciente(o.id); return r ? (r.ok ? 0 : 2) : 1;
+      };
       return opciones.map((o, i) => ({ o, i })).sort((a, b) => {
         const ga = grupo(a.o), gb = grupo(b.o);
         if (ga !== gb) return ga - gb;
-        if (ga === 0) {
+        if (ga === 0 && motor) {
           const ra = reciente(a.o.id), rb = reciente(b.o.id);
           return rb.peers - ra.peers || rb.vel - ra.vel || a.i - b.i;
         }
@@ -853,6 +894,25 @@ function iniciarTV() {
       history.back();
     }
   });
+  // OK en una opción: pulsación corta la abre; mantenerlo pulsado (0,8 s) la marca o
+  // desmarca como defectuosa. Por eso la opción se abre al soltar y no al pulsar.
+  const esOK = (e) => e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23;
+  let pulsada = null, temporizador = 0;
+  document.addEventListener("keydown", (e) => {
+    const a = e.target.closest && e.target.closest("#opciones a");
+    if (!a || !esOK(e)) return;
+    e.preventDefault();
+    if (pulsada) return; // repeticiones mientras se mantiene
+    pulsada = a;
+    temporizador = setTimeout(() => { if (pulsada === a) { pulsada = "hecho"; marcarDefectuoso(a.dataset.id); } }, 800);
+  }, true);
+  document.addEventListener("keyup", (e) => {
+    if (!esOK(e) || !pulsada) return;
+    clearTimeout(temporizador);
+    const a = pulsada;
+    pulsada = null;
+    if (a !== "hecho") { e.preventDefault(); a.click(); }
+  }, true);
   // Paso "arriba"/"lista" del historial (ver conMarcas): al bajar de las pestañas a la
   // lista se añade el paso "lista"; si con las flechas se sube a las pestañas, se quita.
   document.addEventListener("focusin", (e) => {
