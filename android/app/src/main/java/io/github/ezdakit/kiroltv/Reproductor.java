@@ -176,9 +176,15 @@ public class Reproductor extends Activity {
         fase = "Buscando el canal en el motor…";
         centro.setText(nombres[actual] + "\n" + fase);
         final String id = ids[actual];
+        final boolean esperar = relanzando;
+        relanzando = false;
         new Thread(new Runnable() {
             @Override public void run() {
                 try {
+                    // Al reabrir la misma opción, que al motor le dé tiempo a cerrar la
+                    // sesión anterior y empiece una nueva desde el directo.
+                    if (esperar) Thread.sleep(1500);
+                    if (mia != sesion) return;
                     JSONObject r = new JSONObject(Motor.get(MOTOR + "/ace/getstream?id=" + id
                             + "&format=json&pid=kirolrep" + mia, 30_000));
                     if (mia != sesion) {
@@ -351,24 +357,20 @@ public class Reproductor extends Activity {
 
     /**
      * Pulsación larga de OK: ir al directo. Con los cortes el reproductor va quedándose
-     * atrás (vídeo descargado y aún no mostrado). Si la emisión deja saltar, salta al
-     * final de lo descargado; si no (lo normal en TS del motor), vuelve a pedir el vídeo
-     * al motor, que lo da desde el punto actual.
+     * atrás. Volver a pedir el mismo vídeo no sirve (el motor lo manda a medias y el
+     * reproductor no lo entiende), así que se cierra la sesión en el motor y se reabre
+     * la misma opción desde cero, como al cambiar de opción.
      */
+    private boolean relanzando;
+
     private void irAlDirecto() {
         if (player == null || urlVideo == null || !huboImagen) { avisar("Todavía no hay imagen"); return; }
         long retraso = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition());
-        if (player.isCurrentMediaItemSeekable() && retraso > 1500) {
-            player.seekTo(player.getBufferedPosition() - 1000);
-            avisar("Al directo (" + retraso / 1000 + " s adelante)");
-            return;
-        }
         anotar(nombres[actual] + ": al directo (iba " + retraso / 1000 + " s atrás)");
         avisar("Al directo…");
-        cortarPrueba();
-        desde = System.currentTimeMillis();
-        fase = "Yendo al directo…";
-        reproducir();
+        fallosSeguidos = 0;
+        relanzando = true;
+        abrir(actual);
     }
 
     /** Lanza la prueba de otra opción si toca: imagen estable, colchón suficiente y pausa cumplida. */
