@@ -496,6 +496,8 @@ function etiquetaDisp(opciones) {
   }
   if (ok) return el("span", { class: "etq activo" }, ok === 1 ? "1 ACTIVO" : `${ok} ACTIVOS`);
   if (probadas && probadas === opciones.length) return el("span", { class: "etq sin-senal" }, "SIN SEÑAL");
+  // Sin resultado firme pero con alguna opción en cola, probándose o pendiente de 2.ª prueba.
+  if (opciones.some((o) => Calidad.pendiente(o.id))) return el("span", { class: "etq comprobando" }, "COMPROBANDO");
   return null;
 }
 
@@ -504,10 +506,24 @@ function etiquetaDisp(opciones) {
 // Cada opción lleva su código fijo (E1, T1…), que no depende del orden.
 function marcarDefectuoso(id) {
   const ahora = Defectuosos.cambiar(id);
-  avisar(ahora ? "Marcado como defectuoso durante 2 horas" : "Quitada la marca de defectuoso");
+  avisar(ahora ? "Marcado como KO durante 2 horas" : "Quitada la marca de KO");
   pintarOpciones();
   pintar();
 }
+// Antes de marcar o desmarcar, se pide confirmación dentro de la ventana de opciones.
+function pedirMarcarKO(o) {
+  cerrarConfirmar();
+  const quitar = Defectuosos.es(o.id);
+  const volver = $(`#opciones a[data-id="${o.id}"]`);
+  const cerrar = () => { cerrarConfirmar(); if (TV && volver) enfocar($(`#opciones a[data-id="${o.id}"]`) || $("#opciones a")); };
+  const si = el("button", { class: "si", onclick: () => { cerrarConfirmar(); marcarDefectuoso(o.id); } }, quitar ? "Sí, quitar KO" : "Sí, marcar KO");
+  const caja = el("div", { id: "confirmar", role: "alertdialog" },
+    el("p", {}, quitar ? `¿Quitar la marca KO de ${o.canal} · ${o.codigo}?` : `¿Marcar ${o.canal} · ${o.codigo} como KO durante 2 horas?`),
+    el("div", { class: "botones" }, si, el("button", { class: "no", onclick: cerrar }, "Cancelar")));
+  $("#hoja .panel").append(caja);
+  if (TV) enfocar(si); else si.focus();
+}
+function cerrarConfirmar() { const c = $("#confirmar"); if (c) c.remove(); }
 // Aviso breve abajo en la pantalla.
 function avisar(texto) {
   let t = $("#aviso-breve");
@@ -532,16 +548,15 @@ function pintarOpciones() {
     const def = Defectuosos.es(o.id);
     return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: (r && !r.ok) || def ? "falla" : "",
       // Pulsación larga en el móvil: marcar o desmarcar como defectuoso.
-      oncontextmenu: (e) => { e.preventDefault(); marcarDefectuoso(o.id); },
+      oncontextmenu: (e) => { e.preventDefault(); pedirMarcarKO(o); },
       onclick: () => {
         Calidad.pausar();
         // Si no se llega a abrir Ace Stream (la página sigue a la vista), se reanuda.
         setTimeout(() => { if (document.visibilityState === "visible") Calidad.reanudar(); }, 10000);
       } },
       el("span", {}, `${o.canal} · ${o.codigo}`),
-      def ? el("span", { class: "disp defectuoso", title: "Marcado como defectuoso (2 h)" }, "⚠ defectuoso") : null,
+      def ? el("span", { class: "disp ko", title: "Marcado a mano como defectuoso (2 h)" }, "KO") : null,
       disp,
-      o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
   }));
   // Mientras no se haya movido el cursor, se queda en la primera (la mejor); si ya se
@@ -569,7 +584,7 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("cl
 window.addEventListener("popstate", (e) => {
   const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
   $("#hoja").hidden = !s.hoja;
-  if (!s.hoja) hojaAbierta = null;
+  if (!s.hoja) { hojaAbierta = null; cerrarConfirmar(); }
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
@@ -600,6 +615,8 @@ document.addEventListener("visibilitychange", () => {
 const Calidad = (() => {
   const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
   const RECIENTE_MS = 10 * 60 * 1000;
+  // Los resultados caducados se guardan un rato más solo para saber cómo estaba el id antes.
+  const ANTIGUO_MS = 2 * 60 * 60 * 1000;
   // 3 a la vez; si el motor da errores (algunos Ace Stream no aguantan varias sesiones), 1 a la vez.
   let aLaVez = 3, errores = 0, buenos = 0;
   // Un id que falla una vez queda "en duda" (se ve como pendiente) y se vuelve a probar,
@@ -610,7 +627,7 @@ const Calidad = (() => {
   let pausado = false, sinMotorHasta = 0, repintar = 0, repintarLista = 0;
   try {
     const guardado = JSON.parse(localStorage.getItem("calidadIds") || "{}");
-    for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
+    for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < ANTIGUO_MS) resultados.set(id, r);
   } catch (e) { /* sin copia */ }
 
   const fresco = (id) => { const r = resultados.get(id); return r && Date.now() - r.t < RECIENTE_MS ? r : null; };
@@ -620,7 +637,9 @@ const Calidad = (() => {
   function guardar() {
     try {
       const obj = {};
-      for (const [id, r] of resultados) if (Date.now() - r.t < RECIENTE_MS) obj[id] = r;
+      for (const [id, r] of resultados) {
+        if (Date.now() - r.t < ANTIGUO_MS) obj[id] = r; else resultados.delete(id);
+      }
       localStorage.setItem("calidadIds", JSON.stringify(obj));
     } catch (e) { /* lleno o sin permiso */ }
   }
@@ -656,7 +675,10 @@ const Calidad = (() => {
       // Fallo del motor, no del id: no cuenta; se reintenta en la pasada del minuto siguiente.
     } else {
       const ok = r.estado === "ok";
-      const fallos = ok ? 0 : (enDuda(r.id) ? 2 : 1);
+      // Un id que ya estaba dado por malo y vuelve a fallar sigue malo sin pasar por "en duda".
+      const antes = resultados.get(r.id);
+      const yaMalo = antes && !antes.ok && (antes.fallos || 0) >= 2;
+      const fallos = ok ? 0 : (enDuda(r.id) || yaMalo ? 2 : 1);
       resultados.set(r.id, { ok, peers: r.peers || 0, vel: r.vel || 0, t: Date.now(), fallos });
       guardar();
       // Primer fallo: se repite al final de la cola, con más tiempo.
@@ -690,6 +712,8 @@ const Calidad = (() => {
       const nuevos = ids.filter((id) => !reciente(id) && !enCurso.has(id));
       for (const id of nuevos) { const i = cola.indexOf(id); if (i >= 0) cola.splice(i, 1); }
       if (prioridad) cola.unshift(...nuevos); else cola.push(...nuevos);
+      // Para que salga "COMPROBANDO" en las filas sin esperar al primer resultado.
+      if (nuevos.length && !repintarLista) repintarLista = setTimeout(() => { repintarLista = 0; pintar(); }, 2000);
       siguiente();
     },
     // Al abrir un canal en Ace Stream: se cortan las pruebas para no quitarle ancho de banda.
@@ -904,7 +928,18 @@ function iniciarTV() {
     e.preventDefault();
     if (pulsada) return; // repeticiones mientras se mantiene
     pulsada = a;
-    temporizador = setTimeout(() => { if (pulsada === a) { pulsada = "hecho"; marcarDefectuoso(a.dataset.id); } }, 800);
+    temporizador = setTimeout(() => {
+      if (pulsada !== a) return;
+      pulsada = "hecho";
+      const o = hojaAbierta && hojaAbierta.opciones.find((x) => x.id === a.dataset.id);
+      if (o) pedirMarcarKO(o);
+    }, 800);
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (esAtras(e) && $("#confirmar")) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      $("#confirmar .no").click();
+    }
   }, true);
   document.addEventListener("keyup", (e) => {
     if (!esOK(e) || !pulsada) return;
