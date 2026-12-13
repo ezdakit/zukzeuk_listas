@@ -52,7 +52,7 @@ public class Principal extends Activity {
         ajustes.setJavaScriptEnabled(true);
         ajustes.setDomStorageEnabled(true);
         // La web reconoce esta marca y se pone en modo TV aunque se pierda el ?tv=1.
-        ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV");
+        ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV/" + BuildConfig.VERSION_NAME);
 
         // La web pregunta al motor de Ace Stream del aparato si cada id funciona.
         web.addJavascriptInterface(motor, "KirolMotor");

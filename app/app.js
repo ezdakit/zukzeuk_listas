@@ -5,7 +5,9 @@
 // Versión visible junto al título: sale del ?v= con que index.html carga este script
 // (el mismo número que se sube en cada cambio de la app).
 const VERSION_APP = "v" + (new URL(document.currentScript.src).searchParams.get("v") || "?");
-document.getElementById("version").textContent = VERSION_APP;
+// En la APK de la tele, también su versión (va en el User-Agent: "KirolEmanaldiakTV/1.0.N").
+const APK = (() => { const m = /KirolEmanaldiakTV(?:\/([\d.]+))?/.exec(navigator.userAgent); return m ? m[1] || "antigua" : null; })();
+document.getElementById("version").textContent = VERSION_APP + (APK ? ` · APK ${APK}` : "");
 const FUENTES = {
   eventos: ["../ezdakit_eventos.m3u", "https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/ezdakit_eventos.m3u"],
   canales: ["../ezdakit.m3u", "https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/ezdakit.m3u"],
@@ -686,9 +688,9 @@ function mostrarMotor() {
   const c = Calidad.cuenta();
   e.textContent = !Calidad.activo ? "Motor: no disponible (APK antigua)"
     : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
-    : Calidad.ultimo === "error" ? `Motor: error al comprobar${Calidad.detalle ? " · " + Calidad.detalle : ""} (${Calidad.estadistica.errores} errores, ${Calidad.estadistica.respuestas} respuestas, ${Calidad.estadistica.aLaVez} a la vez)`
-    : c.total ? `Motor: ${c.ok} activos de ${c.total}`
-    : Calidad.ocupado() ? "Motor: comprobando…" : "Motor: sin pruebas";
+    : Calidad.ultimo === "error" ? `Motor: error al comprobar${Calidad.detalle ? " · " + Calidad.detalle : ""} (${Calidad.estadistica.errores} errores, ${Calidad.estadistica.respuestas} respuestas · ${Calidad.estadistica.aLaVez} a la vez)`
+    : c.total ? `Motor: ${c.ok} activos de ${c.total} · ${Calidad.estadistica.aLaVez} a la vez`
+    : Calidad.ocupado() ? `Motor: comprobando ${Calidad.estadistica.aLaVez} a la vez…` : "Motor: sin pruebas";
 }
 
 // Los partidos en juego o a punto de empezar se comprueban solos; cada minuto se
