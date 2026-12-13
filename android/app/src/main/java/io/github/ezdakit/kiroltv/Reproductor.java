@@ -69,6 +69,9 @@ public class Reproductor extends Activity {
     private int actual;
     private int fallosSeguidos;     // opciones seguidas que han fallado sin intervención
     private boolean reintentado;    // ya se reintentó una vez la opción actual
+    // La opción actual ha llegado a verse: si se corta, se reconecta a ella sin parar
+    // hasta que el usuario cambie con las flechas o salga (Ramón lo pidió).
+    private boolean seQuedaEnEsta;
     private boolean parado;         // se ha dado la vuelta a todas: se espera al mando
     private boolean panelVisible = false;
 
@@ -222,10 +225,21 @@ public class Reproductor extends Activity {
         });
     }
 
-    /** La opción actual no va: se reintenta una vez si llegó a verse; si no, a la siguiente. */
+    /**
+     * La opción actual no va. Si ya se había visto, se reconecta a ella sin parar; si
+     * nunca dio imagen, a la siguiente.
+     */
     private void fallar(String motivo) {
         if (parado) return;
         anotar(nombres[actual] + ": " + motivo);
+        if (seQuedaEnEsta) {
+            anotar(nombres[actual] + ": reconectando…");
+            relanzando = true;
+            abrir(actual);
+            fase = "Se ha cortado. Reconectando…";
+            centro.setText(nombres[actual] + "\n" + fase);
+            return;
+        }
         if (!fallida[actual]) Motor.paraLaLista.add(jsonResultado(ids[actual], "mal", 0, 0));
         fallida[actual] = true;
         peersOpcion[actual] = 0;
@@ -281,6 +295,7 @@ public class Reproductor extends Activity {
                     if (!huboImagen) anotar(nombres[actual] + ": imagen en "
                             + (System.currentTimeMillis() - inicioOpcion) / 1000 + " s");
                     huboImagen = true;
+                    seQuedaEnEsta = true;
                     fallida[actual] = false;
                     fallosSeguidos = 0;
                     fase = "";
@@ -560,6 +575,7 @@ public class Reproductor extends Activity {
     private void cambiarAMano(int i) {
         if (ids.length == 0) return;
         fallosSeguidos = 0;
+        seQuedaEnEsta = false;
         int n = ((i % ids.length) + ids.length) % ids.length;
         anotar("cambio a mano a " + nombres[n]);
         abrir(n);
