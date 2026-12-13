@@ -57,6 +57,7 @@ h3.comp { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--su
 .etq.terminado { background: var(--linea); color: var(--suave); }
 .etq.activo { background: #1e9e4a; color: #fff; }
 .etq.sin-senal { border: 1px solid var(--suave); color: var(--suave); }
+.etq.comprobando { border: 1px dashed #5aa0e6; color: #5aa0e6; }
 .etq.marcador { font-size: 11px; font-variant-numeric: tabular-nums; }
 
 .hoja { position: fixed; inset: 0; z-index: 10; }
@@ -133,6 +134,7 @@ html.tv { font-size: 1.9vw; }
 .tv .etq { font-size: .6rem; margin-left: .5rem; padding: .1rem .45rem; border-radius: .3rem; vertical-align: .15rem; }
 .tv .etq.activo { background: #1e9e4a; color: #fff; }
 .etq.sin-senal { border: 1px solid var(--suave); color: var(--suave); }
+.tv .etq.comprobando { border: 1px dashed #5aa0e6; color: #5aa0e6; }
 .etq.marcador { font-size: .7rem; }
 .tv h2.fecha { margin: 0 -5vw; padding: .8rem 5vw .4rem; font-size: .9rem; }
 .tv h3.seccion { margin: 1rem 0 .4rem; font-size: .75rem; }

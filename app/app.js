@@ -496,6 +496,8 @@ function etiquetaDisp(opciones) {
   }
   if (ok) return el("span", { class: "etq activo" }, ok === 1 ? "1 ACTIVO" : `${ok} ACTIVOS`);
   if (probadas && probadas === opciones.length) return el("span", { class: "etq sin-senal" }, "SIN SEÑAL");
+  // Sin resultado firme pero con alguna opción en cola, probándose o pendiente de 2.ª prueba.
+  if (opciones.some((o) => Calidad.pendiente(o.id))) return el("span", { class: "etq comprobando" }, "COMPROBANDO");
   return null;
 }
 
@@ -613,6 +615,8 @@ document.addEventListener("visibilitychange", () => {
 const Calidad = (() => {
   const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
   const RECIENTE_MS = 10 * 60 * 1000;
+  // Los resultados caducados se guardan un rato más solo para saber cómo estaba el id antes.
+  const ANTIGUO_MS = 2 * 60 * 60 * 1000;
   // 3 a la vez; si el motor da errores (algunos Ace Stream no aguantan varias sesiones), 1 a la vez.
   let aLaVez = 3, errores = 0, buenos = 0;
   // Un id que falla una vez queda "en duda" (se ve como pendiente) y se vuelve a probar,
@@ -623,7 +627,7 @@ const Calidad = (() => {
   let pausado = false, sinMotorHasta = 0, repintar = 0, repintarLista = 0;
   try {
     const guardado = JSON.parse(localStorage.getItem("calidadIds") || "{}");
-    for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
+    for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < ANTIGUO_MS) resultados.set(id, r);
   } catch (e) { /* sin copia */ }
 
   const fresco = (id) => { const r = resultados.get(id); return r && Date.now() - r.t < RECIENTE_MS ? r : null; };
@@ -633,7 +637,9 @@ const Calidad = (() => {
   function guardar() {
     try {
       const obj = {};
-      for (const [id, r] of resultados) if (Date.now() - r.t < RECIENTE_MS) obj[id] = r;
+      for (const [id, r] of resultados) {
+        if (Date.now() - r.t < ANTIGUO_MS) obj[id] = r; else resultados.delete(id);
+      }
       localStorage.setItem("calidadIds", JSON.stringify(obj));
     } catch (e) { /* lleno o sin permiso */ }
   }
@@ -669,7 +675,10 @@ const Calidad = (() => {
       // Fallo del motor, no del id: no cuenta; se reintenta en la pasada del minuto siguiente.
     } else {
       const ok = r.estado === "ok";
-      const fallos = ok ? 0 : (enDuda(r.id) ? 2 : 1);
+      // Un id que ya estaba dado por malo y vuelve a fallar sigue malo sin pasar por "en duda".
+      const antes = resultados.get(r.id);
+      const yaMalo = antes && !antes.ok && (antes.fallos || 0) >= 2;
+      const fallos = ok ? 0 : (enDuda(r.id) || yaMalo ? 2 : 1);
       resultados.set(r.id, { ok, peers: r.peers || 0, vel: r.vel || 0, t: Date.now(), fallos });
       guardar();
       // Primer fallo: se repite al final de la cola, con más tiempo.
@@ -703,6 +712,8 @@ const Calidad = (() => {
       const nuevos = ids.filter((id) => !reciente(id) && !enCurso.has(id));
       for (const id of nuevos) { const i = cola.indexOf(id); if (i >= 0) cola.splice(i, 1); }
       if (prioridad) cola.unshift(...nuevos); else cola.push(...nuevos);
+      // Para que salga "COMPROBANDO" en las filas sin esperar al primer resultado.
+      if (nuevos.length && !repintarLista) repintarLista = setTimeout(() => { repintarLista = 0; pintar(); }, 2000);
       siguiente();
     },
     // Al abrir un canal en Ace Stream: se cortan las pruebas para no quitarle ancho de banda.
