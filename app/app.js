@@ -617,8 +617,9 @@ const Calidad = (() => {
   const RECIENTE_MS = 10 * 60 * 1000;
   // Los resultados caducados se guardan un rato más solo para saber cómo estaba el id antes.
   const ANTIGUO_MS = 2 * 60 * 60 * 1000;
-  // 3 a la vez; si el motor da errores (algunos Ace Stream no aguantan varias sesiones), 1 a la vez.
-  let aLaVez = 3, errores = 0, buenos = 0;
+  // 3 a la vez; si el motor da errores (algunos Ace Stream no aguantan varias sesiones), 1 a la vez,
+  // y tras 5 respuestas buenas seguidas se vuelve a 3 (un error suelto no lo deja lento para siempre).
+  let aLaVez = 3, errores = 0, buenos = 0, seguidos = 0;
   // Un id que falla una vez queda "en duda" (se ve como pendiente) y se vuelve a probar,
   // esperando más, en la siguiente pasada; solo se da por malo tras dos fallos seguidos.
   const resultados = new Map(); // id -> { ok, peers, vel, t, fallos }
@@ -660,8 +661,8 @@ const Calidad = (() => {
     if (!r || !r.id) return;
     enCurso.delete(r.id);
     Calidad.ultimo = r.estado;
-    if (r.estado === "error") { errores++; aLaVez = 1; }
-    if (r.estado === "ok" || r.estado === "mal") buenos++;
+    if (r.estado === "error") { errores++; aLaVez = 1; seguidos = 0; }
+    if (r.estado === "ok" || r.estado === "mal") { buenos++; if (++seguidos >= 5) aLaVez = 3; }
     Calidad.estadistica = { errores, respuestas: buenos, aLaVez };
     if (r.detalle) Calidad.detalle = r.detalle;
     mostrarMotor();
