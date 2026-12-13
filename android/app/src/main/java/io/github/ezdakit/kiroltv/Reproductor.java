@@ -31,13 +31,15 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 /**
- * APK de prueba: reproduce un canal pidiendo el vídeo al motor de Ace Stream
- * de la tele (http://127.0.0.1:6878, p. ej. AceServe) en vez de abrir la app
- * de Ace Stream. Recibe las opciones del canal (extras "ids" y "nombres", la
- * elegida primero) y, si una se corta o no arranca, pasa sola a la siguiente.
+ * Reproduce un canal pidiendo el vídeo al motor de Ace Stream de la tele
+ * (http://127.0.0.1:6878, p. ej. AceServe) en vez de abrir la app de Ace Stream.
+ * Recibe las opciones del canal (extras "ids", "nombres" y "peers", la elegida
+ * primero) y, si una se corta o no arranca, pasa sola a la siguiente. Si no hay
+ * motor que conteste, abre el canal en la app de Ace Stream.
  *
- * Mando: OK enseña u oculta el panel de información; izquierda/derecha cambian
- * de opción; Atrás vuelve a la lista.
+ * Mando: OK enseña u oculta la información; izquierda/derecha cambian de opción;
+ * arriba va a la opción con más peers; abajo abre la opción en la app de Ace
+ * Stream; Atrás vuelve a la lista.
  */
 public class Reproductor extends Activity {
 
@@ -52,11 +54,13 @@ public class Reproductor extends Activity {
 
     private String titulo;
     private String[] ids, nombres;
+    private int[] peersOpcion;      // peers de cada opción (de la lista, y en directo la actual)
+    private boolean[] fallida;      // opciones que han fallado en esta sesión
     private int actual;
     private int fallosSeguidos;     // opciones seguidas que han fallado sin intervención
     private boolean reintentado;    // ya se reintentó una vez la opción actual
     private boolean parado;         // se ha dado la vuelta a todas: se espera al mando
-    private boolean panelVisible = true;
+    private boolean panelVisible = false;
 
     private ExoPlayer player;
     private volatile int sesion;
@@ -84,6 +88,9 @@ public class Reproductor extends Activity {
         if (titulo == null) titulo = "";
         if (ids == null) ids = new String[0];
         if (nombres == null || nombres.length != ids.length) nombres = ids.clone();
+        peersOpcion = getIntent().getIntArrayExtra("peers");
+        if (peersOpcion == null || peersOpcion.length != ids.length) peersOpcion = new int[ids.length];
+        fallida = new boolean[ids.length];
 
         raiz = new FrameLayout(this);
         raiz.setBackgroundColor(Color.BLACK);
@@ -175,7 +182,10 @@ public class Reproductor extends Activity {
                         }
                     });
                 } catch (java.net.ConnectException e) {
-                    fallarEnHilo(mia, "no hay motor de Ace Stream en la tele (¿está AceServe abierto?)");
+                    // Sin motor que conteste: se abre en la app de Ace Stream, como antes.
+                    handler.post(new Runnable() {
+                        @Override public void run() { if (mia == sesion && !cerrando) abrirEnAceStream(); }
+                    });
                 } catch (Exception e) {
                     fallarEnHilo(mia, e.getClass().getSimpleName() + ": " + e.getMessage());
                 }
@@ -193,6 +203,8 @@ public class Reproductor extends Activity {
     private void fallar(String motivo) {
         if (parado) return;
         anotar(nombres[actual] + ": " + motivo);
+        fallida[actual] = true;
+        peersOpcion[actual] = 0;
         if (huboImagen && !reintentado && urlVideo != null) {
             reintentado = true;
             huboImagen = false;
@@ -245,6 +257,7 @@ public class Reproductor extends Activity {
                     if (!huboImagen) anotar(nombres[actual] + ": imagen en "
                             + (System.currentTimeMillis() - inicioOpcion) / 1000 + " s");
                     huboImagen = true;
+                    fallida[actual] = false;
                     fallosSeguidos = 0;
                     fase = "";
                     centro.setText(null);
@@ -331,6 +344,8 @@ public class Reproductor extends Activity {
                         velSubida = s.optInt("speed_up");
                         descargado = s.optLong("downloaded");
                         estadoMotor = s.optString("status");
+                        int a = actual;
+                        if (a < peersOpcion.length) peersOpcion[a] = peers;
                     } else if (!r.isNull("error") && mia == sesion) {
                         estadoMotor = "error: " + r.opt("error");
                     }
@@ -344,6 +359,8 @@ public class Reproductor extends Activity {
         if (ids.length == 0) return;
         String codigo = nombres[actual];
         esquina.setText(codigo + " · " + peers + " peers · " + vel + " KB/s");
+        // Por defecto la pantalla va limpia; OK enseña la información.
+        esquina.setVisibility(panelVisible ? View.VISIBLE : View.GONE);
         if (!panelVisible) { panel.setVisibility(View.GONE); return; }
         panel.setVisibility(View.VISIBLE);
         StringBuilder t = new StringBuilder();
@@ -357,7 +374,7 @@ public class Reproductor extends Activity {
             t.append("Colchón de vídeo: ").append(colchon).append(" s\n");
         }
         for (String h : historial) t.append("· ").append(h).append('\n');
-        t.append("OK: ocultar · ←/→: otra opción · Atrás: volver");
+        t.append("OK: ocultar · ←/→: otra opción · ↑: la de más peers · ↓: abrir en Ace Stream");
         panel.setText(t.toString());
     }
 
@@ -378,6 +395,12 @@ public class Reproductor extends Activity {
             case KeyEvent.KEYCODE_MEDIA_NEXT:
                 cambiarAMano(actual + 1);
                 return true;
+            case KeyEvent.KEYCODE_DPAD_UP:
+                irALaMejor();
+                return true;
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                abrirEnAceStream();
+                return true;
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_CHANNEL_DOWN:
             case KeyEvent.KEYCODE_MEDIA_PREVIOUS:
@@ -386,6 +409,38 @@ public class Reproductor extends Activity {
             default:
                 return super.onKeyDown(codigo, ev);
         }
+    }
+
+    /** La opción con más peers (sin contar la actual ni las que han fallado). */
+    private void irALaMejor() {
+        int mejor = -1;
+        for (int k = 0; k < ids.length; k++) {
+            if (k == actual || fallida[k]) continue;
+            if (mejor < 0 || peersOpcion[k] > peersOpcion[mejor]) mejor = k;
+        }
+        if (mejor < 0) { avisar("No hay otra opción disponible"); return; }
+        avisar("Cambiando a " + nombres[mejor] + (peersOpcion[mejor] > 0 ? " (" + peersOpcion[mejor] + " peers)" : ""));
+        cambiarAMano(mejor);
+    }
+
+    private void avisar(String texto) {
+        android.widget.Toast.makeText(this, texto, android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    /** Abre la opción actual en la app de Ace Stream y cierra el reproductor. */
+    private void abrirEnAceStream() {
+        if (ids.length == 0) return;
+        String id = ids[actual];
+        soltarReproductor();
+        pararSesion();
+        try {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("acestream://" + id));
+            i.addCategory(android.content.Intent.CATEGORY_BROWSABLE);
+            startActivity(i);
+        } catch (Exception e) {
+            avisar("Instala Ace Stream para ver este canal");
+        }
+        finish();
     }
 
     private void cambiarAMano(int i) {

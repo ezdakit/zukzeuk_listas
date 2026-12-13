@@ -17,7 +17,9 @@ import android.widget.Toast;
 /**
  * Abre la web de KirolEmanaldiak a pantalla completa. La dirección es fija
  * (BuildConfig.URL_APP) y no se puede cambiar desde la tele.
- * Los enlaces acestream:// se pasan a la app de Ace Stream.
+ * Los enlaces acestream:// se ven en el reproductor propio (Reproductor), que
+ * pide el vídeo al motor de Ace Stream de la tele; si no hay motor, se pasan a
+ * la app de Ace Stream.
  */
 public class Principal extends Activity {
 
@@ -105,7 +107,7 @@ public class Principal extends Activity {
     /** Las páginas web se abren dentro; el resto (acestream://, intent://…) en su app. */
     private boolean abrirFuera(String url) {
         if (url.startsWith("http://") || url.startsWith("https://")) return false;
-        if (BuildConfig.REPRODUCTOR && url.startsWith("acestream:")) {
+        if (url.startsWith("acestream:")) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("([0-9a-fA-F]{40})").matcher(url);
             if (m.find()) { abrirReproductor(m.group(1).toLowerCase()); return true; }
         }
@@ -130,7 +132,8 @@ public class Principal extends Activity {
     private static final String LEER_OPCIONES = "(function(){"
         + "var t=document.getElementById('hoja-titulo');"
         + "var o=[].map.call(document.querySelectorAll('#opciones a[data-id]'),function(a){"
-        + "var s=a.querySelector('span');return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla')};});"
+        + "var s=a.querySelector('span'),p=a.querySelector('.disp.ok');"
+        + "return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla'),p:p?parseInt(p.textContent,10)||0:0};});"
         + "return JSON.stringify({t:t?t.textContent:'',o:o});})()";
 
     private void abrirReproductor(final String id) {
@@ -139,6 +142,8 @@ public class Principal extends Activity {
             @Override public void onReceiveValue(String valor) {
                 java.util.ArrayList<String> ids = new java.util.ArrayList<>(), nombres = new java.util.ArrayList<>();
                 java.util.ArrayList<String> idsMal = new java.util.ArrayList<>(), nombresMal = new java.util.ArrayList<>();
+                java.util.ArrayList<Integer> peers = new java.util.ArrayList<>(), peersMal = new java.util.ArrayList<>();
+                int peersElegida = 0;
                 String titulo = "", nombre = id.substring(0, 8);
                 try {
                     org.json.JSONObject d = new org.json.JSONObject(new org.json.JSONArray("[" + valor + "]").getString(0));
@@ -147,19 +152,23 @@ public class Principal extends Activity {
                     for (int i = 0; o != null && i < o.length(); i++) {
                         org.json.JSONObject x = o.getJSONObject(i);
                         String xid = x.optString("id"), xn = x.optString("n").trim();
-                        if (xid.equals(id)) { nombre = xn; continue; }
+                        if (xid.equals(id)) { nombre = xn; peersElegida = x.optInt("p"); continue; }
                         if (!xid.matches("[0-9a-f]{40}") || ids.contains(xid) || idsMal.contains(xid)) continue;
-                        if (x.optBoolean("mal")) { idsMal.add(xid); nombresMal.add(xn); } else { ids.add(xid); nombres.add(xn); }
+                        if (x.optBoolean("mal")) { idsMal.add(xid); nombresMal.add(xn); peersMal.add(0); }
+                        else { ids.add(xid); nombres.add(xn); peers.add(x.optInt("p")); }
                     }
                 } catch (Exception ignorado) { }
                 // La elegida primero, luego las demás y al final las que no arrancaban.
-                ids.add(0, id); nombres.add(0, nombre);
-                ids.addAll(idsMal); nombres.addAll(nombresMal);
+                ids.add(0, id); nombres.add(0, nombre); peers.add(0, peersElegida);
+                ids.addAll(idsMal); nombres.addAll(nombresMal); peers.addAll(peersMal);
+                int[] listaPeers = new int[peers.size()];
+                for (int k = 0; k < listaPeers.length; k++) listaPeers[k] = peers.get(k);
                 Intent i = new Intent();
                 i.setClassName(getPackageName(), "io.github.ezdakit.kiroltv.Reproductor");
                 i.putExtra("titulo", titulo);
                 i.putExtra("ids", ids.toArray(new String[0]));
                 i.putExtra("nombres", nombres.toArray(new String[0]));
+                i.putExtra("peers", listaPeers);
                 try { startActivity(i); } catch (Exception e) {
                     Toast.makeText(Principal.this, "No se pudo abrir el reproductor", Toast.LENGTH_LONG).show();
                 }
