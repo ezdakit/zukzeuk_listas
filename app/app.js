@@ -587,6 +587,12 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
 }));
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
+// Botón discreto (solo en la APK de la tele): abre AceServe para parar y arrancar el motor.
+if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function") {
+  const b = $("#abrir-motor");
+  b.hidden = false;
+  b.addEventListener("click", () => { try { window.KirolMotor.abrirMotor(); } catch (e) { /* nada */ } });
+}
 document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("click", () => history.back()));
 window.addEventListener("popstate", (e) => {
   const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
