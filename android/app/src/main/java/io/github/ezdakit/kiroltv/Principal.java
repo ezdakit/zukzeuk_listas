@@ -196,6 +196,8 @@ public class Principal extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        // Avisa a la web de que se ha vuelto (p. ej. de AceServe tras reiniciar el motor).
+        web.evaluateJavascript("window.alVolverApp && alVolverApp()", null);
         // Lo que probó el reproductor mientras se veía el canal pasa a la lista.
         synchronized (Motor.paraLaLista) {
             for (String json : Motor.paraLaLista)

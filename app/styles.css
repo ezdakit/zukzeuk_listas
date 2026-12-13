@@ -29,7 +29,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
   background: var(--tarjeta); color: var(--texto); font: inherit; }
 #recargar { width: 44px; border-radius: 10px; background: var(--tarjeta); display: grid; place-items: center; }
 .ico-btn { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#abrir-motor { width: 44px; border-radius: 10px; background: transparent; color: var(--suave); display: grid; place-items: center; }
+#abrir-motor { padding: 0 10px; border-radius: 10px; background: transparent; color: var(--suave); font-size: 12px; font-weight: 600; }
 #recargar.girando { animation: gira 0.8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 
@@ -120,7 +120,7 @@ html.tv { font-size: 1.9vw; }
 .tv .barra { margin: 0; }
 .tv #buscar { display: none; }
 .tv #recargar { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
-.tv #abrir-motor { width: 2.2rem; height: 2.6rem; border-radius: .6rem; }
+.tv #abrir-motor { height: 2.6rem; padding: 0 .6rem; border-radius: .6rem; font-size: .7rem; }
 .tv .ico-btn { width: 1.2rem; height: 1.2rem; }
 .tv .lado { text-align: right; min-width: 6rem; white-space: nowrap; }
 .tv #reloj { display: block; font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }

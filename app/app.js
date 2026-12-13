@@ -588,10 +588,23 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
 // Botón discreto (solo en la APK de la tele): abre AceServe para parar y arrancar el motor.
+// Al volver a la app, las pruebas empiezan de nuevo (ver Calidad.reiniciar).
+let motorTocado = false;
+function alVolverDelMotor() {
+  if (!motorTocado) return;
+  motorTocado = false;
+  Calidad.reanudar();
+  Calidad.reiniciar();
+}
+// La APK la llama al volver a primer plano (por si la página no se entera de que estuvo oculta).
+window.alVolverApp = alVolverDelMotor;
 if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function") {
   const b = $("#abrir-motor");
   b.hidden = false;
-  b.addEventListener("click", () => { try { window.KirolMotor.abrirMotor(); } catch (e) { /* nada */ } });
+  b.addEventListener("click", () => {
+    motorTocado = true;
+    try { window.KirolMotor.abrirMotor(); } catch (e) { /* nada */ }
+  });
 }
 document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("click", () => history.back()));
 window.addEventListener("popstate", (e) => {
@@ -617,8 +630,11 @@ document.addEventListener("keydown", (e) => { if (!TV && e.key === "Escape" && !
 // con los marcadores al día si hay partidos en marcha.
 setInterval(() => { if (document.visibilityState === "visible") { pintar(); actualizarMarcadores(); comprobarEnJuego(); } }, MARCADOR_MS);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") { Calidad.reanudar(); pintar(); actualizarMarcadores(); comprobarEnJuego(); }
-  else Calidad.pausar();
+  if (document.visibilityState === "visible") {
+    Calidad.reanudar();
+    alVolverDelMotor();
+    pintar(); actualizarMarcadores(); comprobarEnJuego();
+  } else Calidad.pausar();
 });
 
 // ---------------------------------------------------------------- calidad de los ids (solo APK de la tele)
@@ -705,8 +721,8 @@ const Calidad = (() => {
     if (r.detalle) Calidad.detalle = r.detalle;
     mostrarMotor();
     if (r.estado === "sin-motor") {
-      // Motor apagado o sin Ace Stream: se vuelve a intentar en 2 minutos.
-      sinMotorHasta = Date.now() + 2 * 60 * 1000;
+      // Motor apagado o sin Ace Stream: se vuelve a intentar en 20 s.
+      sinMotorHasta = Date.now() + 20 * 1000;
     } else {
       // ok, mal o error del motor: todo lo que no es "ok" cuenta como que no va.
       resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, t: Date.now() });
@@ -755,6 +771,18 @@ const Calidad = (() => {
       cortar();
     },
     reanudar() { if (pausado) { pausado = false; siguiente(); } },
+    // Tras parar y arrancar el motor (botón AceServe): se olvidan los fallos, que pudieron
+    // ser del motor parado, y se vuelve a probar todo enseguida.
+    reiniciar() {
+      if (!motor) return;
+      sinMotorHasta = 0;
+      for (const [id, r] of [...resultados]) if (!r.ok) resultados.delete(id);
+      guardar();
+      cortar();
+      pintar();
+      if (hojaAbierta) pintarOpciones();
+      siguiente();
+    },
     // Funcionan (más peers y velocidad primero), sin resultado y no arrancan; si no, el orden de siempre.
     ordenar(opciones) {
       const grupo = (o) => {
