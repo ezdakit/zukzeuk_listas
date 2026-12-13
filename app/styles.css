@@ -166,3 +166,10 @@ html.tv { font-size: 1.9vw; }
 #motor { display: block; font-size: .7rem; color: var(--suave); }
 /* Una sola línea; si es muy larga (detalle de un error) se corta con "…" */
 .tv #motor span { display: block; white-space: nowrap; max-width: 22rem; margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
+
+/* Opción marcada a mano como defectuosa */
+.disp.defectuoso { background: #6b4b00; color: #ffd27a; }
+/* Aviso breve (marcar defectuoso) */
+#aviso-breve { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%); z-index: 50; background: #222;
+  color: #fff; padding: .6rem 1.2rem; border-radius: .6rem; font-size: .95rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#aviso-breve.visible { opacity: 1; }
