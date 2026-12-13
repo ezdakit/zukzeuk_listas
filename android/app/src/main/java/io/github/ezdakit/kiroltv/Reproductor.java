@@ -61,12 +61,14 @@ public class Reproductor extends Activity {
     private static final long PAUSA_PRUEBAS_MS = 10_000;
     private static final long COLCHON_MIN_MS = 3_000;
     // Modo directo: el retraso que añade el reproductor (vídeo descargado y aún no
-    // mostrado) se mantiene en unos 5 s, ni más ni menos. Si se pasa, el vídeo va algo
+    // mostrado) se mantiene en unos 10 s, ni más ni menos. Si se pasa, el vídeo va algo
     // más rápido hasta ponerse al día; si se queda corto, algo más lento para recuperar
     // margen (el sonido se ajusta solo). En este tipo de emisión no se puede saltar
     // hacia delante, así que se ajusta con la velocidad.
-    private static final long RETRASO_OBJETIVO_MS = 5_000;
+    private static final long RETRASO_OBJETIVO_MS = 10_000;
     private float velocidad = 1f;
+    private double retrasoSuave = -1;
+    private long cambioVelocidad;
     private Motor sondeo;
     private long[] probadaEn;
     private boolean probando;
@@ -271,7 +273,7 @@ public class Reproductor extends Activity {
                 .setAllowCrossProtocolRedirects(true);
         player = new ExoPlayer.Builder(this)
                 .setLoadControl(new DefaultLoadControl.Builder()
-                        .setBufferDurationsMs(15_000, 50_000, 2_500, 5_000).build())
+                        .setBufferDurationsMs(15_000, 50_000, 2_500, 8_000).build())
                 .build();
         player.setVideoSurfaceView(superficie);
         final ExoPlayer este = player;
@@ -319,6 +321,7 @@ public class Reproductor extends Activity {
 
     private void soltarReproductor() {
         velocidad = 1f;
+        retrasoSuave = -1;
         if (player != null) { ExoPlayer p = player; player = null; p.release(); }
     }
 
@@ -358,20 +361,39 @@ public class Reproductor extends Activity {
         }
     };
 
+    /**
+     * Cada segundo: lleva el retraso propio hacia RETRASO_OBJETIVO_MS. Se usa una media
+     * suavizada (la medida da saltos según llegan los trozos de vídeo), una zona muerta
+     * de ±2 s con histéresis (cuando empieza a corregir, no para hasta llegar casi al
+     * objetivo) y una velocidad proporcional a lo lejos que esté, en pasos de 0,05 y
+     * cambiando como mucho cada 3 s. Si el margen baja de 4 s, freno fuerte enseguida.
+     */
     private void ajustarVelocidad() {
-        float quiero = 1f;
-        if (player != null && player.getPlaybackState() == Player.STATE_READY) {
-            long retraso = player.getBufferedPosition() - player.getCurrentPosition();
-            long o = RETRASO_OBJETIVO_MS;
-            if (retraso > o + 10_000) quiero = 1.25f;
-            else if (retraso > o + 1_000) quiero = 1.1f;
-            else if (retraso < o - 1_000) quiero = 0.9f;
-            // Cerca de 5 s se sigue igual hasta llegar justo a 5 s, para no estar cambiando a cada segundo.
-            else if (velocidad > 1f && retraso > o) quiero = velocidad;
-            else if (velocidad < 1f && retraso < o) quiero = velocidad;
+        if (player == null) return;
+        if (player.getPlaybackState() != Player.STATE_READY) {
+            retrasoSuave = -1;
+            if (velocidad != 1f) { velocidad = 1f; player.setPlaybackSpeed(1f); }
+            return;
         }
-        if (player != null && quiero != velocidad) {
+        long retraso = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition());
+        retrasoSuave = retrasoSuave < 0 ? retraso : 0.7 * retrasoSuave + 0.3 * retraso;
+        double error = retrasoSuave - RETRASO_OBJETIVO_MS;
+        float quiero;
+        if (retraso < 4_000) {
+            quiero = 0.8f;                                   // a punto de cortarse
+        } else if (Math.abs(error) > 2_000 || (velocidad > 1f && error > 500) || (velocidad < 1f && error < -500)) {
+            // Proporcional: +10 s de más → x1,25; -5 s → x0,85.
+            double v = 1 + Math.max(-0.2, Math.min(0.25, error / 40_000.0));
+            quiero = (float) (Math.round(v * 20) / 20.0);
+            if (quiero == 1f) quiero = error > 0 ? 1.05f : 0.95f;
+        } else {
+            quiero = 1f;
+        }
+        long ahora = System.currentTimeMillis();
+        boolean urgente = retraso < 4_000 && quiero < velocidad;
+        if (quiero != velocidad && (urgente || ahora - cambioVelocidad >= 3_000)) {
             velocidad = quiero;
+            cambioVelocidad = ahora;
             player.setPlaybackSpeed(quiero);
         }
     }
