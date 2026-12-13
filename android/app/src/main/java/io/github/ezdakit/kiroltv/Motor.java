@@ -40,8 +40,19 @@ public class Motor {
     // Mientras el reproductor propio (APK de prueba) tiene un canal abierto, las
     // comprobaciones esperan para no quitarle ancho de banda al motor.
     static volatile boolean ocupado;
+    // Resultados de las pruebas que hace el reproductor mientras se ve un canal; la
+    // lista los recibe al volver (Principal.onResume).
+    static final java.util.List<String> paraLaLista = java.util.Collections.synchronizedList(new java.util.ArrayList<String>());
 
-    Motor(Aviso aviso) { this.aviso = aviso; }
+    private final boolean esperarReproductor;
+
+    Motor(Aviso aviso) { this(aviso, true); }
+
+    /** esperarReproductor=false: el del propio reproductor, que prueba aunque haya un canal abierto. */
+    Motor(Aviso aviso, boolean esperarReproductor) {
+        this.aviso = aviso;
+        this.esperarReproductor = esperarReproductor;
+    }
 
     @JavascriptInterface
     public void comprobar(String id) { lanzar(id, ESPERA_MS); }
@@ -72,7 +83,7 @@ public class Motor {
         int peers = 0, vel = 0;
         long t0 = System.currentTimeMillis();
         try {
-            while (ocupado && gen == generacion.get()) Thread.sleep(1000);
+            while (esperarReproductor && ocupado && gen == generacion.get()) Thread.sleep(1000);
             t0 = System.currentTimeMillis();
             if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0, null); }
             JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));

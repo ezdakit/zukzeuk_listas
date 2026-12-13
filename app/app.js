@@ -458,7 +458,7 @@ function abrir(titulo, sub, opciones) {
   $("#hoja-titulo").textContent = titulo;
   $("#hoja-sub").textContent = sub;
   hojaAbierta = { opciones, movido: false };
-  Calidad.pedir(opciones.map((o) => o.id), true);
+  Calidad.fijarFoco(opciones.map((o) => o.id));
   pintarOpciones();
   guardarFoco();
   $("#hoja").hidden = false;
@@ -496,8 +496,7 @@ function etiquetaDisp(opciones) {
   }
   if (ok) return el("span", { class: "etq activo" }, ok === 1 ? "1 ACTIVO" : `${ok} ACTIVOS`);
   if (probadas && probadas === opciones.length) return el("span", { class: "etq sin-senal" }, "SIN SEÑAL");
-  // Sin resultado firme pero con alguna opción en cola, probándose o pendiente de 2.ª prueba.
-  if (opciones.some((o) => Calidad.pendiente(o.id))) return el("span", { class: "etq comprobando" }, "COMPROBANDO");
+  // Mientras se comprueba no se pone nada.
   return null;
 }
 
@@ -587,7 +586,7 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("cl
 window.addEventListener("popstate", (e) => {
   const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
   $("#hoja").hidden = !s.hoja;
-  if (!s.hoja) { hojaAbierta = null; cerrarConfirmar(); }
+  if (!s.hoja) { if (hojaAbierta) Calidad.fijarFoco(null); hojaAbierta = null; cerrarConfirmar(); }
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
@@ -617,15 +616,20 @@ document.addEventListener("visibilitychange", () => {
 // resultado vale RECIENTE_MS. Mientras se ve un canal (app en segundo plano) se pausa.
 const Calidad = (() => {
   const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
+  // Un resultado se enseña durante RECIENTE_MS; mientras tanto se va renovando.
   const RECIENTE_MS = 10 * 60 * 1000;
-  // Como en v20 (lo que mejor iba en la Shield): 3 a la vez, un intento por id y un error
-  // del motor cuenta como "no va" hasta la siguiente comprobación.
-  const aLaVez = 3;
-  let errores = 0, buenos = 0;
+  // Cada cuánto se repite como mucho un mismo id: con un partido abierto, sin parar;
+  // en la lista, más despacio.
+  const REPETIR_FOCO_MS = 15 * 1000;
+  const REPETIR_LISTA_MS = 60 * 1000;
+  // La primera vuelta (ids sin resultado) va de 3 en 3; después, de 1 en 1 para no saturar.
+  const PRIMERA_VUELTA = 3;
+  let aLaVez = PRIMERA_VUELTA, errores = 0, buenos = 0;
   const resultados = new Map(); // id -> { ok, peers, vel, t }
-  const cola = [];               // ids por probar, en orden
   const enCurso = new Set();
-  let pausado = false, sinMotorHasta = 0, repintar = 0, repintarLista = 0;
+  let lista = [];   // ids de los partidos en juego o a punto
+  let foco = null;  // ids del partido o canal abierto: si hay, solo se prueban esos
+  let pausado = false, sinMotorHasta = 0, repintar = 0, repintarLista = 0, despertar = 0;
   try {
     const guardado = JSON.parse(localStorage.getItem("calidadIds") || "{}");
     for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
@@ -641,19 +645,48 @@ const Calidad = (() => {
       localStorage.setItem("calidadIds", JSON.stringify(obj));
     } catch (e) { /* lleno o sin permiso */ }
   }
+  // Elige qué probar: primero los que no tienen resultado (en orden) y luego el que lleva
+  // más tiempo sin probarse, si ya le toca. Los marcados KO no se prueban.
   function siguiente() {
-    if (!motor || pausado || Date.now() < sinMotorHasta) return;
-    while (enCurso.size < aLaVez && cola.length) {
-      const id = cola.shift();
-      if (enCurso.has(id) || reciente(id)) continue;
-      enCurso.add(id);
-      try { motor.comprobar(id); } catch (e) { enCurso.delete(id); }
+    clearTimeout(despertar);
+    if (!motor || pausado) return;
+    const ahora = Date.now();
+    if (ahora < sinMotorHasta) { despertar = setTimeout(siguiente, sinMotorHasta - ahora + 100); return; }
+    const ids = [...new Set(foco || lista)].filter((id) => !Defectuosos.es(id));
+    const sinProbar = ids.filter((id) => !reciente(id));
+    aLaVez = sinProbar.length ? PRIMERA_VUELTA : 1;
+    const repetir = foco ? REPETIR_FOCO_MS : REPETIR_LISTA_MS;
+    let proximo = Infinity;
+    while (enCurso.size < aLaVez) {
+      let elegido = sinProbar.find((id) => !enCurso.has(id));
+      if (!elegido) {
+        let viejo = null;
+        for (const id of ids) {
+          if (enCurso.has(id)) continue;
+          const r = resultados.get(id);
+          if (!viejo || r.t < resultados.get(viejo).t) viejo = id;
+        }
+        if (!viejo) break;
+        const toca = resultados.get(viejo).t + repetir;
+        if (toca > ahora) { proximo = toca; break; }
+        elegido = viejo;
+      }
+      enCurso.add(elegido);
+      try { motor.comprobar(elegido); } catch (e) { enCurso.delete(elegido); break; }
     }
+    if (proximo < Infinity && !enCurso.size) despertar = setTimeout(siguiente, proximo - ahora + 100);
   }
-  // Respuesta de la APK: { id, estado: ok|mal|cancelado|sin-motor|error, peers, vel }
+  function cortar() {
+    if (!enCurso.size) return;
+    enCurso.clear();
+    try { motor.cancelar(); } catch (e) { /* nada */ }
+  }
+  // Respuesta de la APK: { id, estado: ok|mal|cancelado|sin-motor|error, peers, vel }.
+  // También llegan aquí, al volver, las pruebas que hizo el reproductor mientras se veía un canal.
   window.resultadoMotor = (r) => {
     if (!r || !r.id) return;
-    enCurso.delete(r.id);
+    const mia = enCurso.delete(r.id);
+    if (r.estado === "cancelado") { if (mia) siguiente(); return; }
     Calidad.ultimo = r.estado;
     if (r.estado === "error") errores++;
     if (r.estado === "ok" || r.estado === "mal") buenos++;
@@ -663,11 +696,8 @@ const Calidad = (() => {
     if (r.estado === "sin-motor") {
       // Motor apagado o sin Ace Stream: se vuelve a intentar en 2 minutos.
       sinMotorHasta = Date.now() + 2 * 60 * 1000;
-      if (!cola.includes(r.id)) cola.push(r.id);
-    } else if (r.estado === "cancelado") {
-      if (!cola.includes(r.id)) cola.unshift(r.id);
     } else {
-      // ok, mal o error del motor: como en v20, todo lo que no es "ok" cuenta como que no va.
+      // ok, mal o error del motor: todo lo que no es "ok" cuenta como que no va.
       resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, t: Date.now() });
       guardar();
     }
@@ -683,7 +713,7 @@ const Calidad = (() => {
   return {
     activo: !!motor,
     ultimo: null,
-    estadistica: { errores: 0, respuestas: 0, aLaVez: 3 },
+    estadistica: { errores: 0, respuestas: 0, aLaVez: PRIMERA_VUELTA },
     detalle: "",
     ocupado: () => enCurso.size > 0,
     cuenta() {
@@ -692,24 +722,26 @@ const Calidad = (() => {
       return { ok, total };
     },
     resultado: reciente,
-    pendiente: (id) => enCurso.has(id) || cola.includes(id),
-    // Añade ids a la cola; con prioridad van delante (hoja recién abierta).
-    pedir(ids, prioridad = false) {
+    pendiente: (id) => enCurso.has(id) || !reciente(id),
+    // Ids de los partidos en juego o a punto (se renueva cada minuto).
+    fijarLista(ids) {
       if (!motor) return;
-      const nuevos = ids.filter((id) => !reciente(id) && !enCurso.has(id));
-      for (const id of nuevos) { const i = cola.indexOf(id); if (i >= 0) cola.splice(i, 1); }
-      if (prioridad) cola.unshift(...nuevos); else cola.push(...nuevos);
-      // Para que salga "COMPROBANDO" en las filas sin esperar al primer resultado.
-      if (nuevos.length && !repintarLista) repintarLista = setTimeout(() => { repintarLista = 0; pintar(); }, 2000);
+      lista = ids;
       siguiente();
     },
-    // Al abrir un canal en Ace Stream: se cortan las pruebas para no quitarle ancho de banda.
+    // Partido o canal abierto (o null al cerrarlo): se cortan las demás pruebas y solo se prueban sus opciones.
+    fijarFoco(ids) {
+      if (!motor) return;
+      foco = ids && ids.length ? ids : null;
+      if (foco && [...enCurso].some((id) => !foco.includes(id))) cortar();
+      siguiente();
+    },
+    // Al abrir un canal: el reproductor hace sus propias pruebas; aquí se para todo.
     pausar() {
       if (!motor || pausado) return;
       pausado = true;
-      for (const id of enCurso) if (!cola.includes(id)) cola.unshift(id);
-      enCurso.clear();
-      try { motor.cancelar(); } catch (e) { /* nada */ }
+      clearTimeout(despertar);
+      cortar();
     },
     reanudar() { if (pausado) { pausado = false; siguiente(); } },
     // Funcionan (más peers y velocidad primero), sin resultado y no arrancan; si no, el orden de siempre.
@@ -757,9 +789,7 @@ function comprobarEnJuego() {
   if (!Calidad.activo) return;
   const ahora = Date.now();
   const vivos = estado.eventos.filter((ev) => activa(situacion(ev, ahora))).sort((a, b) => b.inicio - a.inicio);
-  Calidad.pedir(vivos.flatMap((ev) => ev.opciones.map((o) => o.id)));
-  // Y las del partido o canal que esté abierto.
-  if (hojaAbierta) Calidad.pedir(hojaAbierta.opciones.map((o) => o.id), true);
+  Calidad.fijarLista(vivos.flatMap((ev) => ev.opciones.map((o) => o.id)));
 }
 
 let pidiendoMarcadores = false;

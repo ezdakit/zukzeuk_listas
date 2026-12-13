@@ -133,7 +133,7 @@ public class Principal extends Activity {
         + "var t=document.getElementById('hoja-titulo');"
         + "var o=[].map.call(document.querySelectorAll('#opciones a[data-id]'),function(a){"
         + "var s=a.querySelector('span'),p=a.querySelector('.disp.ok');"
-        + "return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla'),p:p?parseInt(p.textContent,10)||0:0};});"
+        + "return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla'),ko:!!a.querySelector('.disp.ko'),p:p?parseInt(p.textContent,10)||0:0};});"
         + "return JSON.stringify({t:t?t.textContent:'',o:o});})()";
 
     private void abrirReproductor(final String id) {
@@ -154,7 +154,8 @@ public class Principal extends Activity {
                         String xid = x.optString("id"), xn = x.optString("n").trim();
                         if (xid.equals(id)) { nombre = xn; peersElegida = x.optInt("p"); continue; }
                         if (!xid.matches("[0-9a-f]{40}") || ids.contains(xid) || idsMal.contains(xid)) continue;
-                        if (x.optBoolean("mal")) { idsMal.add(xid); nombresMal.add(xn); peersMal.add(0); }
+                        // -1: marcada KO a mano (el reproductor no la prueba ni salta a ella).
+                        if (x.optBoolean("mal")) { idsMal.add(xid); nombresMal.add(xn); peersMal.add(x.optBoolean("ko") ? -1 : 0); }
                         else { ids.add(xid); nombres.add(xn); peers.add(x.optInt("p")); }
                     }
                 } catch (Exception ignorado) { }
@@ -190,7 +191,17 @@ public class Principal extends Activity {
         Toast.makeText(this, "Pulsa Atrás otra vez para salir", Toast.LENGTH_SHORT).show();
     }
 
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+        // Lo que probó el reproductor mientras se veía el canal pasa a la lista.
+        synchronized (Motor.paraLaLista) {
+            for (String json : Motor.paraLaLista)
+                web.evaluateJavascript("window.resultadoMotor && resultadoMotor(" + json + ")", null);
+            Motor.paraLaLista.clear();
+        }
+    }
     @Override protected void onPause() { web.onPause(); super.onPause(); }
     @Override protected void onSaveInstanceState(Bundle estado) { super.onSaveInstanceState(estado); web.saveState(estado); }
 
