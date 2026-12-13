@@ -33,6 +33,8 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 #abrir-motor { line-height: 1.15; }
 #abrir-motor.ok { background: #1e9e4a; color: #fff; }
 #abrir-motor.ko { background: #f28c00; color: #000; }
+#vpn { padding: 0 10px; border-radius: 10px; background: transparent; color: var(--suave); font-size: 12px; font-weight: 600; line-height: 1.15; }
+#vpn.on { background: #1e9e4a; color: #fff; }
 #recargar.girando { animation: gira 0.8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 
@@ -123,7 +125,7 @@ html.tv { font-size: 1.9vw; }
 .tv .barra { margin: 0; }
 .tv #buscar { display: none; }
 .tv #recargar { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
-.tv #abrir-motor { height: 2.6rem; padding: 0 .6rem; border-radius: .6rem; font-size: .7rem; }
+.tv #abrir-motor, .tv #vpn { height: 2.6rem; padding: 0 .6rem; border-radius: .6rem; font-size: .7rem; }
 .tv .ico-btn { width: 1.2rem; height: 1.2rem; }
 /* La columna de la derecha (hora y motor) no se estrecha: cede el hueco de las pestañas. */
 .tv .lado { flex: 0 0 auto; text-align: right; min-width: 6rem; white-space: nowrap; }
@@ -154,7 +156,7 @@ html.tv { font-size: 1.9vw; }
 .tv .fila:focus .det, .tv .fila:focus .num, .tv .fila:focus.pasado .hora,
 .tv .fila:focus.pasado .titulo { color: #444; }
 .tv .fila:focus .etq.pronto { color: var(--acento); }
-.tv .tabs button:focus, .tv #recargar:focus, .tv #abrir-motor:focus, .tv .volver:focus, .tv .cerrar:focus {
+.tv .tabs button:focus, .tv #recargar:focus, .tv #abrir-motor:focus, .tv #vpn:focus, .tv .volver:focus, .tv .cerrar:focus {
   background: var(--acento); color: var(--texto); box-shadow: 0 0 0 .15rem var(--texto); }
 
 /* Opciones de un partido o canal: ventana en el centro */

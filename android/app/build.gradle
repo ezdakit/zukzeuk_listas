@@ -13,7 +13,7 @@ android {
 
     defaultConfig {
         applicationId "io.github.ezdakit.kiroltv"
-        minSdk 21
+        minSdk 24
         targetSdk 35
         versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
         versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
@@ -46,4 +46,6 @@ android {
 
 dependencies {
     implementation "androidx.media3:media3-exoplayer:1.5.1"
+    // VPN WARP (botón VPN): librería oficial de WireGuard.
+    implementation "com.wireguard.android:tunnel:1.0.20260102"
 }

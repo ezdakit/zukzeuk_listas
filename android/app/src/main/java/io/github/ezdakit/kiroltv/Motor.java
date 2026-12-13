@@ -87,6 +87,22 @@ public class Motor {
     // La pantalla principal, para abrir la app del motor desde la web.
     volatile android.app.Activity actividad;
 
+    /** Botón VPN de la web: "on" (conectada y comprobada), "conectando" u "off". */
+    @JavascriptInterface
+    public String vpnEstado() {
+        return Vpn.activa ? "on" : Vpn.conectando ? "conectando" : "off";
+    }
+
+    /** Botón VPN de la web: la enciende o la apaga, y se recuerda al reabrir la app. */
+    @JavascriptInterface
+    public void vpnCambiar() {
+        final android.app.Activity a = actividad;
+        if (!(a instanceof Principal)) return;
+        a.runOnUiThread(new Runnable() {
+            @Override public void run() { ((Principal) a).cambiarVpn(); }
+        });
+    }
+
     /** Abre la app del motor (AceServe), para pararlo y arrancarlo desde ella. */
     @JavascriptInterface
     public void abrirMotor() {

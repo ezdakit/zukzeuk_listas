@@ -14,9 +14,11 @@ const FUENTES = {
 };
 const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
 // Etiquetas de los eventos: "empieza pronto" en los 30 min antes de la hora,
-// "en juego" durante las 2 h siguientes y "terminado" después.
+// "en juego" durante las 2 h 30 min siguientes (margen para retrasos) y "terminado"
+// después. Si hay marcador en directo, manda él: en juego mientras no haya terminado
+// (aunque pasen las 2 h 30 min, p. ej. prórroga y penaltis) y terminado en cuanto acabe.
 const PRONTO_MS = 30 * 60 * 1000;
-const DURACION_MS = 2 * 3600 * 1000;
+const DURACION_MS = 2.5 * 3600 * 1000;
 
 // Modo TV (lo decide el script de index.html): botones grandes, mando a distancia
 // y recarga automática de las listas.
@@ -28,7 +30,7 @@ const $ = (s) => document.querySelector(s);
 const estado = { tab: TAB_INICIO, comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
 // Marcadores en directo (marcador.js): se piden cada minuto mientras haya partidos
 // empezados hace menos de VENTANA_VIVO_MS o a punto de empezar.
-const VENTANA_VIVO_MS = 3.5 * 3600 * 1000;
+const VENTANA_VIVO_MS = 4 * 3600 * 1000;
 const MARCADOR_MS = 60 * 1000;
 const vivo = new Map(); // clave del evento -> { estado: pre|in|post, texto, goles }
 const claveEvento = (ev) => ["ev", ev.fecha, ev.hora, ev.competicion, ev.partido].join("¦");
@@ -610,6 +612,31 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function
   setInterval(vigilarMotor, 10 * 1000);
   vigilarMotor();
 }
+// Botón VPN (solo en la APK de la tele): enciende o apaga la VPN de la app, que lleva
+// también el tráfico de AceServe. La APK recuerda cómo se dejó. Verde "VPN ON" cuando
+// está conectada; sin color "VPN OFF" si no; "VPN …" mientras conecta.
+let vpnAntes = null;
+function pintarBotonVpn() {
+  const b = $("#vpn");
+  if (!b || b.hidden) return;
+  let e = "off";
+  try { e = window.KirolMotor.vpnEstado(); } catch (err) { /* nada */ }
+  b.replaceChildren("VPN", el("br"), e === "on" ? "ON" : e === "conectando" ? "…" : "OFF");
+  b.classList.toggle("on", e === "on");
+  // Al cambiar la VPN, las conexiones del motor cambian: se vuelve a probar todo.
+  if (vpnAntes !== null && vpnAntes !== e && e !== "conectando") Calidad.reiniciar();
+  vpnAntes = e;
+}
+window.alCambiarVpn = pintarBotonVpn;
+if (TV && window.KirolMotor && typeof window.KirolMotor.vpnEstado === "function") {
+  const b = $("#vpn");
+  b.hidden = false;
+  b.addEventListener("click", () => {
+    try { window.KirolMotor.vpnCambiar(); } catch (e) { /* nada */ }
+  });
+  setInterval(pintarBotonVpn, 3 * 1000);
+  pintarBotonVpn();
+}
 // El botón dice si el motor contesta: verde "AceServe OK" o naranja "AceServe KO".
 // Cuando vuelve a contestar tras estar caído, las pruebas empiezan de nuevo.
 function pintarBotonMotor(vivo) {
@@ -868,7 +895,10 @@ async function actualizarMarcadores(tambienAnteriores = false) {
   const candidatos = estado.eventos.filter((ev) => / vs\.? /i.test(ev.partido) &&
     ev.inicio.getTime() <= ahora + PRONTO_MS && ahora - ev.inicio.getTime() <= 12 * 3600 * 1000 &&
     (vivo.get(claveEvento(ev)) || {}).estado !== "post");
-  const enVentana = candidatos.some((ev) => ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS);
+  // Un partido que el marcador da en juego (prórroga, penaltis) se sigue pidiendo
+  // aunque se pase de la ventana, hasta que diga que ha terminado.
+  const enVentana = candidatos.some((ev) => ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS ||
+    (vivo.get(claveEvento(ev)) || {}).estado === "in");
   if (!candidatos.length || (!enVentana && !tambienAnteriores)) return;
   pidiendoMarcadores = true;
   try {
