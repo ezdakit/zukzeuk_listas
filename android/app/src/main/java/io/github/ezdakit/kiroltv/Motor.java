@@ -74,7 +74,7 @@ public class Motor {
             while (ocupado && gen == generacion.get()) Thread.sleep(1000);
             t0 = System.currentTimeMillis();
             if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0, null); }
-            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 15000));
+            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));
             if (!r.isNull("error")) return json(id, "mal", 0, 0, String.valueOf(r.opt("error")));
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");

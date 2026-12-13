@@ -21,24 +21,6 @@ android {
     }
     buildFeatures { buildConfig true }
 
-    // "normal" es la APK de siempre. "reproductor" es una APK de prueba que se
-    // instala aparte y reproduce los canales con un reproductor propio (Media3)
-    // pidiendo el vídeo al motor de Ace Stream de la tele, en vez de abrir la app
-    // de Ace Stream.
-    flavorDimensions "tipo"
-    productFlavors {
-        normal {
-            dimension "tipo"
-            buildConfigField "boolean", "REPRODUCTOR", "false"
-        }
-        reproductor {
-            dimension "tipo"
-            applicationIdSuffix ".reproductor"
-            versionNameSuffix "-reproductor"
-            buildConfigField "boolean", "REPRODUCTOR", "true"
-        }
-    }
-
     signingConfigs {
         if (almacen) {
             firma {
@@ -63,5 +45,5 @@ android {
 }
 
 dependencies {
-    reproductorImplementation "androidx.media3:media3-exoplayer:1.5.1"
+    implementation "androidx.media3:media3-exoplayer:1.5.1"
 }

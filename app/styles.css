@@ -82,7 +82,7 @@ h3.comp { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--su
 /* Disponibilidad comprobada con el motor de la tele */
 .disp { margin-left: auto; align-self: center; font-size: 12px; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
 .disp ~ .tgram { margin-left: 0; }
-.disp.ok { background: #1e9e4a; color: #fff; }
+.disp.ok { background: #1e9e4a; color: #fff; text-align: center; box-sizing: border-box; }
 .disp.mal { background: var(--linea); color: var(--suave); }
 .disp.probando { color: var(--suave); }
 #opciones a.falla { opacity: .55; }
