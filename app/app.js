@@ -515,7 +515,12 @@ function pedirMarcarKO(o) {
   const quitar = Defectuosos.es(o.id);
   const volver = $(`#opciones a[data-id="${o.id}"]`);
   const cerrar = () => { cerrarConfirmar(); if (TV && volver) enfocar($(`#opciones a[data-id="${o.id}"]`) || $("#opciones a")); };
-  const si = el("button", { class: "si", onclick: () => { cerrarConfirmar(); marcarDefectuoso(o.id); } }, quitar ? "Sí, quitar KO" : "Sí, marcar KO");
+  // Además, durante el primer medio segundo la confirmación no acepta nada.
+  const desde = Date.now();
+  const si = el("button", { class: "si", onclick: () => {
+    if (Date.now() - desde < 500) return;
+    cerrarConfirmar(); marcarDefectuoso(o.id);
+  } }, quitar ? "Sí, quitar KO" : "Sí, marcar KO");
   const caja = el("div", { id: "confirmar", role: "alertdialog" },
     el("p", {}, quitar ? `¿Quitar la marca KO de ${o.canal} · ${o.codigo}?` : `¿Marcar ${o.canal} · ${o.codigo} como KO durante 2 horas?`),
     el("div", { class: "botones" }, si, el("button", { class: "no", onclick: cerrar }, "Cancelar")));
@@ -940,6 +945,9 @@ function iniciarTV() {
   const esOK = (e) => e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23;
   let pulsada = null, temporizador = 0;
   document.addEventListener("keydown", (e) => {
+    // Si se sigue manteniendo OK después de salir la confirmación, las repeticiones de la
+    // tecla no cuentan (antes la aceptaban solas): hay que soltar y volver a pulsar.
+    if (pulsada === "hecho" && esOK(e)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     const a = e.target.closest && e.target.closest("#opciones a");
     if (!a || !esOK(e)) return;
     e.preventDefault();
@@ -963,7 +971,8 @@ function iniciarTV() {
     clearTimeout(temporizador);
     const a = pulsada;
     pulsada = null;
-    if (a !== "hecho") { e.preventDefault(); a.click(); }
+    e.preventDefault();
+    if (a !== "hecho") a.click();
   }, true);
   // Paso "arriba"/"lista" del historial (ver conMarcas): al bajar de las pestañas a la
   // lista se añade el paso "lista"; si con las flechas se sube a las pestañas, se quita.
