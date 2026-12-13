@@ -70,6 +70,20 @@ public class Motor {
         } catch (Exception cerrado) { /* app cerrándose */ }
     }
 
+    /** ¿Contesta el motor en 127.0.0.1:6878? (para el botón AceServe OK/KO) */
+    @JavascriptInterface
+    public boolean motorVivo() {
+        java.net.Socket s = new java.net.Socket();
+        try {
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", 6878), 1500);
+            return true;
+        } catch (Exception e) {
+            return false;
+        } finally {
+            try { s.close(); } catch (Exception ignorado) { }
+        }
+    }
+
     // La pantalla principal, para abrir la app del motor desde la web.
     volatile android.app.Activity actividad;
 

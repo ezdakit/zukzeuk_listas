@@ -590,11 +590,13 @@ $("#recargar").addEventListener("click", cargar);
 // Botón discreto (solo en la APK de la tele): abre AceServe para parar y arrancar el motor.
 // Al volver a la app, las pruebas empiezan de nuevo (ver Calidad.reiniciar).
 let motorTocado = false;
+let motorVivoAntes = null;
 function alVolverDelMotor() {
   if (!motorTocado) return;
   motorTocado = false;
   Calidad.reanudar();
   Calidad.reiniciar();
+  vigilarMotor();
 }
 // La APK la llama al volver a primer plano (por si la página no se entera de que estuvo oculta).
 window.alVolverApp = alVolverDelMotor;
@@ -605,6 +607,29 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function
     motorTocado = true;
     try { window.KirolMotor.abrirMotor(); } catch (e) { /* nada */ }
   });
+  setInterval(vigilarMotor, 10 * 1000);
+  vigilarMotor();
+}
+// El botón dice si el motor contesta: verde "AceServe OK" o naranja "AceServe KO".
+// Cuando vuelve a contestar tras estar caído, las pruebas empiezan de nuevo.
+function pintarBotonMotor(vivo) {
+  const b = $("#abrir-motor");
+  if (!b || b.hidden) return;
+  // "OK"/"KO" en una segunda línea para que el botón no sea más ancho.
+  b.replaceChildren("AceServe", el("br"), vivo ? "OK" : "KO");
+  b.classList.toggle("ok", vivo);
+  b.classList.toggle("ko", !vivo);
+  const volvio = motorVivoAntes === false && vivo;
+  motorVivoAntes = vivo;
+  if (volvio) Calidad.reiniciar();
+}
+function vigilarMotor() {
+  if (document.visibilityState !== "visible" || !window.KirolMotor) return;
+  let vivo = null;
+  try { if (typeof window.KirolMotor.motorVivo === "function") vivo = window.KirolMotor.motorVivo(); } catch (e) { /* nada */ }
+  // APK sin motorVivo: se deduce de la última prueba.
+  if (vivo === null) vivo = Calidad.ultimo !== "sin-motor";
+  pintarBotonMotor(!!vivo);
 }
 document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("click", () => history.back()));
 window.addEventListener("popstate", (e) => {
@@ -633,6 +658,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     Calidad.reanudar();
     alVolverDelMotor();
+    vigilarMotor();
     pintar(); actualizarMarcadores(); comprobarEnJuego();
   } else Calidad.pausar();
 });
@@ -720,6 +746,7 @@ const Calidad = (() => {
     Calidad.estadistica = { errores, respuestas: buenos, aLaVez };
     if (r.detalle) Calidad.detalle = r.detalle;
     mostrarMotor();
+    if (r.estado === "sin-motor") pintarBotonMotor(false);
     if (r.estado === "sin-motor") {
       // Motor apagado o sin Ace Stream: se vuelve a intentar en 20 s.
       sinMotorHasta = Date.now() + 20 * 1000;
