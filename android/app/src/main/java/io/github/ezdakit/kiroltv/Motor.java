@@ -27,6 +27,7 @@ public class Motor {
 
     private static final String MOTOR = "http://127.0.0.1:6878";
     private static final long ESPERA_MS = 8000;        // un id bueno responde en 1-3 s
+    private static final long CONTAR_PEERS_MS = 5000;  // tras ir bien, para contar peers
     private static final long ESPERA_LARGA_MS = 20000; // segunda prueba de un id que falló
 
     private final Aviso aviso;
@@ -79,14 +80,18 @@ public class Motor {
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");
             cmd = resp.optString("command_url", null);
-            while (System.currentTimeMillis() - t0 < espera) {
+            // En cuanto va, se siguen mirando los peers unos segundos más: al principio
+            // casi siempre hay solo 1 y el número no diría nada.
+            long okDesde = 0;
+            while (System.currentTimeMillis() - t0 < espera || okDesde > 0) {
                 if (gen != generacion.get()) { estado = "cancelado"; break; }
                 JSONObject s = new JSONObject(get(stat, 5000)).optJSONObject("response");
                 if (s != null) {
                     peers = Math.max(peers, s.optInt("peers"));
                     vel = Math.max(vel, s.optInt("speed_down"));
-                    if (peers > 0 && vel > 0) { estado = "ok"; break; }
+                    if (peers > 0 && vel > 0 && okDesde == 0) { estado = "ok"; okDesde = System.currentTimeMillis(); }
                 }
+                if (okDesde > 0 && System.currentTimeMillis() - okDesde >= CONTAR_PEERS_MS) break;
                 Thread.sleep(1000);
             }
         } catch (ConnectException e) {
