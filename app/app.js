@@ -14,9 +14,10 @@ const FUENTES = {
 };
 const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
 // Etiquetas de los eventos: "empieza pronto" en los 30 min antes de la hora,
-// "en juego" durante las 2 h siguientes y "terminado" después.
+// "en juego" durante las 2 h 30 min siguientes (margen para retrasos y prórrogas)
+// y "terminado" después.
 const PRONTO_MS = 30 * 60 * 1000;
-const DURACION_MS = 2 * 3600 * 1000;
+const DURACION_MS = 2.5 * 3600 * 1000;
 
 // Modo TV (lo decide el script de index.html): botones grandes, mando a distancia
 // y recarga automática de las listas.
@@ -28,7 +29,7 @@ const $ = (s) => document.querySelector(s);
 const estado = { tab: TAB_INICIO, comp: null, grupo: null, eventos: [], canales: [], filtro: "" };
 // Marcadores en directo (marcador.js): se piden cada minuto mientras haya partidos
 // empezados hace menos de VENTANA_VIVO_MS o a punto de empezar.
-const VENTANA_VIVO_MS = 3.5 * 3600 * 1000;
+const VENTANA_VIVO_MS = 4 * 3600 * 1000;
 const MARCADOR_MS = 60 * 1000;
 const vivo = new Map(); // clave del evento -> { estado: pre|in|post, texto, goles }
 const claveEvento = (ev) => ["ev", ev.fecha, ev.hora, ev.competicion, ev.partido].join("¦");
