@@ -14,8 +14,9 @@ const FUENTES = {
 };
 const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
 // Etiquetas de los eventos: "empieza pronto" en los 30 min antes de la hora,
-// "en juego" durante las 2 h 30 min siguientes (margen para retrasos y prórrogas)
-// y "terminado" después.
+// "en juego" durante las 2 h 30 min siguientes (margen para retrasos) y "terminado"
+// después. Si hay marcador en directo, manda él: en juego mientras no haya terminado
+// (aunque pasen las 2 h 30 min, p. ej. prórroga y penaltis) y terminado en cuanto acabe.
 const PRONTO_MS = 30 * 60 * 1000;
 const DURACION_MS = 2.5 * 3600 * 1000;
 
@@ -894,7 +895,10 @@ async function actualizarMarcadores(tambienAnteriores = false) {
   const candidatos = estado.eventos.filter((ev) => / vs\.? /i.test(ev.partido) &&
     ev.inicio.getTime() <= ahora + PRONTO_MS && ahora - ev.inicio.getTime() <= 12 * 3600 * 1000 &&
     (vivo.get(claveEvento(ev)) || {}).estado !== "post");
-  const enVentana = candidatos.some((ev) => ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS);
+  // Un partido que el marcador da en juego (prórroga, penaltis) se sigue pidiendo
+  // aunque se pase de la ventana, hasta que diga que ha terminado.
+  const enVentana = candidatos.some((ev) => ahora - ev.inicio.getTime() <= VENTANA_VIVO_MS ||
+    (vivo.get(claveEvento(ev)) || {}).estado === "in");
   if (!candidatos.length || (!enVentana && !tambienAnteriores)) return;
   pidiendoMarcadores = true;
   try {
