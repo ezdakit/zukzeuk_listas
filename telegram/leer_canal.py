@@ -9,9 +9,11 @@ Variables de entorno:
     TG_CHAT        id del grupo (t.me/c/2228968918/... -> -1002228968918)
     TG_TOPIC       id del tema dentro del grupo (61); vacío = todo el grupo
     TG_HORAS       solo mensajes de las últimas N horas (por defecto 48)
-    TG_TANDA       horas de una tanda: solo se toman los mensajes hasta N horas más
-                   antiguos que el más reciente (por defecto 6), para no mezclar la
-                   publicación de hoy con la de ayer
+    TG_TANDA       horas de una tanda (por defecto 6): se busca la publicación grande más
+                   reciente (TG_MIN_IDS ids o más en TG_TANDA horas) y se toma esa tanda más
+                   los mensajes sueltos posteriores, para no mezclar la de hoy con la de ayer
+                   y que un mensaje suelto (p. ej. solo Teledeporte) no la tape
+    TG_MIN_IDS     ids mínimos para considerar una tanda como publicación completa (20)
     TG_SALIDA      fichero de salida (telegram.json)
 """
 import json
@@ -72,7 +74,8 @@ def main():
     salida = os.getenv("TG_SALIDA", "telegram.json")
     desde = datetime.now(timezone.utc) - timedelta(hours=horas)
 
-    entradas, vistos, mensajes = [], set(), 0
+    minimo = int(os.getenv("TG_MIN_IDS", "20"))
+    candidatos = []  # (msg, [(título, hash)]) del más reciente al más antiguo
     with TelegramClient(StringSession(os.environ["TG_SESSION"]), int(os.environ["TG_API_ID"]),
                         os.environ["TG_API_HASH"], device_model="zukzeuk-lector") as client:
         grupo = client.get_entity(chat)
@@ -81,25 +84,40 @@ def main():
         for msg in client.iter_messages(grupo, limit=200, **kwargs):
             if msg.date < desde:
                 break
-            if not extraer(msg.message):
+            ids = extraer(msg.message)
+            if ids:
+                candidatos.append((msg, ids))
+
+    # Corte: la publicación grande más reciente. Para cada mensaje se cuentan los ids de
+    # los mensajes de las TG_TANDA horas anteriores; el primero (más reciente) que llegue a
+    # TG_MIN_IDS marca la tanda. Si ninguno llega, se usa el mensaje más reciente.
+    corte = None
+    for i, (msg, _) in enumerate(candidatos):
+        total = sum(len(ids) for m, ids in candidatos[i:] if m.date >= msg.date - timedelta(hours=tanda))
+        if total >= minimo:
+            corte = msg.date - timedelta(hours=tanda)
+            break
+    if corte is None and candidatos:
+        corte = candidatos[0][0].date - timedelta(hours=tanda)
+
+    entradas, vistos, mensajes = [], set(), 0
+    for msg, ids in candidatos:
+        if msg.date < corte:
+            break
+        mensajes += 1
+        for titulo, h in ids:
+            if h in vistos:
                 continue
-            if mensajes == 0:
-                # El primero con ids es el más reciente: la tanda va hasta TG_TANDA horas antes.
-                desde = max(desde, msg.date - timedelta(hours=tanda))
-            mensajes += 1
-            for titulo, h in extraer(msg.message):
-                if h in vistos:
-                    continue
-                vistos.add(h)
-                cal = CALIDAD_RE.search(titulo)
-                entradas.append({
-                    "title": titulo,
-                    "hash": h,
-                    "calidad": cal.group(1) if cal else "",
-                    "mensaje": msg.id,
-                    "fecha": msg.date.isoformat(),
-                    "primera_linea": (msg.message or "").strip().splitlines()[0] if msg.message else "",
-                })
+            vistos.add(h)
+            cal = CALIDAD_RE.search(titulo)
+            entradas.append({
+                "title": titulo,
+                "hash": h,
+                "calidad": cal.group(1) if cal else "",
+                "mensaje": msg.id,
+                "fecha": msg.date.isoformat(),
+                "primera_linea": (msg.message or "").strip().splitlines()[0] if msg.message else "",
+            })
     if not entradas:
         print(f"Ningún id en las últimas {horas:g} h; no se toca {salida}.")
         return 0
