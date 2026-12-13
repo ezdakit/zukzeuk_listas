@@ -504,10 +504,24 @@ function etiquetaDisp(opciones) {
 // Cada opción lleva su código fijo (E1, T1…), que no depende del orden.
 function marcarDefectuoso(id) {
   const ahora = Defectuosos.cambiar(id);
-  avisar(ahora ? "Marcado como defectuoso durante 2 horas" : "Quitada la marca de defectuoso");
+  avisar(ahora ? "Marcado como KO durante 2 horas" : "Quitada la marca de KO");
   pintarOpciones();
   pintar();
 }
+// Antes de marcar o desmarcar, se pide confirmación dentro de la ventana de opciones.
+function pedirMarcarKO(o) {
+  cerrarConfirmar();
+  const quitar = Defectuosos.es(o.id);
+  const volver = $(`#opciones a[data-id="${o.id}"]`);
+  const cerrar = () => { cerrarConfirmar(); if (TV && volver) enfocar($(`#opciones a[data-id="${o.id}"]`) || $("#opciones a")); };
+  const si = el("button", { class: "si", onclick: () => { cerrarConfirmar(); marcarDefectuoso(o.id); } }, quitar ? "Sí, quitar KO" : "Sí, marcar KO");
+  const caja = el("div", { id: "confirmar", role: "alertdialog" },
+    el("p", {}, quitar ? `¿Quitar la marca KO de ${o.canal} · ${o.codigo}?` : `¿Marcar ${o.canal} · ${o.codigo} como KO durante 2 horas?`),
+    el("div", { class: "botones" }, si, el("button", { class: "no", onclick: cerrar }, "Cancelar")));
+  $("#hoja .panel").append(caja);
+  if (TV) enfocar(si); else si.focus();
+}
+function cerrarConfirmar() { const c = $("#confirmar"); if (c) c.remove(); }
 // Aviso breve abajo en la pantalla.
 function avisar(texto) {
   let t = $("#aviso-breve");
@@ -532,16 +546,15 @@ function pintarOpciones() {
     const def = Defectuosos.es(o.id);
     return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: (r && !r.ok) || def ? "falla" : "",
       // Pulsación larga en el móvil: marcar o desmarcar como defectuoso.
-      oncontextmenu: (e) => { e.preventDefault(); marcarDefectuoso(o.id); },
+      oncontextmenu: (e) => { e.preventDefault(); pedirMarcarKO(o); },
       onclick: () => {
         Calidad.pausar();
         // Si no se llega a abrir Ace Stream (la página sigue a la vista), se reanuda.
         setTimeout(() => { if (document.visibilityState === "visible") Calidad.reanudar(); }, 10000);
       } },
       el("span", {}, `${o.canal} · ${o.codigo}`),
-      def ? el("span", { class: "disp defectuoso", title: "Marcado como defectuoso (2 h)" }, "⚠ defectuoso") : null,
+      def ? el("span", { class: "disp ko", title: "Marcado a mano como defectuoso (2 h)" }, "KO") : null,
       disp,
-      o.tg ? el("span", { class: "tgram" }, "TGRAM") : null,
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
   }));
   // Mientras no se haya movido el cursor, se queda en la primera (la mejor); si ya se
@@ -569,7 +582,7 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("cl
 window.addEventListener("popstate", (e) => {
   const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
   $("#hoja").hidden = !s.hoja;
-  if (!s.hoja) hojaAbierta = null;
+  if (!s.hoja) { hojaAbierta = null; cerrarConfirmar(); }
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
@@ -904,7 +917,18 @@ function iniciarTV() {
     e.preventDefault();
     if (pulsada) return; // repeticiones mientras se mantiene
     pulsada = a;
-    temporizador = setTimeout(() => { if (pulsada === a) { pulsada = "hecho"; marcarDefectuoso(a.dataset.id); } }, 800);
+    temporizador = setTimeout(() => {
+      if (pulsada !== a) return;
+      pulsada = "hecho";
+      const o = hojaAbierta && hojaAbierta.opciones.find((x) => x.id === a.dataset.id);
+      if (o) pedirMarcarKO(o);
+    }, 800);
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (esAtras(e) && $("#confirmar")) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      $("#confirmar .no").click();
+    }
   }, true);
   document.addEventListener("keyup", (e) => {
     if (!esOK(e) || !pulsada) return;
