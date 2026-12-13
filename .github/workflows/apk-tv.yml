@@ -71,14 +71,33 @@ jobs:
           VERSION_CODE: ${{ github.run_number }}
         run: |
           [ -n "$URL_APP" ] || unset URL_APP
-          gradle -p android --no-daemon assembleRelease
-          cp android/app/build/outputs/apk/release/app-release.apk KirolEmanaldiak-TV.apk
-          ls -l KirolEmanaldiak-TV.apk
+          gradle -p android --no-daemon assembleNormalRelease assembleReproductorRelease
+          cp android/app/build/outputs/apk/normal/release/app-normal-release.apk KirolEmanaldiak-TV.apk
+          cp android/app/build/outputs/apk/reproductor/release/app-reproductor-release.apk KirolReproductor-prueba.apk
+          ls -l KirolEmanaldiak-TV.apk KirolReproductor-prueba.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: KirolEmanaldiak-TV
           path: KirolEmanaldiak-TV.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KirolReproductor-prueba
+          path: KirolReproductor-prueba.apk
+
+      # APK de prueba con reproductor propio: se instala aparte ("Kirol Reproductor")
+      # y no toca la normal. Se publica desde cualquier rama.
+      - name: Publicar la APK de prueba del reproductor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view tv-apk-reproductor >/dev/null 2>&1; then
+            gh release create tv-apk-reproductor --target "$GITHUB_SHA" --prerelease \
+              --title "Prueba: reproductor propio (Android TV)" \
+              --notes "APK de prueba que reproduce dentro de la app con el motor de Ace Stream de la tele (AceServe). Se instala junto a la normal."
+          fi
+          gh release upload tv-apk-reproductor KirolReproductor-prueba.apk --clobber
 
       - name: Publicar en la release tv-apk
         if: github.ref == 'refs/heads/main'

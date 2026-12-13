@@ -105,6 +105,10 @@ public class Principal extends Activity {
     /** Las páginas web se abren dentro; el resto (acestream://, intent://…) en su app. */
     private boolean abrirFuera(String url) {
         if (url.startsWith("http://") || url.startsWith("https://")) return false;
+        if (BuildConfig.REPRODUCTOR && url.startsWith("acestream:")) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("([0-9a-fA-F]{40})").matcher(url);
+            if (m.find()) { abrirReproductor(m.group(1).toLowerCase()); return true; }
+        }
         try {
             Intent intent = url.startsWith("intent:")
                 ? Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
@@ -119,6 +123,48 @@ public class Principal extends Activity {
             Toast.makeText(this, "No se pudo abrir el enlace", Toast.LENGTH_LONG).show();
         }
         return true;
+    }
+
+    // Lee de la web las opciones del canal abierto (en el orden de la lista: las que
+    // van mejor arriba) para que el reproductor pueda pasar a otra si una se corta.
+    private static final String LEER_OPCIONES = "(function(){"
+        + "var t=document.getElementById('hoja-titulo');"
+        + "var o=[].map.call(document.querySelectorAll('#opciones a[data-id]'),function(a){"
+        + "var s=a.querySelector('span');return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla')};});"
+        + "return JSON.stringify({t:t?t.textContent:'',o:o});})()";
+
+    private void abrirReproductor(final String id) {
+        motor.cancelar();
+        web.evaluateJavascript(LEER_OPCIONES, new android.webkit.ValueCallback<String>() {
+            @Override public void onReceiveValue(String valor) {
+                java.util.ArrayList<String> ids = new java.util.ArrayList<>(), nombres = new java.util.ArrayList<>();
+                java.util.ArrayList<String> idsMal = new java.util.ArrayList<>(), nombresMal = new java.util.ArrayList<>();
+                String titulo = "", nombre = id.substring(0, 8);
+                try {
+                    org.json.JSONObject d = new org.json.JSONObject(new org.json.JSONArray("[" + valor + "]").getString(0));
+                    titulo = d.optString("t");
+                    org.json.JSONArray o = d.optJSONArray("o");
+                    for (int i = 0; o != null && i < o.length(); i++) {
+                        org.json.JSONObject x = o.getJSONObject(i);
+                        String xid = x.optString("id"), xn = x.optString("n").trim();
+                        if (xid.equals(id)) { nombre = xn; continue; }
+                        if (!xid.matches("[0-9a-f]{40}") || ids.contains(xid) || idsMal.contains(xid)) continue;
+                        if (x.optBoolean("mal")) { idsMal.add(xid); nombresMal.add(xn); } else { ids.add(xid); nombres.add(xn); }
+                    }
+                } catch (Exception ignorado) { }
+                // La elegida primero, luego las demás y al final las que no arrancaban.
+                ids.add(0, id); nombres.add(0, nombre);
+                ids.addAll(idsMal); nombres.addAll(nombresMal);
+                Intent i = new Intent();
+                i.setClassName(getPackageName(), "io.github.ezdakit.kiroltv.Reproductor");
+                i.putExtra("titulo", titulo);
+                i.putExtra("ids", ids.toArray(new String[0]));
+                i.putExtra("nombres", nombres.toArray(new String[0]));
+                try { startActivity(i); } catch (Exception e) {
+                    Toast.makeText(Principal.this, "No se pudo abrir el reproductor", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
     }
 
     /**
