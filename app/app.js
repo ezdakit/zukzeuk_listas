@@ -615,7 +615,8 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function
 function pintarBotonMotor(vivo) {
   const b = $("#abrir-motor");
   if (!b || b.hidden) return;
-  b.textContent = vivo ? "AceServe OK" : "AceServe KO";
+  // "OK"/"KO" en una segunda línea para que el botón no sea más ancho.
+  b.replaceChildren("AceServe", el("br"), vivo ? "OK" : "KO");
   b.classList.toggle("ok", vivo);
   b.classList.toggle("ko", !vivo);
   const volvio = motorVivoAntes === false && vivo;

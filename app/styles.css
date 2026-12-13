@@ -30,6 +30,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 #recargar { width: 44px; border-radius: 10px; background: var(--tarjeta); display: grid; place-items: center; }
 .ico-btn { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #abrir-motor { padding: 0 10px; border-radius: 10px; background: transparent; color: var(--suave); font-size: 12px; font-weight: 600; }
+#abrir-motor { line-height: 1.15; }
 #abrir-motor.ok { background: #1e9e4a; color: #fff; }
 #abrir-motor.ko { background: #f28c00; color: #000; }
 #recargar.girando { animation: gira 0.8s linear infinite; }
