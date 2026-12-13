@@ -362,12 +362,13 @@ public class Reproductor extends Activity {
     };
 
     /**
-     * Cada segundo: lleva el retraso propio hacia RETRASO_OBJETIVO_MS. Se usa una media
-     * suavizada (la medida da saltos según llegan los trozos de vídeo), una zona muerta
-     * de ±2 s con histéresis (cuando empieza a corregir, no para hasta llegar casi al
-     * objetivo) y una velocidad proporcional a lo lejos que esté, en pasos de 0,05 y
-     * cambiando como mucho cada 3 s. Si el margen baja de 4 s, freno fuerte enseguida.
+     * Cada segundo: lleva el retraso propio hacia RETRASO_OBJETIVO_MS, muy poco a poco
+     * para que no se note ni provoque cortes. Media lenta (unos 10 s), zona muerta
+     * amplia (7-13 s) y solo velocidades muy suaves: x0,95 / x0,97 / x1 / x1,03 / x1,05,
+     * cambiando como mucho cada 10 s y de un escalón en uno.
      */
+    private static final float[] VELOCIDADES = {0.95f, 0.97f, 1f, 1.03f, 1.05f};
+
     private void ajustarVelocidad() {
         if (player == null) return;
         if (player.getPlaybackState() != Player.STATE_READY) {
@@ -376,26 +377,29 @@ public class Reproductor extends Activity {
             return;
         }
         long retraso = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition());
-        retrasoSuave = retrasoSuave < 0 ? retraso : 0.7 * retrasoSuave + 0.3 * retraso;
-        double error = retrasoSuave - RETRASO_OBJETIVO_MS;
-        float quiero;
-        if (retraso < 4_000) {
-            quiero = 0.8f;                                   // a punto de cortarse
-        } else if (Math.abs(error) > 2_000 || (velocidad > 1f && error > 500) || (velocidad < 1f && error < -500)) {
-            // Proporcional: +10 s de más → x1,25; -5 s → x0,85.
-            double v = 1 + Math.max(-0.2, Math.min(0.25, error / 40_000.0));
-            quiero = (float) (Math.round(v * 20) / 20.0);
-            if (quiero == 1f) quiero = error > 0 ? 1.05f : 0.95f;
-        } else {
-            quiero = 1f;
-        }
+        retrasoSuave = retrasoSuave < 0 ? retraso : 0.9 * retrasoSuave + 0.1 * retraso;
+        double r = retrasoSuave;
+        int objetivo;                       // índice en VELOCIDADES
+        if (r < 5_000) objetivo = 0;
+        else if (r < 7_000) objetivo = 1;
+        else if (r <= 13_000) objetivo = 2;
+        else if (r <= 20_000) objetivo = 3;
+        else objetivo = 4;
+        // Histéresis: si ya está corrigiendo, sigue hasta volver cerca de 10 s.
+        int actual = indiceVelocidad();
+        if (objetivo == 2 && actual > 2 && r > RETRASO_OBJETIVO_MS + 500) objetivo = 3;
+        if (objetivo == 2 && actual < 2 && r < RETRASO_OBJETIVO_MS - 500) objetivo = 1;
         long ahora = System.currentTimeMillis();
-        boolean urgente = retraso < 4_000 && quiero < velocidad;
-        if (quiero != velocidad && (urgente || ahora - cambioVelocidad >= 3_000)) {
-            velocidad = quiero;
-            cambioVelocidad = ahora;
-            player.setPlaybackSpeed(quiero);
-        }
+        if (objetivo == actual || ahora - cambioVelocidad < 10_000) return;
+        int paso = objetivo > actual ? actual + 1 : actual - 1;   // de un escalón en uno
+        velocidad = VELOCIDADES[paso];
+        cambioVelocidad = ahora;
+        player.setPlaybackSpeed(velocidad);
+    }
+
+    private int indiceVelocidad() {
+        for (int k = 0; k < VELOCIDADES.length; k++) if (VELOCIDADES[k] == velocidad) return k;
+        return 2;
     }
 
     /** Lanza la prueba de otra opción si toca: imagen estable, colchón suficiente y pausa cumplida. */
