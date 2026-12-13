@@ -46,4 +46,6 @@ android {
 
 dependencies {
     implementation "androidx.media3:media3-exoplayer:1.5.1"
+    // VPN WARP (botón VPN): librería oficial de WireGuard.
+    implementation "com.wireguard.android:tunnel:1.0.20260102"
 }

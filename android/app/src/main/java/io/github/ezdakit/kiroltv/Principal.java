@@ -60,6 +60,9 @@ public class Principal extends Activity {
         motor.actividad = this;
         web.addJavascriptInterface(motor, "KirolMotor");
 
+        // Si la VPN estaba encendida al cerrar, se vuelve a encender.
+        if (Vpn.quiere(this) && !Vpn.activa && !Vpn.conectando) pedirVpn();
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             @SuppressWarnings("deprecation")
@@ -190,6 +193,76 @@ public class Principal extends Activity {
         if (ahora - ultimoAtras < SALIR_MS) { finish(); return; }
         ultimoAtras = ahora;
         Toast.makeText(this, "Pulsa Atrás otra vez para salir", Toast.LENGTH_SHORT).show();
+    }
+
+    // ------------------------------------------------------------------ VPN
+
+    private static final int PEDIR_VPN = 1;
+
+    /** Botón VPN: apaga si estaba encendida (o encendiéndose) y enciende si no. */
+    void cambiarVpn() {
+        if (Vpn.quiere(this)) {
+            Vpn.guardar(this, false);
+            new Thread(new Runnable() {
+                @Override public void run() { Vpn.desactivar(); avisarVpn(); }
+            }, "vpn-fin").start();
+            Toast.makeText(this, "VPN apagada", Toast.LENGTH_SHORT).show();
+        } else {
+            Vpn.guardar(this, true);
+            pedirVpn();
+        }
+        avisarVpn();
+    }
+
+    /** La primera vez Android pregunta si se permite la VPN. */
+    private void pedirVpn() {
+        Intent permiso;
+        try { permiso = android.net.VpnService.prepare(this); } catch (Exception e) { permiso = null; }
+        if (permiso == null) { arrancarVpn(); return; }
+        try {
+            startActivityForResult(permiso, PEDIR_VPN);
+        } catch (ActivityNotFoundException e) {
+            Vpn.guardar(this, false);
+            Toast.makeText(this, "Esta tele no permite VPN en apps", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int codigo, int resultado, Intent datos) {
+        super.onActivityResult(codigo, resultado, datos);
+        if (codigo != PEDIR_VPN) return;
+        if (resultado == RESULT_OK) arrancarVpn();
+        else {
+            Vpn.guardar(this, false);
+            Toast.makeText(this, "Sin permiso para la VPN", Toast.LENGTH_LONG).show();
+            avisarVpn();
+        }
+    }
+
+    private void arrancarVpn() {
+        Vpn.conectando = true;
+        avisarVpn();
+        final android.content.Context app = getApplicationContext();
+        new Thread(new Runnable() {
+            @Override public void run() {
+                Vpn.activar(app);
+                // Si se apagó mientras conectaba, se quita.
+                if (!Vpn.quiere(app)) Vpn.desactivar();
+                handler.post(new Runnable() {
+                    @Override public void run() { Toast.makeText(app, Vpn.estado, Toast.LENGTH_LONG).show(); }
+                });
+                avisarVpn();
+            }
+        }, "vpn").start();
+    }
+
+    /** Repinta el botón VPN de la web. */
+    private void avisarVpn() {
+        handler.post(new Runnable() {
+            @Override public void run() {
+                if (web != null) web.evaluateJavascript("window.alCambiarVpn && alCambiarVpn()", null);
+            }
+        });
     }
 
     @Override

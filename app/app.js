@@ -611,6 +611,31 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function
   setInterval(vigilarMotor, 10 * 1000);
   vigilarMotor();
 }
+// Botón VPN (solo en la APK de la tele): enciende o apaga la VPN de la app, que lleva
+// también el tráfico de AceServe. La APK recuerda cómo se dejó. Verde "VPN ON" cuando
+// está conectada; sin color "VPN OFF" si no; "VPN …" mientras conecta.
+let vpnAntes = null;
+function pintarBotonVpn() {
+  const b = $("#vpn");
+  if (!b || b.hidden) return;
+  let e = "off";
+  try { e = window.KirolMotor.vpnEstado(); } catch (err) { /* nada */ }
+  b.replaceChildren("VPN", el("br"), e === "on" ? "ON" : e === "conectando" ? "…" : "OFF");
+  b.classList.toggle("on", e === "on");
+  // Al cambiar la VPN, las conexiones del motor cambian: se vuelve a probar todo.
+  if (vpnAntes !== null && vpnAntes !== e && e !== "conectando") Calidad.reiniciar();
+  vpnAntes = e;
+}
+window.alCambiarVpn = pintarBotonVpn;
+if (TV && window.KirolMotor && typeof window.KirolMotor.vpnEstado === "function") {
+  const b = $("#vpn");
+  b.hidden = false;
+  b.addEventListener("click", () => {
+    try { window.KirolMotor.vpnCambiar(); } catch (e) { /* nada */ }
+  });
+  setInterval(pintarBotonVpn, 3 * 1000);
+  pintarBotonVpn();
+}
 // El botón dice si el motor contesta: verde "AceServe OK" o naranja "AceServe KO".
 // Cuando vuelve a contestar tras estar caído, las pruebas empiezan de nuevo.
 function pintarBotonMotor(vivo) {
