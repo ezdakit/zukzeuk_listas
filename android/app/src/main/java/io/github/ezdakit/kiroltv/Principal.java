@@ -57,6 +57,7 @@ public class Principal extends Activity {
         ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV/" + BuildConfig.VERSION_NAME);
 
         // La web pregunta al motor de Ace Stream del aparato si cada id funciona.
+        motor.actividad = this;
         web.addJavascriptInterface(motor, "KirolMotor");
 
         web.setWebViewClient(new WebViewClient() {

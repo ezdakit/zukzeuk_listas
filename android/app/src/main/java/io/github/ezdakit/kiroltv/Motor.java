@@ -70,6 +70,46 @@ public class Motor {
         } catch (Exception cerrado) { /* app cerrándose */ }
     }
 
+    // La pantalla principal, para abrir la app del motor desde la web.
+    volatile android.app.Activity actividad;
+
+    /** Abre la app del motor (AceServe), para pararlo y arrancarlo desde ella. */
+    @JavascriptInterface
+    public void abrirMotor() {
+        final android.app.Activity a = actividad;
+        if (a == null) return;
+        a.runOnUiThread(new Runnable() {
+            @Override public void run() { abrirAppMotor(a); }
+        });
+    }
+
+    static void abrirAppMotor(android.app.Activity a) {
+        android.content.pm.PackageManager pm = a.getPackageManager();
+        android.content.Intent ver = new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                android.net.Uri.parse("acestream://0000000000000000000000000000000000000000"));
+        String elegido = null;
+        for (android.content.pm.ResolveInfo r : pm.queryIntentActivities(ver, 0)) {
+            String pkg = r.activityInfo.packageName;
+            if (pkg.equals(a.getPackageName())) continue;
+            String nombre = String.valueOf(r.loadLabel(pm)).toLowerCase() + " " + pkg.toLowerCase();
+            // Si hay varias (AceServe y Ace Stream), mejor AceServe.
+            if (elegido == null || nombre.contains("serve")) elegido = pkg;
+            if (nombre.contains("serve")) break;
+        }
+        android.content.Intent abrir = null;
+        if (elegido != null) {
+            abrir = pm.getLeanbackLaunchIntentForPackage(elegido);
+            if (abrir == null) abrir = pm.getLaunchIntentForPackage(elegido);
+        }
+        if (abrir == null) {
+            android.widget.Toast.makeText(a, "No encuentro AceServe en la tele", android.widget.Toast.LENGTH_LONG).show();
+            return;
+        }
+        try { a.startActivity(abrir); } catch (Exception e) {
+            android.widget.Toast.makeText(a, "No se pudo abrir AceServe", android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
     @JavascriptInterface
     public void cancelar() { generacion.incrementAndGet(); }
 
