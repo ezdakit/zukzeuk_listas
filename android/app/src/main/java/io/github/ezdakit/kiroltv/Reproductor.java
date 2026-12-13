@@ -60,15 +60,6 @@ public class Reproductor extends Activity {
     // si el vídeo tiene colchón): así ↑ lleva de verdad a la mejor.
     private static final long PAUSA_PRUEBAS_MS = 10_000;
     private static final long COLCHON_MIN_MS = 3_000;
-    // Modo directo: el retraso que añade el reproductor (vídeo descargado y aún no
-    // mostrado) se mantiene en unos 10 s, ni más ni menos. Si se pasa, el vídeo va algo
-    // más rápido hasta ponerse al día; si se queda corto, algo más lento para recuperar
-    // margen (el sonido se ajusta solo). En este tipo de emisión no se puede saltar
-    // hacia delante, así que se ajusta con la velocidad.
-    private static final long RETRASO_OBJETIVO_MS = 10_000;
-    private float velocidad = 1f;
-    private double retrasoSuave = -1;
-    private long cambioVelocidad;
     private Motor sondeo;
     private long[] probadaEn;
     private boolean probando;
@@ -320,8 +311,6 @@ public class Reproductor extends Activity {
     }
 
     private void soltarReproductor() {
-        velocidad = 1f;
-        retrasoSuave = -1;
         if (player != null) { ExoPlayer p = player; player = null; p.release(); }
     }
 
@@ -354,7 +343,6 @@ public class Reproductor extends Activity {
                                 + (limite - espera) / 1000 + " s");
                 }
             }
-            ajustarVelocidad();
             tocaProbar();
             pintar();
             handler.postDelayed(this, 1000);
@@ -362,29 +350,25 @@ public class Reproductor extends Activity {
     };
 
     /**
-     * Cada segundo, con una media lenta (unos 10 s) del retraso propio: a x1 hasta que
-     * pasa de ACELERAR_DESDE_MS (15 s); entonces x1,03, muy sutil, hasta volver a
-     * RETRASO_OBJETIVO_MS (10 s), y otra vez x1. No se frena nunca.
+     * Pulsación larga de OK: ir al directo. Con los cortes el reproductor va quedándose
+     * atrás (vídeo descargado y aún no mostrado). Si la emisión deja saltar, salta al
+     * final de lo descargado; si no (lo normal en TS del motor), vuelve a pedir el vídeo
+     * al motor, que lo da desde el punto actual.
      */
-    private static final long ACELERAR_DESDE_MS = 15_000;
-    private static final float ACELERADO = 1.03f;
-
-    private void ajustarVelocidad() {
-        if (player == null) return;
-        if (player.getPlaybackState() != Player.STATE_READY) {
-            retrasoSuave = -1;
-            if (velocidad != 1f) { velocidad = 1f; player.setPlaybackSpeed(1f); }
+    private void irAlDirecto() {
+        if (player == null || urlVideo == null || !huboImagen) { avisar("Todavía no hay imagen"); return; }
+        long retraso = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition());
+        if (player.isCurrentMediaItemSeekable() && retraso > 1500) {
+            player.seekTo(player.getBufferedPosition() - 1000);
+            avisar("Al directo (" + retraso / 1000 + " s adelante)");
             return;
         }
-        long retraso = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition());
-        retrasoSuave = retrasoSuave < 0 ? retraso : 0.9 * retrasoSuave + 0.1 * retraso;
-        float nueva = velocidad;
-        if (velocidad == 1f && retrasoSuave > ACELERAR_DESDE_MS) nueva = ACELERADO;
-        else if (velocidad != 1f && retrasoSuave <= RETRASO_OBJETIVO_MS) nueva = 1f;
-        if (nueva == velocidad) return;
-        velocidad = nueva;
-        cambioVelocidad = System.currentTimeMillis();
-        player.setPlaybackSpeed(velocidad);
+        anotar(nombres[actual] + ": al directo (iba " + retraso / 1000 + " s atrás)");
+        avisar("Al directo…");
+        cortarPrueba();
+        desde = System.currentTimeMillis();
+        fase = "Yendo al directo…";
+        reproducir();
     }
 
     /** Lanza la prueba de otra opción si toca: imagen estable, colchón suficiente y pausa cumplida. */
@@ -475,12 +459,11 @@ public class Reproductor extends Activity {
                 .append(" · descargado ").append(descargado / (1024 * 1024)).append(" MB\n");
         if (player != null && huboImagen) {
             long colchon = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition()) / 1000;
-            t.append("Retraso del reproductor: ").append(colchon).append(" s")
-                    .append(velocidad > 1f ? " (acelerando x" + velocidad + ")" : velocidad < 1f ? " (frenando x" + velocidad + ")" : "").append('\n');
+            t.append("Retraso del reproductor: ").append(colchon).append(" s\n");
         }
         for (String h : historial) t.append("· ").append(h).append('\n');
         if (ultimaPrueba.length() > 0) t.append("Última prueba: ").append(ultimaPrueba).append('\n');
-        t.append("OK: ocultar · ←/→: otra opción · ↑: la de más peers · ↓: abrir en Ace Stream");
+        t.append("OK: ocultar · OK largo: al directo · ←/→: otra opción · ↑: la de más peers · ↓: abrir en Ace Stream");
         panel.setText(t.toString());
     }
 
@@ -493,8 +476,8 @@ public class Reproductor extends Activity {
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
             case KeyEvent.KEYCODE_BUTTON_A:
-                panelVisible = !panelVisible;
-                pintar();
+                // Corta o larga se decide al soltar / en onKeyLongPress.
+                if (ev.getRepeatCount() == 0) { okLargo = false; ev.startTracking(); }
                 return true;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
             case KeyEvent.KEYCODE_CHANNEL_UP:
@@ -515,6 +498,29 @@ public class Reproductor extends Activity {
             default:
                 return super.onKeyDown(codigo, ev);
         }
+    }
+
+    private boolean okLargo;
+
+    private static boolean esOK(int codigo) {
+        return codigo == KeyEvent.KEYCODE_DPAD_CENTER || codigo == KeyEvent.KEYCODE_ENTER
+                || codigo == KeyEvent.KEYCODE_NUMPAD_ENTER || codigo == KeyEvent.KEYCODE_BUTTON_A;
+    }
+
+    @Override
+    public boolean onKeyLongPress(int codigo, KeyEvent ev) {
+        if (esOK(codigo)) { okLargo = true; irAlDirecto(); return true; }
+        return super.onKeyLongPress(codigo, ev);
+    }
+
+    @Override
+    public boolean onKeyUp(int codigo, KeyEvent ev) {
+        if (esOK(codigo)) {
+            if (!okLargo && !ev.isCanceled()) { panelVisible = !panelVisible; pintar(); }
+            okLargo = false;
+            return true;
+        }
+        return super.onKeyUp(codigo, ev);
     }
 
     /** La opción con más peers (sin contar la actual ni las que han fallado). */
