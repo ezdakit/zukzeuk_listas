@@ -36,6 +36,10 @@ public class Motor {
     // Cada sesión con su pid: sin él el motor corta la anterior ("got newer download").
     private final AtomicInteger pid = new AtomicInteger();
 
+    // Mientras el reproductor propio (APK de prueba) tiene un canal abierto, las
+    // comprobaciones esperan para no quitarle ancho de banda al motor.
+    static volatile boolean ocupado;
+
     Motor(Aviso aviso) { this.aviso = aviso; }
 
     @JavascriptInterface
@@ -67,6 +71,8 @@ public class Motor {
         int peers = 0, vel = 0;
         long t0 = System.currentTimeMillis();
         try {
+            while (ocupado && gen == generacion.get()) Thread.sleep(1000);
+            t0 = System.currentTimeMillis();
             if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0, null); }
             JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 15000));
             if (!r.isNull("error")) return json(id, "mal", 0, 0, String.valueOf(r.opt("error")));
@@ -112,7 +118,7 @@ public class Motor {
         }
     }
 
-    private static String get(String direccion, int timeout) throws Exception {
+    static String get(String direccion, int timeout) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(direccion).openConnection();
         c.setConnectTimeout(Math.min(timeout, 3000));
         c.setReadTimeout(timeout);
