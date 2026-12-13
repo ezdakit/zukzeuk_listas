@@ -59,7 +59,14 @@ public class Reproductor extends Activity {
     // Pruebas de las demás opciones mientras se ve una (de 1 en 1, con pausas, y solo
     // si el vídeo tiene colchón): así ↑ lleva de verdad a la mejor.
     private static final long PAUSA_PRUEBAS_MS = 10_000;
-    private static final long COLCHON_MIN_MS = 8_000;
+    private static final long COLCHON_MIN_MS = 3_000;
+    // Modo directo: el retraso que añade el reproductor (vídeo descargado y aún no
+    // mostrado) se mantiene en unos 5 s, ni más ni menos. Si se pasa, el vídeo va algo
+    // más rápido hasta ponerse al día; si se queda corto, algo más lento para recuperar
+    // margen (el sonido se ajusta solo). En este tipo de emisión no se puede saltar
+    // hacia delante, así que se ajusta con la velocidad.
+    private static final long RETRASO_OBJETIVO_MS = 5_000;
+    private float velocidad = 1f;
     private Motor sondeo;
     private long[] probadaEn;
     private boolean probando;
@@ -311,6 +318,7 @@ public class Reproductor extends Activity {
     }
 
     private void soltarReproductor() {
+        velocidad = 1f;
         if (player != null) { ExoPlayer p = player; player = null; p.release(); }
     }
 
@@ -343,11 +351,30 @@ public class Reproductor extends Activity {
                                 + (limite - espera) / 1000 + " s");
                 }
             }
+            ajustarVelocidad();
             tocaProbar();
             pintar();
             handler.postDelayed(this, 1000);
         }
     };
+
+    private void ajustarVelocidad() {
+        float quiero = 1f;
+        if (player != null && player.getPlaybackState() == Player.STATE_READY) {
+            long retraso = player.getBufferedPosition() - player.getCurrentPosition();
+            long o = RETRASO_OBJETIVO_MS;
+            if (retraso > o + 10_000) quiero = 1.25f;
+            else if (retraso > o + 1_000) quiero = 1.1f;
+            else if (retraso < o - 1_000) quiero = 0.9f;
+            // Cerca de 5 s se sigue igual hasta llegar justo a 5 s, para no estar cambiando a cada segundo.
+            else if (velocidad > 1f && retraso > o) quiero = velocidad;
+            else if (velocidad < 1f && retraso < o) quiero = velocidad;
+        }
+        if (player != null && quiero != velocidad) {
+            velocidad = quiero;
+            player.setPlaybackSpeed(quiero);
+        }
+    }
 
     /** Lanza la prueba de otra opción si toca: imagen estable, colchón suficiente y pausa cumplida. */
     private void tocaProbar() {
@@ -437,7 +464,8 @@ public class Reproductor extends Activity {
                 .append(" · descargado ").append(descargado / (1024 * 1024)).append(" MB\n");
         if (player != null && huboImagen) {
             long colchon = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition()) / 1000;
-            t.append("Colchón de vídeo: ").append(colchon).append(" s\n");
+            t.append("Retraso del reproductor: ").append(colchon).append(" s")
+                    .append(velocidad > 1f ? " (acelerando x" + velocidad + ")" : velocidad < 1f ? " (frenando x" + velocidad + ")" : "").append('\n');
         }
         for (String h : historial) t.append("· ").append(h).append('\n');
         if (ultimaPrueba.length() > 0) t.append("Última prueba: ").append(ultimaPrueba).append('\n');
