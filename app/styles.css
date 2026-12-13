@@ -104,7 +104,7 @@ html.tv { font-size: 1.9vw; }
 .tv .marca { padding: 0; font-size: 1.4rem; white-space: nowrap; line-height: 1.05; text-align: left; }
 /* En la tele el nombre va en dos filas (Kirol / Emanaldiak) para dejar sitio a la derecha */
 .tv .marca .rojo { display: block; }
-.tv #version { font-size: .6rem; }
+.tv #version { display: block; font-size: .6rem; margin-top: .15rem; }
 .tv .tabs { position: static; flex: 1; justify-content: center; gap: .6rem; padding: 0;
   border: 0; background: none; }
 .tv .tabs button { flex: 0 0 auto; flex-direction: row; gap: .5rem; font-size: 1rem;
@@ -165,4 +165,4 @@ html.tv { font-size: 1.9vw; }
 /* Estado del motor de Ace Stream (tele) */
 #motor { display: block; font-size: .7rem; color: var(--suave); }
 /* Una sola línea; si es muy larga (detalle de un error) se corta con "…" */
-.tv #motor { white-space: nowrap; max-width: 30rem; margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
+.tv #motor span { display: block; white-space: nowrap; max-width: 22rem; margin-left: auto; overflow: hidden; text-overflow: ellipsis; }

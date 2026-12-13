@@ -685,12 +685,17 @@ function mostrarMotor() {
   if (!TV) return;
   let e = $("#motor");
   if (!e) { const lado = $(".lado"); if (!lado) return; e = el("span", { id: "motor" }); lado.append(e); }
-  const c = Calidad.cuenta();
-  e.textContent = !Calidad.activo ? "Motor: no disponible (APK antigua)"
+  const c = Calidad.cuenta(), est = Calidad.estadistica;
+  // Primera línea: qué pasa; segunda: cuántas pruebas a la vez (y errores, si los hay).
+  const linea1 = !Calidad.activo ? "Motor: no disponible (APK antigua)"
     : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
-    : Calidad.ultimo === "error" ? `Motor: error al comprobar${Calidad.detalle ? " · " + Calidad.detalle : ""} (${Calidad.estadistica.errores} errores, ${Calidad.estadistica.respuestas} respuestas · ${Calidad.estadistica.aLaVez} a la vez)`
-    : c.total ? `Motor: ${c.ok} activos de ${c.total} · ${Calidad.estadistica.aLaVez} a la vez`
-    : Calidad.ocupado() ? `Motor: comprobando ${Calidad.estadistica.aLaVez} a la vez…` : "Motor: sin pruebas";
+    : Calidad.ultimo === "error" ? `Motor: error${Calidad.detalle ? " · " + Calidad.detalle : ""}`
+    : c.total ? `Motor: ${c.ok} activos de ${c.total}`
+    : Calidad.ocupado() ? "Motor: comprobando…" : "Motor: sin pruebas";
+  const linea2 = !Calidad.activo ? ""
+    : `${est.aLaVez} a la vez${est.errores ? ` · ${est.errores} errores, ${est.respuestas} respuestas` : ""}`;
+  e.replaceChildren(el("span", {}, linea1), linea2 ? el("span", {}, linea2) : null);
+  e.title = linea1;
 }
 
 // Los partidos en juego o a punto de empezar se comprueban solos; cada minuto se
