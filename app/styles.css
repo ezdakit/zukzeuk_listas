@@ -164,4 +164,5 @@ html.tv { font-size: 1.9vw; }
 
 /* Estado del motor de Ace Stream (tele) */
 #motor { display: block; font-size: .7rem; color: var(--suave); }
-.tv #motor { white-space: normal; max-width: 24rem; margin-left: auto; }
+/* Una sola línea; si es muy larga (detalle de un error) se corta con "…" */
+.tv #motor { white-space: nowrap; max-width: 30rem; margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
