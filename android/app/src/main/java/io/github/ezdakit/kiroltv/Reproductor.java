@@ -362,12 +362,13 @@ public class Reproductor extends Activity {
     };
 
     /**
-     * Cada segundo: lleva el retraso propio hacia RETRASO_OBJETIVO_MS, muy poco a poco
-     * para que no se note ni provoque cortes. Media lenta (unos 10 s), zona muerta
-     * amplia (7-13 s) y solo velocidades muy suaves: x0,95 / x0,97 / x1 / x1,03 / x1,05,
-     * cambiando como mucho cada 10 s y de un escalón en uno.
+     * Cada segundo: si el retraso propio se ha ido por encima de RETRASO_OBJETIVO_MS
+     * (por los cortes), lo recorta muy poco a poco acelerando: x1,03 o x1,05, de escalón
+     * en escalón y como mucho cada 10 s, con una media lenta (unos 10 s). No se frena
+     * nunca: frenar solo añade retraso, y tras un corte el propio reproductor ya
+     * espera a tener 8 s antes de seguir.
      */
-    private static final float[] VELOCIDADES = {0.95f, 0.97f, 1f, 1.03f, 1.05f};
+    private static final float[] VELOCIDADES = {1f, 1.03f, 1.05f};
 
     private void ajustarVelocidad() {
         if (player == null) return;
@@ -380,15 +381,14 @@ public class Reproductor extends Activity {
         retrasoSuave = retrasoSuave < 0 ? retraso : 0.9 * retrasoSuave + 0.1 * retraso;
         double r = retrasoSuave;
         int objetivo;                       // índice en VELOCIDADES
-        if (r < 5_000) objetivo = 0;
-        else if (r < 7_000) objetivo = 1;
-        else if (r <= 13_000) objetivo = 2;
-        else if (r <= 20_000) objetivo = 3;
-        else objetivo = 4;
-        // Histéresis: si ya está corrigiendo, sigue hasta volver cerca de 10 s.
+        if (r <= 13_000) objetivo = 0;
+        else if (r <= 20_000) objetivo = 1;
+        else objetivo = 2;
+        // Histéresis: si ya está acelerando, sigue hasta volver cerca de 10 s.
         int actual = indiceVelocidad();
-        if (objetivo == 2 && actual > 2 && r > RETRASO_OBJETIVO_MS + 500) objetivo = 3;
-        if (objetivo == 2 && actual < 2 && r < RETRASO_OBJETIVO_MS - 500) objetivo = 1;
+        if (objetivo == 0 && actual > 0 && r > RETRASO_OBJETIVO_MS + 500) objetivo = 1;
+        // Si el margen baja de 7 s, a velocidad normal enseguida.
+        if (r < 7_000 && actual > 0) { velocidad = 1f; cambioVelocidad = System.currentTimeMillis(); player.setPlaybackSpeed(1f); return; }
         long ahora = System.currentTimeMillis();
         if (objetivo == actual || ahora - cambioVelocidad < 10_000) return;
         int paso = objetivo > actual ? actual + 1 : actual - 1;   // de un escalón en uno
@@ -399,7 +399,7 @@ public class Reproductor extends Activity {
 
     private int indiceVelocidad() {
         for (int k = 0; k < VELOCIDADES.length; k++) if (VELOCIDADES[k] == velocidad) return k;
-        return 2;
+        return 0;
     }
 
     /** Lanza la prueba de otra opción si toca: imagen estable, colchón suficiente y pausa cumplida. */
