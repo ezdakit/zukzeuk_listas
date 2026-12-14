@@ -149,3 +149,21 @@ hasta 6 h más antiguos que el más reciente, dentro de las últimas 48 h).
 - Los ids se añaden a los de Elcano sin repetir hashes y salen en `ezdakit.m3u` con la marca `(T-xxx)`
   (los de Elcano llevan `(E-xxx)`) y en `ezdakit_eventos.m3u` igual que los demás. Grupo, logo y
   `tvg-id` se copian de la entrada de Elcano con el mismo nombre de canal.
+
+## Icastresana: lista pública `Icastresana/lista1`
+
+Tercera fuente de ids. El script descarga el M3U `peticiones` del repositorio público
+[Icastresana/lista1](https://github.com/Icastresana/lista1) (si falla, `Probando`, que trae los
+mismos ids con enlaces `acestream://`). Su `eventos.m3u` no se lee: sus ids están casi todos en
+`peticiones` y no dice el canal.
+
+- URLs: `ICASTRESANA_URLS` (separadas por comas, en orden).
+  - https://raw.githubusercontent.com/Icastresana/lista1/main/peticiones
+  - https://raw.githubusercontent.com/Icastresana/lista1/main/Probando
+- Se omiten las entradas marcadas `(disabled)`. Nombre del canal: el `tvg-id` sin "HD" en los canales
+  españoles ("M+ LaLiga"); en los extranjeros, el nombre visible con el país ("DAZN 1 · Portugal"),
+  para que no se mezclen con el canal español del mismo nombre.
+- Los ids se añaden tras los de Elcano y Telegram sin repetir hashes, con la marca `(I-xxx)` en
+  `ezdakit.m3u` y `ezdakit_eventos.m3u`. En la app salen como opciones I1, I2…
+- Se guarda una copia en `icastresana.json`; si la descarga falla se usa mientras tenga menos de
+  `ICASTRESANA_MAX_HORAS` (30 h).
