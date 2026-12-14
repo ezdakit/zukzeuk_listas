@@ -15,9 +15,6 @@ jobs:
           docker run -d --name ace -p 6878:6878 ghcr.io/martinbjeldbak/acestream-http-proxy
           for i in $(seq 1 60); do curl -sf "http://127.0.0.1:6878/webui/api/service?method=get_version" && break; sleep 2; done; echo
           sleep 5
-          docker inspect --format '{{json .Config.Labels}}' outpace
-          curl -s -m 5 -i http://127.0.0.1:6879/ | head -5; curl -s -m 5 http://127.0.0.1:6879/streams | head -c 300; echo
-          docker logs outpace 2>&1 | tail -20
       - name: Elegir ids
         run: |
           R=https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main
@@ -50,7 +47,7 @@ jobs:
           while read h src titulo; do
             rm -f b.ts
             python3 oficial.py "$h" > a.txt &
-            curl -sL -o b.ts --max-time 60 -w "%{size_download} %{time_starttransfer} %{http_code}" "http://127.0.0.1:6879/streams/ace/$h" > b.txt || true &
+            curl -sL -o b.ts --max-time 1 -w "-" "http://127.0.0.1:6879/streams/ace/$h" > b.txt || true &
             wait
             printf "%-8s %-3s | %-28s | %-26s | %s\n" "${h:0:8}" "$src" "$(cat a.txt)" "$(cat b.txt)" "$titulo"
             sleep 2
