@@ -6,48 +6,25 @@ on:
 jobs:
   sondeo:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
-      - name: API events
+      - name: Comparar
         run: |
           U=https://xuperlist-acex-search-play.vercel.app
-          for s in 0 1 2 3 4 5; do
-            echo "===== source=$s"
-            curl -sL -m 40 "$U/api/events?source=$s" -o ev$s.json -w "HTTP %{http_code} %{size_download} %{content_type}\n" || true
-            head -c 2500 ev$s.json; echo
-            python3 - ev$s.json <<'PY' || true
-          import json,sys,re
-          t=open(sys.argv[1]).read()
-          ids=set(re.findall(r'\b[0-9a-f]{40}\b',t))
-          print("IDS40:",len(ids))
-          try:
-            d=json.loads(t)
-            def sh(x,dep=0):
-              if isinstance(x,dict): return {k:sh(v,dep+1) for k,v in list(x.items())[:15]} if dep<4 else '{..}'
-              if isinstance(x,list): return [len(x), sh(x[0],dep+1) if x else None]
-              return type(x).__name__+':'+str(x)[:80]
-            print(json.dumps(sh(d),ensure_ascii=False,indent=1)[:3000])
-          except Exception as e: print("noJSON",e)
-          PY
+          ids() { grep -oE '\b[0-9a-f]{40}\b' "$1" | sort -u; }
+          for s in 1 2; do curl -sL -m 40 "$U/api/events?source=$s" -o ev$s.json; ids ev$s.json > s$s.txt; done
+          git clone -q --depth 1 https://github.com/Icastresana/lista1.git ica || true
+          ls -la ica | head -30
+          for f in ica/peticiones ica/Probando; do [ -f "$f" ] && { ids "$f" > "$(basename $f).ids"; echo "$f: $(wc -l < $(basename $f).ids) ids, git: $(git -C ica log -1 --format=%ci -- $(basename $f))"; head -12 "$f"; }; done
+          R=https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main
+          curl -sL $R/ezdakit_eventos.m3u -o nuestro_ev.m3u; curl -sL $R/elcano.json -o el.json; curl -sL $R/telegram.json -o tg.json
+          ids nuestro_ev.m3u > nev.txt; ids el.json > el.txt; ids tg.json > tg.txt
+          cat el.txt tg.txt | sort -u > nuestros.txt
+          for s in 1 2; do
+            echo "== source$s: $(wc -l < s$s.txt) ids | en eventos nuestro $(comm -12 s$s.txt nev.txt|wc -l) | en elcano $(comm -12 s$s.txt el.txt|wc -l) | en telegram $(comm -12 s$s.txt tg.txt|wc -l) | en peticiones $(comm -12 s$s.txt peticiones.ids 2>/dev/null|wc -l) | en Probando $(comm -12 s$s.txt Probando.ids 2>/dev/null|wc -l) | nuevos para nosotros $(comm -23 s$s.txt nuestros.txt|wc -l)"
           done
-          for p in api/channels api/search api/sources api/lists api/list api/m3u; do curl -sL -m 20 "$U/$p" -o x -w "$p %{http_code} %{size_download}\n"; head -c 300 x; echo; done
-      - name: URLs en el JS
-        run: |
-          U=https://xuperlist-acex-search-play.vercel.app
-          curl -sL "$U/" -o index.html
-          for r in $(grep -oE '/_next/static/[^"]+\.js' index.html | sort -u); do curl -sL "$U$r" >> all.js; echo >> all.js; done
-          echo "== URLs"; grep -oE 'https?://[A-Za-z0-9._~:/?#@!$&+,;=%-]+' all.js | grep -v -E 'reactjs|w3.org|nextjs.org|github.com/vercel|mozilla' | sort | uniq -c | sort -rn | head -80
-          echo "== api/ y source"; grep -oE '.{150}(/api/|source=|acestream|ipns|ace_id|infohash|content_id).{150}' all.js | head -60
-      - name: Repos publicos
-        run: |
-          for r in xuperlist-data Acex-Search-Play-APK XUPERLIST-P2P-RELEASES; do git clone -q --depth 1 https://github.com/XUPERLISTS/$r.git || true; done
-          echo "== data log"; git clone -q https://github.com/XUPERLISTS/xuperlist-data.git dl && git -C dl log --format='%h %ad %an %s' --date=iso -15
-          echo "== events.json"; head -c 2000 xuperlist-data/events.json; echo; grep -oE '\b[0-9a-f]{40}\b' xuperlist-data/events.json | sort -u | wc -l
-          echo "== m3u"; head -40 xuperlist-data/xuperlist.m3u; grep -c '#EXTINF' xuperlist-data/xuperlist.m3u; grep -oE '\b[0-9a-f]{40}\b' xuperlist-data/xuperlist.m3u | sort -u > data_ids.txt; wc -l data_ids.txt
-          echo "== P2P"; cat XUPERLIST-P2P-RELEASES/latest.json | head -c 1500; echo; head -20 XUPERLIST-P2P-RELEASES/local.m3u
-          echo "== APK"; cat Acex-Search-Play-APK/capacitor.config.json; cat Acex-Search-Play-APK/.github/workflows/build-apk.yml | head -60
-          curl -s "https://api.github.com/users/XUPERLISTS/repos?per_page=100&sort=pushed" | python3 -c "import json,sys;[print(r['full_name'],r['pushed_at'],r.get('homepage')) for r in json.load(sys.stdin)[:15]]"
-          echo "== comparar con elcano"; curl -sL https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/elcano.json | grep -oE '\b[0-9a-f]{40}\b' | sort -u > elcano_ids.txt; wc -l elcano_ids.txt
-          for f in data_ids.txt; do echo "$f en elcano: $(comm -12 $f elcano_ids.txt | wc -l) / $(wc -l < $f)"; done
-          for s in 1 2; do curl -sL -m 40 "https://xuperlist-acex-search-play.vercel.app/api/events?source=$s" | grep -oE '\b[0-9a-f]{40}\b' | sort -u > s$s.txt; echo "source$s: $(wc -l < s$s.txt) ids, en elcano $(comm -12 s$s.txt elcano_ids.txt | wc -l), en data $(comm -12 s$s.txt data_ids.txt | wc -l)"; done
-          ls /; ls
+          echo "== peticiones nuevos para nosotros: $(comm -23 peticiones.ids nuestros.txt | wc -l) / $(wc -l < peticiones.ids)"
+          echo "== titulos source1"; python3 -c "import json;[print(e['time'],e['title'],e['acestreamId'][:6]) for e in json.load(open('ev1.json'))['events']]" | head -140
+          echo "== search"; curl -sL -m 30 "$U/api/search?q=dazn" | head -c 2500; echo
+          curl -sL -m 30 "$U/api/search?q=dazn" | grep -oE '\b[0-9a-f]{40}\b' | sort -u > q.txt; echo "search dazn: $(wc -l < q.txt) ids, nuevos $(comm -23 q.txt nuestros.txt | wc -l)"
+          curl -sI -m 20 "$U/api/events?source=1" | grep -i -E 'cache|age|x-vercel'
