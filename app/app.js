@@ -88,15 +88,16 @@ function leerM3U(texto) {
 }
 
 // "18:00 - Equipo A vs Equipo B (DAZN 1) (FHD) (044)"; los ids de Telegram acaban en "(T-044)"
+// y los de Icastresana en "(I-044)"
 function leerNombreEvento(nombre) {
-  let resto = nombre, calidad = "", tg = false;
+  let resto = nombre, calidad = "", fuente = "E";
   let p = ultimoParentesis(resto);
-  if (p && /^(T-)?[0-9a-f]{3}$/i.test(p[1])) { tg = /^T-/i.test(p[1]); resto = p[0]; p = ultimoParentesis(resto); }
+  if (p && /^([TI]-)?[0-9a-f]{3}$/i.test(p[1])) { fuente = /^[TI]-/i.test(p[1]) ? p[1][0].toUpperCase() : "E"; resto = p[0]; p = ultimoParentesis(resto); }
   if (p && p[1] in RANGO_CALIDAD) { calidad = p[1]; resto = p[0]; p = ultimoParentesis(resto); }
   let canal = "";
   if (p) { canal = p[1]; resto = p[0]; }
   const m = /^(\d{1,2}:\d{2})\s*-\s*(.*)$/.exec(resto);
-  return { hora: m ? m[1] : "", partido: (m ? m[2] : resto).trim(), canal: canal.trim(), calidad, tg };
+  return { hora: m ? m[1] : "", partido: (m ? m[2] : resto).trim(), canal: canal.trim(), calidad, fuente };
 }
 
 // "DAZN BALONCESTO ** (FHD) (E-38e)"
@@ -122,11 +123,11 @@ function numerarOpciones(lista) {
     a.orden - b.orden);
   const cuenta = {};
   for (const o of unicas) o.numero = cuenta[o.canal] = (cuenta[o.canal] || 0) + 1;
-  // Código fijo de cada opción: E1, E2… (Elcano) y T1, T2… (Telegram) por canal, en el
+  // Código fijo de cada opción: E1, E2… (Elcano), T1, T2… (Telegram) e I1, I2… (Icastresana) por canal, en el
   // orden del M3U. No cambia aunque las opciones se reordenen por disponibilidad.
   const porFuente = {};
   for (const o of [...unicas].sort((a, b) => a.orden - b.orden)) {
-    const f = o.tg ? "T" : "E", k = o.canal + "¦" + f;
+    const f = o.fuente || "E", k = o.canal + "¦" + f;
     o.codigo = f + (porFuente[k] = (porFuente[k] || 0) + 1);
   }
   return unicas;
@@ -145,7 +146,7 @@ function construirEventos(entradas) {
       mapa.set(clave, { fecha, hora: n.hora, competicion: comp.join(" | ") || "Otros",
         partido: n.partido, inicio: fechaHora(fecha, n.hora), opciones: [] });
     }
-    mapa.get(clave).opciones.push({ id, canal: n.canal || "Canal", calidad: n.calidad, tg: n.tg });
+    mapa.get(clave).opciones.push({ id, canal: n.canal || "Canal", calidad: n.calidad, fuente: n.fuente });
   }
   const eventos = [...mapa.values()];
   for (const ev of eventos) {
@@ -165,7 +166,7 @@ function construirCanales(entradas) {
     // El tvg-id es el nombre normalizado; se le quita la calidad que a veces lleva ("DAZN 1 HD").
     const nombre = (e.attrs["tvg-id"] || e.nombre).trim().replace(/\s+(UHD|FHD|HD|SD|4K)$/i, "");
     if (!mapa.has(nombre)) mapa.set(nombre, { nombre, grupo: e.attrs["group-title"] || "", opciones: [] });
-    mapa.get(nombre).opciones.push({ id, canal: nombre, calidad: calidadCanal(e.nombre), tg: /\(T-[0-9a-f]{3}\)\s*$/i.test(e.nombre) });
+    mapa.get(nombre).opciones.push({ id, canal: nombre, calidad: calidadCanal(e.nombre), fuente: (/\(([ETI])-[0-9a-f]{3}\)\s*$/i.exec(e.nombre) || [0, "E"])[1].toUpperCase() });
   }
   const canales = [...mapa.values()];
   for (const c of canales) {

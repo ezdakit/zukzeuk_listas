@@ -102,6 +102,16 @@ CHANNELS_M3U = os.getenv("CHANNELS_M3U", "ezdakit.m3u")
 # Se añaden a los de Elcano con la marca (T-xxx); se ignoran si son más viejos que TELEGRAM_MAX_HORAS.
 TELEGRAM_FILE = os.getenv("TELEGRAM_FILE", "telegram.json")
 TELEGRAM_MAX_HORAS = float(os.getenv("TELEGRAM_MAX_HORAS", "30"))
+# Lista pública de Icastresana (github Icastresana/lista1). Se prueban las URLs en orden (peticiones y
+# Probando traen los mismos ids). Sus ids se añaden con la marca (I-xxx) y se guarda una copia en
+# ICASTRESANA_FILE, que se usa si no se puede descargar mientras tenga menos de ICASTRESANA_MAX_HORAS.
+ICASTRESANA_URLS = [u.strip() for u in os.getenv(
+    "ICASTRESANA_URLS",
+    "https://raw.githubusercontent.com/Icastresana/lista1/main/peticiones,"
+    "https://raw.githubusercontent.com/Icastresana/lista1/main/Probando",
+).split(",") if u.strip()]
+ICASTRESANA_FILE = os.getenv("ICASTRESANA_FILE", "icastresana.json")
+ICASTRESANA_MAX_HORAS = float(os.getenv("ICASTRESANA_MAX_HORAS", "30"))
 EVENTS_M3U = os.getenv("EVENTS_M3U", "ezdakit_eventos.m3u")
 EQUIVALENCIAS_FILE = os.getenv("EQUIVALENCIAS_FILE", "equivalencias_canales.json")
 SCRAPER_LOG_FILE = os.getenv("SCRAPER_LOG_FILE", "scraper.log")        # control de ejecuciones
@@ -961,8 +971,8 @@ def cruzar_eventos(agenda, equivalencias, elcano):
                 name = f"{e['hora']} - {e['partido']} ({nombre_canal})"
                 if calidad:
                     name += f" ({calidad})"
-                # Los de Telegram llevan "T-" para que la app los marque (TGRAM)
-                name += f" ({'T-' if fuente == 'T' else ''}{h[:3]})"
+                # Los de Telegram e Icastresana llevan "T-" / "I-" para que la app los distinga
+                name += f" ({fuente + '-' if fuente in ('T', 'I') else ''}{h[:3]})"
                 group = f"{e['fecha']} | {e['competicion']}"
                 lines.append(f'#EXTINF:-1 group-title="{attr(group)}" tvg-name="{attr(name)}",{name}')
                 lines.append(EVENTS_URL_TEMPLATE.format(hash=h))
@@ -1116,6 +1126,9 @@ def _fmt_fichero_remoto(titulo, c, es_hashes):
     tg = c.get("telegram") if es_hashes else None
     if tg is not None:
         out.append(f"  Telegram:         {tg.get('anadidos', 0)} ids añadidos (T-xxx) · telegram.json de {tg.get('fecha_json') or '—'}")
+    ic = c.get("icastresana") if es_hashes else None
+    if ic is not None:
+        out.append(f"  Icastresana:      {ic.get('anadidos', 0)} ids añadidos (I-xxx) de {ic.get('ids', 0)} · origen: {ic.get('origen') or '—'}")
 
     fallidas = _fmt_fuentes_fallidas(c.get("fallos"))
     if fallidas:
@@ -1224,17 +1237,107 @@ def cargar_telegram():
     return entradas, data.get("generated")
 
 
-def combinar_telegram(elcano, entradas_tg):
-    """Copia de elcano con los ids de Telegram añadidos (marca T, sin repetir hashes).
-    Grupo, logo y tvg-id se toman de la entrada de Elcano con el mismo nombre base."""
-    if not entradas_tg:
+_ICA_EXTINF_RE = re.compile(r'^#EXTINF:[^,]*?(?P<attrs>(?:\s+[\w-]+="[^"]*")*)\s*,\s*(?P<nombre>.*)$')
+_ICA_ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+_ICA_ID_RE = re.compile(r"(?:acestream://|getstream\?id=|ace/manifest\.m3u8\?id=)([0-9a-f]{40})", re.I)
+
+
+def _titulo_icastresana(tvg_id, nombre, grupo):
+    """Nombre de canal comparable con los de Elcano.
+    Las entradas españolas traen un tvg-id limpio ("M+ LaLiga HD" -> "M+ LaLiga"). Las extranjeras
+    traen un id de EPG ("Sky.Sport.Bundesliga.de", "PT | DAZN 1"): se usa el nombre visible con el
+    país detrás ("DAZN 1 · Portugal"), para que no se confundan con el canal español del mismo nombre."""
+    nombre = re.sub(r"\s*\.\.\.\s*[0-9a-f]{3}\s*$", "", nombre or "", flags=re.I)
+    nombre = re.sub(r"\s*-+>.*$", "", nombre)
+    nombre = re.sub(r"\s*\((?:solo eventos|detenido)\)", "", nombre, flags=re.I).strip()
+    tvg_id = (tvg_id or "").strip()
+    if tvg_id and not re.search(r"[.|]", tvg_id) and not re.fullmatch(r"[a-z0-9-]+", tvg_id):
+        return re.sub(r"\s+(?:u?hd|fhd|sd)$", "", tvg_id, flags=re.I)
+    nombre = nombre or tvg_id
+    return f"{nombre} · {grupo}" if grupo else nombre
+
+
+def parse_icastresana(texto):
+    """Entradas (title, hash, group, logo) de un M3U de Icastresana, sin las marcadas (disabled)."""
+    entradas, actual, vistos, desactivadas = [], None, set(), 0
+    for linea in texto.splitlines():
+        linea = linea.strip()
+        if linea.startswith("#EXTINF"):
+            m = _ICA_EXTINF_RE.match(linea)
+            actual = None
+            if m:
+                attrs = dict(_ICA_ATTR_RE.findall(m["attrs"]))
+                actual = (attrs, m["nombre"].strip())
+            continue
+        if not linea or linea.startswith("#") or actual is None:
+            continue
+        attrs, nombre = actual
+        actual = None
+        m = _ICA_ID_RE.search(linea)
+        if not m:
+            continue
+        if re.search(r"\(disabled\)", nombre, re.I):
+            desactivadas += 1
+            continue
+        h = m.group(1).lower()
+        if h in vistos:
+            continue
+        vistos.add(h)
+        entradas.append({
+            "title": _titulo_icastresana(attrs.get("tvg-id"), nombre, attrs.get("group-title", "")), "hash": h,
+            "group": attrs.get("group-title", ""), "logo": attrs.get("tvg-logo", ""),
+            "nombre_original": nombre,
+        })
+    return entradas, desactivadas
+
+
+def cargar_icastresana():
+    """Ids de la lista de Icastresana: se descarga; si falla, copia de ICASTRESANA_FILE si es reciente.
+    Devuelve (entradas, origen)."""
+    for url in ICASTRESANA_URLS:
+        try:
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=20)
+            r.raise_for_status()
+            entradas, desactivadas = parse_icastresana(r.text)
+            if not entradas:
+                raise ValueError("sin ids válidos")
+            log(f"Icastresana: {len(entradas)} ids de {url} ({desactivadas} desactivados omitidos)")
+            data = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "fuente": url, "count": len(entradas), "hashes": entradas}
+            try:
+                write_json_if_changed(ICASTRESANA_FILE, data, ignorar=("generated",))
+            except Exception as e:  # noqa: BLE001
+                log(f"No se pudo guardar {ICASTRESANA_FILE}: {type(e).__name__}: {e}", "WARN")
+            return entradas, url
+        except Exception as e:  # noqa: BLE001
+            log(f"Icastresana: {url} falló: {type(e).__name__}: {e}", "WARN")
+    try:
+        with open(ICASTRESANA_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        edad = (datetime.now(timezone.utc) - datetime.fromisoformat(data["generated"])).total_seconds() / 3600
+    except Exception as e:  # noqa: BLE001
+        log(f"Icastresana: sin copia utilizable de {ICASTRESANA_FILE} ({type(e).__name__})", "WARN")
+        return [], None
+    if edad > ICASTRESANA_MAX_HORAS:
+        log(f"Icastresana: {ICASTRESANA_FILE} tiene {edad:.0f} h (máximo {ICASTRESANA_MAX_HORAS:g}); no se usa", "WARN")
+        return [], None
+    entradas = [x for x in data.get("hashes", []) if HASH_RE.match((x.get("hash") or "").strip())]
+    log(f"Icastresana: {len(entradas)} ids de la copia {ICASTRESANA_FILE} ({edad:.1f} h)", "WARN")
+    return entradas, f"copia {ICASTRESANA_FILE} ({edad:.0f} h)"
+
+
+def combinar_fuente(elcano, entradas, marca, grupo_defecto):
+    """Copia de elcano con los ids de otra fuente añadidos (marca T o I, sin repetir hashes).
+    Grupo, logo y tvg-id se toman de la entrada de Elcano con el mismo nombre base; si no hay,
+    los que traiga la propia fuente."""
+    if not entradas:
         return elcano, 0
     por_base = {}
     for it in elcano.get("hashes", []):
         por_base.setdefault(norm(split_title(it.get("title"))[0]), it)
     vistos = {(it.get("hash") or "").strip().lower() for it in elcano.get("hashes", [])}
     extra = []
-    for x in entradas_tg:
+    for x in entradas:
         h = x["hash"].strip().lower()
         if h in vistos:
             continue
@@ -1242,8 +1345,9 @@ def combinar_telegram(elcano, entradas_tg):
         base = split_title(x.get("title"))[0]
         ref = por_base.get(norm(base), {})
         extra.append({
-            "title": x.get("title") or base, "hash": h, "fuente": "T",
-            "group": ref.get("group", "TELEGRAM"), "logo": ref.get("logo", ""),
+            "title": x.get("title") or base, "hash": h, "fuente": marca,
+            "group": ref.get("group") or x.get("group") or grupo_defecto,
+            "logo": ref.get("logo") or x.get("logo", ""),
             "tvg_id": ref.get("tvg_id") or base,
         })
     return dict(elcano, hashes=list(elcano.get("hashes", [])) + extra), len(extra)
@@ -1401,9 +1505,12 @@ def ejecutar(errores):
                 }
 
         tg_entradas, tg_fecha = cargar_telegram()
-        elcano_mas_tg, n_tg = combinar_telegram(elcano, tg_entradas) if elcano else (None, 0)
+        elcano_mas_tg, n_tg = combinar_fuente(elcano, tg_entradas, "T", "TELEGRAM") if elcano else (None, 0)
         CTRL["hashes"]["telegram"] = {"fecha_json": tg_fecha, "anadidos": n_tg}
-        if elcano and (CTRL["hashes"].get("descargado") or n_tg):
+        ic_entradas, ic_origen = cargar_icastresana()
+        elcano_mas_tg, n_ic = combinar_fuente(elcano_mas_tg, ic_entradas, "I", "ICASTRESANA") if elcano else (None, 0)
+        CTRL["hashes"]["icastresana"] = {"origen": ic_origen, "ids": len(ic_entradas), "anadidos": n_ic}
+        if elcano and (CTRL["hashes"].get("descargado") or n_tg or n_ic):
             try:
                 if CTRL["hashes"].get("descargado"):
                     write_json_if_changed(ELCANO_FILE, elcano)
@@ -1416,6 +1523,7 @@ def ejecutar(errores):
     tabla.append(("Origen de hashes.json", origen_elcano))
     tabla.append(("Streams en Elcano", len(elcano["hashes"]) if elcano else 0))
     tabla.append(("Streams añadidos de Telegram", n_tg))
+    tabla.append(("Streams añadidos de Icastresana", n_ic))
     if elcano:
         elcano = elcano_mas_tg
 
