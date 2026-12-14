@@ -1,0 +1,58 @@
+name: prueba-outpace (temporal)
+on:
+  push:
+    branches: [claude/project-thread-0ct2nt]
+    paths: [".github/workflows/prueba-outpace.yml"]
+permissions:
+  contents: read
+jobs:
+  comparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Arrancar los dos motores
+        run: |
+          docker run -d --name ace -p 6878:6878 ghcr.io/martinbjeldbak/acestream-http-proxy
+          docker run -d --name outpace -p 6879:6878 -p 8621:8621 \
+            -e OUTPACE_BIND=0.0.0.0:6878 -e OUTPACE_ACE_COMPAT=1 -e OUTPACE_HOST_CHECK=0 \
+            ghcr.io/outpace-stream/outpace-engine:latest
+          for i in $(seq 1 60); do curl -sf "http://127.0.0.1:6878/webui/api/service?method=get_version" && break; sleep 2; done; echo
+          sleep 5
+          docker inspect --format '{{json .Config.Labels}}' outpace
+          curl -s -m 5 -i http://127.0.0.1:6879/ | head -5; curl -s -m 5 http://127.0.0.1:6879/streams | head -c 300; echo
+          docker logs outpace 2>&1 | tail -20
+      - name: Elegir ids
+        run: |
+          R=https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main
+          curl -sL $R/elcano.json -o el.json; curl -sL $R/telegram.json -o tg.json
+          python3 - <<'PY'
+          import json
+          out, vistos = [], set()
+          for f, n, pre in (("el.json", 12, "E"), ("tg.json", 6, "T")):
+              k = 0
+              for c in json.load(open(f))["hashes"]:
+                  if c["hash"] in vistos: continue
+                  vistos.add(c["hash"]); out.append(f'{c["hash"]} {pre} {c["title"]}'); k += 1
+                  if k == n: break
+          open("ids.txt", "w").write("\n".join(out) + "\n")
+          PY
+          cat ids.txt
+      - name: Comparar (60 s por id, los dos motores a la vez)
+        run: |
+          probar() {
+            curl -s -o "$2" --max-time 60 -w "%{size_download} %{time_starttransfer} %{http_code}" "$1" || true
+          }
+          printf "%-8s %-3s | %-24s | %-24s | %s\n" id src "OFICIAL bytes ttfb http" "OUTPACE bytes ttfb http" titulo
+          while read h src titulo; do
+            probar "http://127.0.0.1:6878/ace/getstream?id=$h" a.ts > a.txt &
+            probar "http://127.0.0.1:6879/ace/getstream?id=$h" b.ts > b.txt &
+            wait
+            printf "%-8s %-3s | %-24s | %-24s | %s\n" "${h:0:8}" "$src" "$(cat a.txt)" "$(cat b.txt)" "$titulo"
+            if [ -s b.ts ]; then echo "    outpace inicio: $(head -c 4 b.ts | od -An -tx1)"; fi
+            sleep 2
+          done < ids.txt
+      - name: Logs
+        if: always()
+        run: |
+          echo "== outpace"; docker logs --tail 80 outpace 2>&1
+          echo "== oficial"; docker logs --tail 20 ace 2>&1
