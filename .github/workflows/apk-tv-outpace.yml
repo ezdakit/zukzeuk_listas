@@ -1,0 +1,163 @@
+# APK de PRUEBA "Kirol Outpace": la APK de la tele con el motor Outpace dentro
+# (motor de Ace Stream de código abierto, compilado aquí desde su código fuente).
+# Se instala aparte de la normal. La publica en la release "tv-apk-outpace":
+# https://github.com/ezdakit/zukzeuk_listas/releases/download/tv-apk-outpace/Kirol-Outpace-TV.apk
+name: APK TV con Outpace (prueba)
+
+on:
+  push:
+    branches: [claude/project-thread-0ct2nt]
+    paths:
+      - "android/**"
+      - ".github/workflows/apk-tv-outpace.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-tv-outpace
+  cancel-in-progress: true
+
+env:
+  OUTPACE_REF: v1.5.1
+
+jobs:
+  motor:
+    name: Motor ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: aarch64-linux-android, abi: arm64-v8a }
+          - { target: armv7-linux-androideabi, abi: armeabi-v7a }
+          - { target: x86_64-linux-android, abi: x86_64 }
+    steps:
+      - name: Código de Outpace
+        uses: actions/checkout@v4
+        with:
+          repository: outpace-stream/outpace-engine
+          ref: ${{ env.OUTPACE_REF }}
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: outpace-${{ env.OUTPACE_REF }}-${{ matrix.target }}
+      - name: Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          target: ${{ matrix.target }}
+          cache: false
+          rustflags: ""
+      - name: Herramientas de Android
+        uses: taiki-e/setup-cross-toolchain-action@v1
+        with:
+          target: ${{ matrix.target }}
+      - name: Compilar
+        run: |
+          cargo build --locked --release -p ace-engine --bin outpace --target "${{ matrix.target }}"
+          mkdir -p libs/${{ matrix.abi }}
+          cp target/${{ matrix.target }}/release/outpace libs/${{ matrix.abi }}/liboutpace.so
+          file libs/${{ matrix.abi }}/liboutpace.so; ls -l libs/${{ matrix.abi }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motor-${{ matrix.abi }}
+          path: libs
+
+  apk:
+    needs: motor
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: motor-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/jniLibs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Firma
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_CLAVE: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          almacen="$RUNNER_TEMP/firma.jks"
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_CLAVE" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$almacen"; clave="$KEYSTORE_CLAVE"
+          else
+            clave="$(openssl rand -hex 16)"
+            keytool -genkeypair -keystore "$almacen" -storepass "$clave" -keypass "$clave" \
+              -alias kiroltv -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=KirolEmanaldiak TV" -noprompt
+          fi
+          echo "::add-mask::$clave"
+          { echo "FIRMA_ALMACEN=$almacen"; echo "FIRMA_CLAVE=$clave"; echo "FIRMA_ALIAS=kiroltv"; } >> "$GITHUB_ENV"
+      - name: Compilar
+        env:
+          MOTOR_PROPIO: "1"
+          OUTPACE_LIBS: ${{ runner.temp }}/jniLibs
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          find "$OUTPACE_LIBS" -type f -exec ls -l {} \;
+          gradle -p android --no-daemon assembleRelease
+          cp android/app/build/outputs/apk/release/app-release.apk Kirol-Outpace-TV.apk
+          unzip -l Kirol-Outpace-TV.apk | grep -E 'lib/|Total' ; ls -l Kirol-Outpace-TV.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kirol-Outpace-TV
+          path: Kirol-Outpace-TV.apk
+      - name: Publicar en la release tv-apk-outpace
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view tv-apk-outpace >/dev/null 2>&1; then
+            gh release create tv-apk-outpace --target "$GITHUB_SHA" --prerelease \
+              --title "Kirol Outpace (PRUEBA): APK TV con motor Outpace dentro" \
+              --notes "APK de prueba. Lleva dentro el motor Outpace (código abierto, compilado desde outpace-stream/outpace-engine ${OUTPACE_REF}); no necesita AceServe. Se instala aparte de la APK normal."
+          fi
+          gh release upload tv-apk-outpace Kirol-Outpace-TV.apk --clobber
+
+  prueba:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kirol-Outpace-TV
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Ids para probar
+        run: |
+          curl -sL https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main/elcano.json \
+            | python3 -c "import json,sys; h=[];[h.append(c['hash']) for c in json.load(sys.stdin)['hashes'] if c['hash'] not in h]; print(' '.join(h[:6]))" > ids.txt
+          cat ids.txt
+      - name: Emulador (Android 11 x86_64)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r Kirol-Outpace-TV.apk
+            adb shell monkey -p io.github.ezdakit.kiroltv.outpace -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb shell pidof liboutpace.so || adb shell ps -A | grep -i outpace || true
+            adb forward tcp:6879 tcp:6879
+            curl -s -m 10 -i http://127.0.0.1:6879/streams | head -12 || true
+            for h in $(cat ids.txt); do echo "== $h $(date +%T)"; r=$(curl -s -m 30 "http://127.0.0.1:6879/ace/getstream?id=$h&format=json"); echo "$r" | head -c 600; echo; st=$(echo "$r" | python3 -c "import json,sys; print((json.load(sys.stdin).get('response') or {}).get('stat_url',''))" 2>/dev/null | sed 's#http://[^/]*#http://127.0.0.1:6879#'); [ -n "$st" ] && for i in 1 2 3 4 5 6 7 8 9 10; do sleep 3; s=$(curl -s -m 10 "$st"); echo "$s" | python3 -c "import json,sys; r=json.load(sys.stdin).get('response') or {}; import time; print('  ', time.strftime('%T'), r.get('status'), 'peers', r.get('peers'), 'KB/s', r.get('speed_down'), 'bajado', r.get('downloaded'))" 2>/dev/null; echo "$s" | grep -q '"downloaded":[1-9]' && break; done; done; true
+            adb logcat -d | grep -i -E "outpace|kiroltv" | tail -60 || true

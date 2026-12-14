@@ -43,8 +43,7 @@ import java.util.ArrayList;
  */
 public class Reproductor extends Activity {
 
-    private static final String MOTOR = "http://127.0.0.1:6878";
-    private static final long SIN_IMAGEN_MS = 15_000;   // de abrir la opción a ver imagen
+    private static final long SIN_IMAGEN_MS_EXTERNO = 15_000;   // de abrir la opción a ver imagen
     private static final long PARADO_MS = 20_000;       // cargando tras haber tenido imagen
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -188,7 +187,7 @@ public class Reproductor extends Activity {
                     // sesión anterior y empiece una nueva desde el directo.
                     if (esperar) Thread.sleep(1500);
                     if (mia != sesion) return;
-                    JSONObject r = new JSONObject(Motor.get(MOTOR + "/ace/getstream?id=" + id
+                    JSONObject r = new JSONObject(Motor.get(Ajustes.urlMotor() + "/ace/getstream?id=" + id
                             + "&format=json&pid=kirolrep" + mia, 30_000));
                     if (mia != sesion) {
                         pararComando(r.optJSONObject("response") != null ? r.optJSONObject("response").optString("command_url", null) : null);
@@ -356,7 +355,7 @@ public class Reproductor extends Activity {
                 boolean viendo = player != null && player.getPlaybackState() == Player.STATE_READY;
                 long espera = System.currentTimeMillis() - desde;
                 if (!viendo) {
-                    long limite = huboImagen ? PARADO_MS : SIN_IMAGEN_MS;
+                    long limite = huboImagen ? PARADO_MS : (Ajustes.motorInterno() ? 30_000 : SIN_IMAGEN_MS_EXTERNO);
                     if (espera > limite) fallar(huboImagen ? "parado " + limite / 1000 + " s sin imagen"
                             : "sin imagen en " + limite / 1000 + " s");
                     else if (!huboImagen && fase.length() > 0)
@@ -538,6 +537,14 @@ public class Reproductor extends Activity {
             return true;
         }
         return super.onKeyUp(codigo, ev);
+    }
+
+    /** Con los detalles abiertos, Atrás solo los quita (no cierra el reproductor). */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (panelVisible) { panelVisible = false; pintar(); return; }
+        super.onBackPressed();
     }
 
     /** La opción con más peers (sin contar la actual ni las que han fallado). */

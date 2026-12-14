@@ -25,10 +25,10 @@ public class Motor {
 
     interface Aviso { void resultado(String json); }
 
-    private static final String MOTOR = "http://127.0.0.1:6878";
-    private static final long ESPERA_MS = 8000;        // un id bueno responde en 1-3 s
+    // Con AceServe un id bueno responde en 1-3 s; Outpace (motor interno) tarda más en frío.
+    private static long esperaCorta() { return Ajustes.motorInterno() ? 45000 : 8000; }
     private static final long CONTAR_PEERS_MS = 5000;  // tras ir bien, para contar peers
-    private static final long ESPERA_LARGA_MS = 20000; // segunda prueba de un id que falló
+    private static long esperaLarga() { return Ajustes.motorInterno() ? 60000 : 20000; } // segunda prueba de un id que falló
 
     private final Aviso aviso;
     private final ExecutorService hilos = Executors.newFixedThreadPool(3);
@@ -55,10 +55,10 @@ public class Motor {
     }
 
     @JavascriptInterface
-    public void comprobar(String id) { lanzar(id, ESPERA_MS); }
+    public void comprobar(String id) { lanzar(id, esperaCorta()); }
 
     @JavascriptInterface
-    public void comprobarLargo(String id) { lanzar(id, ESPERA_LARGA_MS); }
+    public void comprobarLargo(String id) { lanzar(id, esperaLarga()); }
 
     private void lanzar(final String id, final long espera) {
         if (id == null || !id.matches("[0-9a-f]{40}")) return;
@@ -75,7 +75,7 @@ public class Motor {
     public boolean motorVivo() {
         java.net.Socket s = new java.net.Socket();
         try {
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", 6878), 1500);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", Ajustes.puerto()), 1500);
             return true;
         } catch (Exception e) {
             return false;
@@ -114,6 +114,26 @@ public class Motor {
     }
 
     static void abrirAppMotor(android.app.Activity a) {
+        // Botón "Motor": con el motor interno no hay app que abrir.
+        if (Ajustes.motorInterno()) return;
+        abrirAppExterna(a);
+    }
+
+    /** ¿Tiene esta APK pantalla de ajustes? (la web enseña entonces el botón de la llave) */
+    @JavascriptInterface
+    public boolean tieneAjustes() { return BuildConfig.MOTOR_PROPIO; }
+
+    /** Botón de la llave inglesa: abre la pantalla de ajustes. */
+    @JavascriptInterface
+    public void abrirAjustes() {
+        final android.app.Activity a = actividad;
+        if (a == null || !BuildConfig.MOTOR_PROPIO) return;
+        a.runOnUiThread(new Runnable() {
+            @Override public void run() { a.startActivity(new android.content.Intent(a, Ajustes.class)); }
+        });
+    }
+
+    static void abrirAppExterna(android.app.Activity a) {
         android.content.pm.PackageManager pm = a.getPackageManager();
         android.content.Intent ver = new android.content.Intent(android.content.Intent.ACTION_VIEW,
                 android.net.Uri.parse("acestream://0000000000000000000000000000000000000000"));
@@ -140,6 +160,25 @@ public class Motor {
         }
     }
 
+    /** APK con motor propio: en vez de abrir AceServe, enseña el final del registro del motor. */
+    static void verLogMotor(android.app.Activity a) {
+        String error = MotorPropio.ultimoError;
+        String texto = (error != null ? "ERROR: " + error + "\n\n" : "") + MotorPropio.finalDelLog(a, 6000);
+        android.widget.TextView t = new android.widget.TextView(a);
+        t.setText(texto);
+        t.setTextSize(11);
+        t.setTypeface(android.graphics.Typeface.MONOSPACE);
+        t.setPadding(24, 24, 24, 24);
+        android.widget.ScrollView sv = new android.widget.ScrollView(a);
+        sv.addView(t);
+        sv.post(new Runnable() { @Override public void run() { sv.fullScroll(android.view.View.FOCUS_DOWN); } });
+        new android.app.AlertDialog.Builder(a)
+                .setTitle("Motor Outpace (puerto " + Ajustes.PUERTO_INTERNO + ")")
+                .setView(sv)
+                .setPositiveButton("Cerrar", null)
+                .show();
+    }
+
     @JavascriptInterface
     public void cancelar() { generacion.incrementAndGet(); }
 
@@ -149,17 +188,18 @@ public class Motor {
     }
 
     private String probar(String id, int gen, long espera) {
-        String estado = "mal", cmd = null, detalle = null;
+        String estado = "mal", cmd = null, detalle = null, statUrl = null;
         int peers = 0, vel = 0;
         long t0 = System.currentTimeMillis();
         try {
             while (esperarReproductor && ocupado && gen == generacion.get()) Thread.sleep(1000);
             t0 = System.currentTimeMillis();
             if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0, null); }
-            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));
+            JSONObject r = new JSONObject(get(Ajustes.urlMotor() + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));
             if (!r.isNull("error")) return json(id, "mal", 0, 0, String.valueOf(r.opt("error")));
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");
+            statUrl = stat;
             cmd = resp.optString("command_url", null);
             // En cuanto va, se siguen mirando los peers unos segundos más: al principio
             // casi siempre hay solo 1 y el número no diría nada.
@@ -170,6 +210,8 @@ public class Motor {
                 if (s != null) {
                     peers = Math.max(peers, s.optInt("peers"));
                     vel = Math.max(vel, s.optInt("speed_down"));
+                    // Outpace puede dar peers 0 mientras ya descarga: cuenta lo descargado.
+                    if (s.optLong("downloaded") > 0) { peers = Math.max(peers, 1); vel = Math.max(vel, 1); }
                     if (peers > 0 && vel > 0 && okDesde == 0) { estado = "ok"; okDesde = System.currentTimeMillis(); }
                 }
                 if (okDesde > 0 && System.currentTimeMillis() - okDesde >= CONTAR_PEERS_MS) break;
@@ -183,7 +225,11 @@ public class Motor {
             estado = "error";
             detalle = e.getClass().getSimpleName() + ": " + e.getMessage();
         } finally {
-            if (cmd != null) {
+            // Con motor propio, la mejor opción que acaba de ir se deja abierta un rato
+            // para que, si se elige, el vídeo salga al momento.
+            boolean caliente = cmd != null && "ok".equals(estado) && statUrl != null
+                    && MotorPropio.dejarCaliente(id, peers, cmd, statUrl);
+            if (cmd != null && !caliente) {
                 try { get(cmd + "?method=stop", 3000); } catch (Exception ignorado) { }
             }
         }

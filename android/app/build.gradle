@@ -6,6 +6,10 @@ plugins {
 // se cambia esa página y no hace falta reinstalar el APK.
 def urlApp = System.getenv("URL_APP") ?: "https://ezdakit.github.io/zukzeuk_listas/tv/"
 def almacen = System.getenv("FIRMA_ALMACEN")
+// APK de prueba con motor propio (Outpace): MOTOR_PROPIO=1 y OUTPACE_LIBS con la
+// carpeta jniLibs (ABI/liboutpace.so). Se instala aparte de la normal (otro id y
+// nombre) y su motor escucha en el 6879 para no chocar con AceServe.
+def motorPropio = System.getenv("MOTOR_PROPIO") == "1"
 
 android {
     namespace "io.github.ezdakit.kiroltv"
@@ -18,6 +22,13 @@ android {
         versionCode((System.getenv("VERSION_CODE") ?: "1") as int)
         versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
         buildConfigField "String", "URL_APP", "\"" + urlApp + "\""
+        buildConfigField "boolean", "MOTOR_PROPIO", motorPropio ? "true" : "false"
+        buildConfigField "int", "MOTOR_PUERTO", motorPropio ? "6879" : "6878"
+        manifestPlaceholders = [etiqueta: motorPropio ? "Kirol Outpace" : "@string/app_name"]
+        if (motorPropio) {
+            applicationIdSuffix ".outpace"
+            ndk { abiFilters "arm64-v8a", "armeabi-v7a", "x86_64" }
+        }
     }
     buildFeatures { buildConfig true }
 
@@ -42,6 +53,12 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
     lint { abortOnError false; checkReleaseBuilds false }
+
+    if (motorPropio) {
+        sourceSets { main { jniLibs.srcDirs += [System.getenv("OUTPACE_LIBS")] } }
+        // El motor tiene que quedar extraído en nativeLibraryDir para poder ejecutarlo.
+        packaging { jniLibs { useLegacyPackaging true } }
+    }
 }
 
 dependencies {
