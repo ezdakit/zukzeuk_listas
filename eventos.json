@@ -1,20 +1,8 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "QmR8TDCtmMod8wfWncme4htQfnVWDZxn8DizEKreKJ4cai",
-  "generado_utc": "2026-12-14T10:35:08+00:00",
+  "elcano_cid": "QmQm4q9KjTijZh6wbpvUUE9bfcKnkDM3yrCb4NkabdPdYn",
+  "generado_utc": "2026-12-14T15:35:56+00:00",
   "agenda": [
-    {
-      "fecha": "14/12/2026",
-      "hora": "12:00",
-      "competicion": "Premier League Ucrania",
-      "partido": "FC Obolón-Brovar vs FC Epitsentr",
-      "canales": [
-        "OneFootball PPV"
-      ],
-      "local": "FC Obolón-Brovar",
-      "visitante": "FC Epitsentr",
-      "canales_equivalencia": []
-    },
     {
       "fecha": "14/12/2026",
       "hora": "15:00",
@@ -154,6 +142,7 @@
       "partido": "Juventus vs Monza",
       "canales": [
         "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)",
         "LaLiga TV M3"
       ],
       "local": "Juventus",
@@ -204,6 +193,18 @@
       ],
       "local": "Benfica",
       "visitante": "SC Braga",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "15/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Tiburones de la Guaira vs Navegantes del Magallanes",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Tiburones de la Guaira",
+      "visitante": "Navegantes del Magallanes",
       "canales_equivalencia": []
     },
     {
@@ -492,11 +493,14 @@
       "competicion": "EHF Europeo Femenino Main Round",
       "partido": "Rumanía vs España",
       "canales": [
+        "Teledeporte",
         "RTVE Play"
       ],
       "local": "Rumanía",
       "visitante": "España",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "15/12/2026",
@@ -595,6 +599,33 @@
     {
       "fecha": "15/12/2026",
       "hora": "19:00",
+      "competicion": "Liga Prime Torneo Apertura",
+      "partido": "Barça FS vs Jaén FS",
+      "canales": [
+        "DAZN (Ver en directo)",
+        "Esport3 (Cataluña)"
+      ],
+      "local": "Barça FS",
+      "visitante": "Jaén FS",
+      "canales_equivalencia": [
+        "Esport3 (Cataluña)"
+      ]
+    },
+    {
+      "fecha": "15/12/2026",
+      "hora": "19:00",
+      "competicion": "Amistoso Femenino",
+      "partido": "España vs Portugal",
+      "canales": [
+        "RTVE Play"
+      ],
+      "local": "España",
+      "visitante": "Portugal",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "15/12/2026",
+      "hora": "19:00",
       "competicion": "Copa de España 1/4 de Final",
       "partido": "Sant Antoni Ibiza vs HLA Alicante",
       "canales": [
@@ -650,6 +681,30 @@
     {
       "fecha": "15/12/2026",
       "hora": "20:00",
+      "competicion": "Copa del Rey 2ª Ronda",
+      "partido": "UD Ibiza HC vs BM Villa de Aranda",
+      "canales": [
+        "HC Eivissa YouTube"
+      ],
+      "local": "UD Ibiza HC",
+      "visitante": "BM Villa de Aranda",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "15/12/2026",
+      "hora": "20:00",
+      "competicion": "Copa del Rey",
+      "partido": "Pinseque AD vs Burela FS",
+      "canales": [
+        "Aragón Play"
+      ],
+      "local": "Pinseque AD",
+      "visitante": "Burela FS",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "15/12/2026",
+      "hora": "20:00",
       "competicion": "Basketball Champions League Liga Regular",
       "partido": "Strasbourg Basket vs Galatasaray Istanbul",
       "canales": [
@@ -665,11 +720,15 @@
       "competicion": "Basketball Champions League Liga Regular",
       "partido": "Reggio Emilia vs Unicaja Málaga",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "Teledeporte",
+        "RTVE Play"
       ],
       "local": "Reggio Emilia",
       "visitante": "Unicaja Málaga",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte"
+      ]
     },
     {
       "fecha": "15/12/2026",
@@ -712,13 +771,14 @@
     {
       "fecha": "15/12/2026",
       "hora": "20:30",
-      "competicion": "Liga Prime Torneo Apertura",
-      "partido": "Barça FS vs Jaén FS",
+      "competicion": "Copa del Rey 2ª Ronda",
+      "partido": "BM Zaragoza vs Balonmano Proin Sevilla",
       "canales": [
-        "DAZN (Ver en directo)"
+        "ZARAGOZA BALONMANO YouTube",
+        "Aragón Play"
       ],
-      "local": "Barça FS",
-      "visitante": "Jaén FS",
+      "local": "BM Zaragoza",
+      "visitante": "Balonmano Proin Sevilla",
       "canales_equivalencia": []
     },
     {
@@ -756,12 +816,14 @@
       "competicion": "Eurocup Liga Regular",
       "partido": "Kids&Us Manresa vs Bahçeşehir Koleji",
       "canales": [
-        "M+ Baloncesto 2 (M67)"
+        "M+ Baloncesto 2 (M67)",
+        "Esport3 (Cataluña)"
       ],
       "local": "Kids&Us Manresa",
       "visitante": "Bahçeşehir Koleji",
       "canales_equivalencia": [
-        "M+ Baloncesto 2 (M67)"
+        "M+ Baloncesto 2 (M67)",
+        "Esport3 (Cataluña)"
       ]
     },
     {
@@ -892,6 +954,42 @@
       ],
       "local": "Talleres Córdoba Reserva",
       "visitante": "Racing Avellaneda Reserva",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Águilas del Zulia vs Tigres de Aragua",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Águilas del Zulia",
+      "visitante": "Tigres de Aragua",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Caribes de Anzoátegui vs Cardenales de Lara",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Caribes de Anzoátegui",
+      "visitante": "Cardenales de Lara",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Leones del Caracas vs Navegantes del Magallanes",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Leones del Caracas",
+      "visitante": "Navegantes del Magallanes",
       "canales_equivalencia": []
     },
     {
@@ -1131,11 +1229,36 @@
     },
     {
       "fecha": "16/12/2026",
+      "hora": "15:30",
+      "competicion": "División Honor Juvenil",
+      "partido": "Racing Zaragoza vs UD Montecarlo",
+      "canales": [
+        "Aragón Play"
+      ],
+      "local": "Racing Zaragoza",
+      "visitante": "UD Montecarlo",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
+      "hora": "16:30",
+      "competicion": "División Honor Juvenil",
+      "partido": "Real Zaragoza Academy vs CD Oberena Academy",
+      "canales": [
+        "Aragón Play"
+      ],
+      "local": "Real Zaragoza Academy",
+      "visitante": "CD Oberena Academy",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
       "hora": "17:00",
       "competicion": "FIFA Copa Intercontinental Final",
       "partido": "PSG vs Mamelodi Sundowns",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
       ],
       "local": "PSG",
       "visitante": "Mamelodi Sundowns",
@@ -1205,6 +1328,18 @@
     },
     {
       "fecha": "16/12/2026",
+      "hora": "18:00",
+      "competicion": "División Honor Juvenil",
+      "partido": "At. Monzón Academy vs Girona Academy",
+      "canales": [
+        "Aragón Play"
+      ],
+      "local": "At. Monzón Academy",
+      "visitante": "Girona Academy",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
       "hora": "18:30",
       "competicion": "Saudi Pro League",
       "partido": "Al-Fayha FC vs Al Nassr",
@@ -1230,6 +1365,30 @@
       ],
       "local": "GVVV",
       "visitante": "Feyenoord",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
+      "hora": "19:00",
+      "competicion": "Copa del Rey",
+      "partido": "Full Energía Zaragoza vs FS Móstoles",
+      "canales": [
+        "Aragón Play"
+      ],
+      "local": "Full Energía Zaragoza",
+      "visitante": "FS Móstoles",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "16/12/2026",
+      "hora": "19:00",
+      "competicion": "Amistoso Femenino",
+      "partido": "España vs Portugal",
+      "canales": [
+        "RTVE Play"
+      ],
+      "local": "España",
+      "visitante": "Portugal",
       "canales_equivalencia": []
     },
     {
@@ -1325,14 +1484,11 @@
       "partido": "Casademont Zaragoza vs Crvena Zvezda MTS Belgrade",
       "canales": [
         "Aragón Play",
-        "M+ Vamos 3 (53)",
         "Aragón TV"
       ],
       "local": "Casademont Zaragoza",
       "visitante": "Crvena Zvezda MTS Belgrade",
-      "canales_equivalencia": [
-        "M+ Vamos 3 (53)"
-      ]
+      "canales_equivalencia": []
     },
     {
       "fecha": "16/12/2026",
@@ -1340,11 +1496,17 @@
       "competicion": "Basketball Champions League Liga Regular",
       "partido": "Telekom Baskets Bonn vs Joventut Badalona",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "Teledeporte",
+        "RTVE Play",
+        "Esport3 (Cataluña)"
       ],
       "local": "Telekom Baskets Bonn",
       "visitante": "Joventut Badalona",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Teledeporte",
+        "Esport3 (Cataluña)"
+      ]
     },
     {
       "fecha": "16/12/2026",
@@ -1352,7 +1514,7 @@
       "competicion": "FIBA Europe Cup Liga Regular",
       "partido": "Basquet Girona vs Szolnoki Olaj",
       "canales": [
-        "Canal por confirmar"
+        "Esport3 Web"
       ],
       "local": "Basquet Girona",
       "visitante": "Szolnoki Olaj",
