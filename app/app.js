@@ -589,7 +589,21 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
 }));
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
-// Botón discreto (solo en la APK de la tele): abre AceServe para parar y arrancar el motor.
+// Botón de la llave inglesa (solo en la APK que tiene pantalla de ajustes).
+if (TV && window.KirolMotor && typeof window.KirolMotor.tieneAjustes === "function") {
+  let tiene = false;
+  try { tiene = window.KirolMotor.tieneAjustes(); } catch (e) { /* nada */ }
+  if (tiene) {
+    const b = $("#ajustes");
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      motorTocado = true; // al volver de ajustes (pudo cambiar el motor) se prueba todo de nuevo
+      try { window.KirolMotor.abrirAjustes(); } catch (e) { /* nada */ }
+    });
+  }
+}
+// Botón "Motor" (solo en la APK de la tele): dice si el motor está encendido y, si es
+// uno externo (AceServe), abre su app para pararlo y arrancarlo.
 // Al volver a la app, las pruebas empiezan de nuevo (ver Calidad.reiniciar).
 let motorTocado = false;
 let motorVivoAntes = null;
@@ -637,13 +651,13 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.vpnEstado === "function"
   setInterval(pintarBotonVpn, 3 * 1000);
   pintarBotonVpn();
 }
-// El botón dice si el motor contesta: verde "AceServe OK" o naranja "AceServe KO".
+// El botón dice si el motor contesta: verde "Motor ON" o naranja "Motor OFF".
 // Cuando vuelve a contestar tras estar caído, las pruebas empiezan de nuevo.
 function pintarBotonMotor(vivo) {
   const b = $("#abrir-motor");
   if (!b || b.hidden) return;
   // "OK"/"KO" en una segunda línea para que el botón no sea más ancho.
-  b.replaceChildren("AceServe", el("br"), vivo ? "OK" : "KO");
+  b.replaceChildren("Motor", el("br"), vivo ? "ON" : "OFF");
   b.classList.toggle("ok", vivo);
   b.classList.toggle("ko", !vivo);
   const volvio = motorVivoAntes === false && vivo;

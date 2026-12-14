@@ -539,6 +539,14 @@ public class Reproductor extends Activity {
         return super.onKeyUp(codigo, ev);
     }
 
+    /** Con los detalles abiertos, Atrás solo los quita (no cierra el reproductor). */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (panelVisible) { panelVisible = false; pintar(); return; }
+        super.onBackPressed();
+    }
+
     /** La opción con más peers (sin contar la actual ni las que han fallado). */
     private void irALaMejor() {
         int mejor = -1;

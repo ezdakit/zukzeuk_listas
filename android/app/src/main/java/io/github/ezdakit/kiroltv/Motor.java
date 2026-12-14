@@ -114,9 +114,23 @@ public class Motor {
     }
 
     static void abrirAppMotor(android.app.Activity a) {
-        // APK con motor propio: el botón abre la pantalla de ajustes.
-        if (BuildConfig.MOTOR_PROPIO) { a.startActivity(new android.content.Intent(a, Ajustes.class)); return; }
+        // Botón "Motor": con el motor interno no hay app que abrir.
+        if (Ajustes.motorInterno()) return;
         abrirAppExterna(a);
+    }
+
+    /** ¿Tiene esta APK pantalla de ajustes? (la web enseña entonces el botón de la llave) */
+    @JavascriptInterface
+    public boolean tieneAjustes() { return BuildConfig.MOTOR_PROPIO; }
+
+    /** Botón de la llave inglesa: abre la pantalla de ajustes. */
+    @JavascriptInterface
+    public void abrirAjustes() {
+        final android.app.Activity a = actividad;
+        if (a == null || !BuildConfig.MOTOR_PROPIO) return;
+        a.runOnUiThread(new Runnable() {
+            @Override public void run() { a.startActivity(new android.content.Intent(a, Ajustes.class)); }
+        });
     }
 
     static void abrirAppExterna(android.app.Activity a) {

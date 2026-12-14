@@ -27,7 +27,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 #buscar:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
 #buscar { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linea);
   background: var(--tarjeta); color: var(--texto); font: inherit; }
-#recargar { width: 44px; border-radius: 10px; background: var(--tarjeta); display: grid; place-items: center; }
+#recargar, #ajustes { width: 44px; border-radius: 10px; background: var(--tarjeta); display: grid; place-items: center; }
 .ico-btn { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #abrir-motor { padding: 0 10px; border-radius: 10px; background: transparent; color: var(--suave); font-size: 12px; font-weight: 600; }
 #abrir-motor { line-height: 1.15; }
@@ -120,7 +120,7 @@ html.tv { font-size: 1.9vw; }
   bottom: -.45rem; height: .22rem; border-radius: .11rem; background: var(--acento); }
 .tv .barra { margin: 0; }
 .tv #buscar { display: none; }
-.tv #recargar { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
+.tv #recargar, .tv #ajustes { width: 2.6rem; height: 2.6rem; border-radius: .6rem; }
 .tv #abrir-motor, .tv #vpn { height: 2.6rem; padding: 0 .6rem; border-radius: .6rem; font-size: .7rem; }
 .tv .ico-btn { width: 1.2rem; height: 1.2rem; }
 /* La columna de la derecha (hora y motor) no se estrecha: cede el hueco de las pestañas. */
@@ -152,7 +152,7 @@ html.tv { font-size: 1.9vw; }
 .tv .fila:focus .det, .tv .fila:focus .num, .tv .fila:focus.pasado .hora,
 .tv .fila:focus.pasado .titulo { color: #444; }
 .tv .fila:focus .etq.pronto { color: var(--acento); }
-.tv .tabs button:focus, .tv #recargar:focus, .tv #abrir-motor:focus, .tv #vpn:focus, .tv .volver:focus, .tv .cerrar:focus {
+.tv .tabs button:focus, .tv #recargar:focus, .tv #ajustes:focus, .tv #abrir-motor:focus, .tv #vpn:focus, .tv .volver:focus, .tv .cerrar:focus {
   background: var(--acento); color: var(--texto); box-shadow: 0 0 0 .15rem var(--texto); }
 
 /* Opciones de un partido o canal: ventana en el centro */
