@@ -87,12 +87,11 @@ function leerM3U(texto) {
   return out;
 }
 
-// "18:00 - Equipo A vs Equipo B (DAZN 1) (FHD) (044)"; los ids de Telegram acaban en "(T-044)"
-// y los de Icastresana en "(I-044)"
+// "18:00 - Equipo A vs Equipo B (DAZN 1) (FHD) (044)"; los ids de Icastresana acaban en "(I-044)"
 function leerNombreEvento(nombre) {
   let resto = nombre, calidad = "", fuente = "E";
   let p = ultimoParentesis(resto);
-  if (p && /^([TI]-)?[0-9a-f]{3}$/i.test(p[1])) { fuente = /^[TI]-/i.test(p[1]) ? p[1][0].toUpperCase() : "E"; resto = p[0]; p = ultimoParentesis(resto); }
+  if (p && /^(I-)?[0-9a-f]{3}$/i.test(p[1])) { fuente = /^I-/i.test(p[1]) ? "I" : "E"; resto = p[0]; p = ultimoParentesis(resto); }
   if (p && p[1] in RANGO_CALIDAD) { calidad = p[1]; resto = p[0]; p = ultimoParentesis(resto); }
   let canal = "";
   if (p) { canal = p[1]; resto = p[0]; }
@@ -123,7 +122,7 @@ function numerarOpciones(lista) {
     a.orden - b.orden);
   const cuenta = {};
   for (const o of unicas) o.numero = cuenta[o.canal] = (cuenta[o.canal] || 0) + 1;
-  // Código fijo de cada opción: E1, E2… (Elcano), T1, T2… (Telegram) e I1, I2… (Icastresana) por canal, en el
+  // Código fijo de cada opción: E1, E2… (Elcano) e I1, I2… (Icastresana) por canal, en el
   // orden del M3U. No cambia aunque las opciones se reordenen por disponibilidad.
   const porFuente = {};
   for (const o of [...unicas].sort((a, b) => a.orden - b.orden)) {
@@ -166,7 +165,7 @@ function construirCanales(entradas) {
     // El tvg-id es el nombre normalizado; se le quita la calidad que a veces lleva ("DAZN 1 HD").
     const nombre = (e.attrs["tvg-id"] || e.nombre).trim().replace(/\s+(UHD|FHD|HD|SD|4K)$/i, "");
     if (!mapa.has(nombre)) mapa.set(nombre, { nombre, grupo: e.attrs["group-title"] || "", opciones: [] });
-    mapa.get(nombre).opciones.push({ id, canal: nombre, calidad: calidadCanal(e.nombre), fuente: (/\(([ETI])-[0-9a-f]{3}\)\s*$/i.exec(e.nombre) || [0, "E"])[1].toUpperCase() });
+    mapa.get(nombre).opciones.push({ id, canal: nombre, calidad: calidadCanal(e.nombre), fuente: (/\(([EI])-[0-9a-f]{3}\)\s*$/i.exec(e.nombre) || [0, "E"])[1].toUpperCase() });
   }
   const canales = [...mapa.values()];
   for (const c of canales) {
@@ -505,7 +504,7 @@ function etiquetaDisp(opciones) {
 
 // Pinta las opciones de la hoja. Con el motor de la tele, las que funcionan van arriba
 // (más peers primero), luego las que aún se están probando y abajo las que no arrancan.
-// Cada opción lleva su código fijo (E1, T1…), que no depende del orden.
+// Cada opción lleva su código fijo (E1, I1…), que no depende del orden.
 function marcarDefectuoso(id) {
   const ahora = Defectuosos.cambiar(id);
   avisar(ahora ? "Marcado como KO durante 2 horas" : "Quitada la marca de KO");
