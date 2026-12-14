@@ -9,7 +9,8 @@ Se regeneran solas con GitHub Actions y se publican en la raíz del repositorio.
 |---|---|
 | `ezdakit.m3u` | Todos los canales de Elcano |
 | `ezdakit_eventos.m3u` | Eventos de la agenda con sus streams, agrupados por fecha y competición |
-| `elcano.json` | Copia de `hashes.json` de Elcano |
+| `elcano.json` | Copia de `hashes.json` de Elcano (combinada con la anterior si llega incompleta) |
+| `hashes.json` | `hashes.json` de Elcano exactamente como se descargó en la última ejecución (sin combinar) |
 | `eventos.json` | Agenda parseada de futbolenlatv.es, con los canales que tienen equivalencia |
 | `equivalencias_canales.json` | Copia del JSON de equivalencias de canales (se usa si las fuentes remotas fallan) |
 | `scraper.log` | Resumen de cada ejecución, la más reciente arriba (últimos 7 días) |

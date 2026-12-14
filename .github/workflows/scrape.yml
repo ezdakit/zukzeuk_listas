@@ -136,7 +136,7 @@ jobs:
           mkdir -p debug
           if [ -f "$RUNNER_TEMP/ipfs.log" ]; then cp "$RUNNER_TEMP/ipfs.log" debug/ipfs.log; else echo "(no hay log de IPFS)"; fi
           echo "Ficheros generados:"
-          ls -la elcano.json telegram.json icastresana.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log 2>&1 || true
+          ls -la elcano.json hashes.json telegram.json icastresana.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log 2>&1 || true
 
       - name: Subir ficheros a la raíz del repositorio
         if: always()
@@ -145,7 +145,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in elcano.json telegram.json icastresana.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log; do
+          for f in elcano.json hashes.json telegram.json icastresana.json ezdakit.m3u eventos.json ezdakit_eventos.m3u equivalencias_canales.json scraper.log; do
             if [ -f "$f" ]; then
               git add -- "$f"
               log "preparado: $f"
