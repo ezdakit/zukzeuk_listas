@@ -25,7 +25,7 @@ public class Motor {
 
     interface Aviso { void resultado(String json); }
 
-    private static final String MOTOR = "http://127.0.0.1:6878";
+    private static final String MOTOR = "http://127.0.0.1:" + BuildConfig.MOTOR_PUERTO;
     private static final long ESPERA_MS = 8000;        // un id bueno responde en 1-3 s
     private static final long CONTAR_PEERS_MS = 5000;  // tras ir bien, para contar peers
     private static final long ESPERA_LARGA_MS = 20000; // segunda prueba de un id que falló
@@ -75,7 +75,7 @@ public class Motor {
     public boolean motorVivo() {
         java.net.Socket s = new java.net.Socket();
         try {
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", 6878), 1500);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", BuildConfig.MOTOR_PUERTO), 1500);
             return true;
         } catch (Exception e) {
             return false;
@@ -114,6 +114,7 @@ public class Motor {
     }
 
     static void abrirAppMotor(android.app.Activity a) {
+        if (MotorPropio.activo()) { verLogMotor(a); return; }
         android.content.pm.PackageManager pm = a.getPackageManager();
         android.content.Intent ver = new android.content.Intent(android.content.Intent.ACTION_VIEW,
                 android.net.Uri.parse("acestream://0000000000000000000000000000000000000000"));
@@ -138,6 +139,25 @@ public class Motor {
         try { a.startActivity(abrir); } catch (Exception e) {
             android.widget.Toast.makeText(a, "No se pudo abrir AceServe", android.widget.Toast.LENGTH_LONG).show();
         }
+    }
+
+    /** APK con motor propio: en vez de abrir AceServe, enseña el final del registro del motor. */
+    static void verLogMotor(android.app.Activity a) {
+        String error = MotorPropio.ultimoError;
+        String texto = (error != null ? "ERROR: " + error + "\n\n" : "") + MotorPropio.finalDelLog(a, 6000);
+        android.widget.TextView t = new android.widget.TextView(a);
+        t.setText(texto);
+        t.setTextSize(11);
+        t.setTypeface(android.graphics.Typeface.MONOSPACE);
+        t.setPadding(24, 24, 24, 24);
+        android.widget.ScrollView sv = new android.widget.ScrollView(a);
+        sv.addView(t);
+        sv.post(new Runnable() { @Override public void run() { sv.fullScroll(android.view.View.FOCUS_DOWN); } });
+        new android.app.AlertDialog.Builder(a)
+                .setTitle("Motor Outpace (puerto " + BuildConfig.MOTOR_PUERTO + ")")
+                .setView(sv)
+                .setPositiveButton("Cerrar", null)
+                .show();
     }
 
     @JavascriptInterface

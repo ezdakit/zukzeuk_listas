@@ -56,6 +56,9 @@ public class Principal extends Activity {
         // La web reconoce esta marca y se pone en modo TV aunque se pierda el ?tv=1.
         ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV/" + BuildConfig.VERSION_NAME);
 
+        // APK de prueba con motor propio (Outpace): se arranca aquí y vive con la app.
+        MotorPropio.arrancar(this);
+
         // La web pregunta al motor de Ace Stream del aparato si cada id funciona.
         motor.actividad = this;
         web.addJavascriptInterface(motor, "KirolMotor");
@@ -285,6 +288,7 @@ public class Principal extends Activity {
     protected void onDestroy() {
         handler.removeCallbacks(reintentar);
         motor.cerrar();
+        if (isFinishing()) MotorPropio.parar();
         web.destroy();
         super.onDestroy();
     }
