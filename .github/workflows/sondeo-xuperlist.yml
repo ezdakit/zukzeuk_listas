@@ -1,0 +1,59 @@
+name: sondeo-xuperlist (temporal)
+on:
+  push:
+    branches: [claude/project-thread-0ct2nt]
+    paths: [".github/workflows/sondeo-xuperlist.yml"]
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar web y JS
+        run: |
+          mkdir -p out/web && cd out/web
+          U=https://xuperlist-acex-search-play.vercel.app
+          curl -sL -m 30 -A "Mozilla/5.0" "$U/" -o index.html -w "index %{http_code} %{size_download}\n" || true
+          for p in manifest.json manifest.webmanifest sw.js service-worker.js robots.txt; do curl -sL -m 20 "$U/$p" -o "$p" -w "$p %{http_code}\n" || true; done
+          grep -oE '(src|href)="[^"]+"' index.html | sed -E 's/^(src|href)="//;s/"$//' | sort -u > refs.txt || true
+          cat refs.txt
+          i=0
+          while read r; do
+            case "$r" in http*) url="$r";; //*) url="https:$r";; /*) url="$U$r";; *) url="$U/$r";; esac
+            i=$((i+1))
+            curl -sL -m 30 "$url" -o "ref_${i}_$(echo "$r" | tr -c 'A-Za-z0-9._-' _ | tail -c 80)" -w "$url %{http_code} %{size_download}\n" || true
+          done < refs.txt
+      - name: Navegador headless con registro de red
+        run: |
+          cd out && npm init -y >/dev/null && npm i playwright@1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1
+          cat > nav.js <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          (async () => {
+            const b = await chromium.launch(); const p = await b.newPage();
+            const log = []; fs.mkdirSync('resp', {recursive:true}); let n=0;
+            p.on('request', r => log.push('REQ '+r.method()+' '+r.url()+(r.postData()?' BODY '+r.postData().slice(0,500):'')));
+            p.on('response', async r => { const u=r.url(); log.push('RES '+r.status()+' '+u); try { const ct=r.headers()['content-type']||''; if(!/image|font|css/.test(ct)){ const t=await r.body(); if(t.length<5e6) fs.writeFileSync('resp/'+(n++)+'_'+u.replace(/[^A-Za-z0-9.]/g,'_').slice(0,120), t);} } catch(e){} });
+            p.on('console', m => log.push('CONSOLE '+m.text().slice(0,300)));
+            await p.goto('https://xuperlist-acex-search-play.vercel.app/', {waitUntil:'networkidle', timeout:60000}).catch(e=>log.push('ERR '+e));
+            await p.waitForTimeout(8000);
+            fs.writeFileSync('dom.html', await p.content());
+            fs.writeFileSync('text.txt', await p.innerText('body').catch(()=>''));
+            const els = await p.$$('button, [role=tab], a[href^="#"]');
+            for (const e of els.slice(0,25)) { try { await e.click({timeout:2000}); await p.waitForTimeout(1500);} catch(e){} }
+            await p.waitForTimeout(4000);
+            fs.writeFileSync('dom2.html', await p.content());
+            fs.writeFileSync('net.log', log.join('\n')); await b.close();
+          })();
+          JS
+          node nav.js || true
+          wc -l net.log; grep -v '^RES' net.log | head -200
+      - name: Repos publicos XUPERLISTS
+        run: |
+          mkdir -p out/repos && cd out/repos
+          for r in xuperlist-data Acex-Search-Play-APK XUPERLIST-P2P-RELEASES XUPERLIST-1; do
+            git clone -q --depth 1 https://github.com/XUPERLISTS/$r.git || true
+          done
+          find . -type f -not -path '*/.git/*' | head -300; du -sh --exclude=.git .
+          curl -s "https://api.github.com/users/XUPERLISTS/repos?per_page=100" | grep -E '"(full_name|pushed_at|description)"' > lista_repos.txt || true
+      - uses: actions/upload-artifact@v4
+        with: { name: sondeo, path: out, retention-days: 3 }
