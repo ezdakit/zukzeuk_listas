@@ -4,7 +4,8 @@ Genera las listas de Acestream a partir de Elcano (hashes.json) y de la agenda
 de futbolenlatv.es.
 
 Salidas (raíz del repositorio):
-  elcano.json                  copia de hashes.json
+  elcano.json                  copia de hashes.json (combinada con la anterior si llega incompleta)
+  hashes.json                  hashes.json exactamente como se descarga
   ezdakit.m3u                  todos los canales de Elcano
   eventos.json                 agenda parseada (con los canales que tienen equivalencia)
   ezdakit_eventos.m3u          eventos cruzados con Elcano (solo canales del JSON de equivalencias)
@@ -97,6 +98,8 @@ ELCANO_COPIA_MAX_HORAS = float(os.getenv("ELCANO_COPIA_MAX_HORAS", "24"))
 # --- Ficheros ---
 OUTPUT_FILE = os.getenv("OUTPUT_FILE", "eventos.json")
 ELCANO_FILE = os.getenv("ELCANO_FILE", "elcano.json")
+# hashes.json tal cual se descarga (sin combinar con la copia anterior ni añadir Telegram)
+ELCANO_RAW_FILE = os.getenv("ELCANO_RAW_FILE", "hashes.json")
 CHANNELS_M3U = os.getenv("CHANNELS_M3U", "ezdakit.m3u")
 # Ids del canal de Telegram "Eventos Acestream" (los deja telegram/leer_canal.py antes del script).
 # Se añaden a los de Elcano con la marca (T-xxx); se ignoran si son más viejos que TELEGRAM_MAX_HORAS.
@@ -464,7 +467,7 @@ def _fecha_generated(data):
 
 
 def _cadena_elcano(etiqueta, fuentes, inicio, parar):
-    """Prueba las fuentes de una clave, en orden y en dos rondas. Devuelve (data, nombre, cid) o lanza."""
+    """Prueba las fuentes de una clave, en orden y en dos rondas. Devuelve (data, nombre, cid, raw) o lanza."""
     rondas = 2
     for ronda in range(1, rondas + 1):
         for i, (nombre, obtener, tipo) in enumerate(fuentes, 1):
@@ -483,7 +486,7 @@ def _cadena_elcano(etiqueta, fuentes, inicio, parar):
                 data = _validate_elcano(raw)
                 log(f"[{etiqueta}] ✔ hashes.json obtenido de: {nombre} · {time.monotonic() - t:.1f}s · "
                     f"generated {data.get('generated', '?')} · CID: {cid or 'n/d'}")
-                return data, nombre, cid
+                return data, nombre, cid, raw
             except Exception as e:  # noqa: BLE001
                 if parar.is_set():
                     raise RuntimeError("cancelada: ya hay un hashes.json válido") from e
@@ -547,9 +550,29 @@ def fetch_elcano():
     )
     if len(resultados) > 1:
         log("Comparación de claves: " + " · ".join(f"{r[1]}: generated {r[2].get('generated', '?')}" for r in resultados))
-    orden, etiqueta, data, nombre, cid = mejor
+    orden, etiqueta, data, nombre, cid, raw = mejor
     log(f"✔ Se usa hashes.json de la {etiqueta} ({nombre}) · generated {data.get('generated', '?')}")
+    guardar_elcano_original(raw)
     return data, nombre, cid
+
+
+def guardar_elcano_original(raw):
+    """Guarda los bytes de hashes.json tal cual llegan, para poder ver qué manda Elcano."""
+    if not ELCANO_RAW_FILE:
+        return
+    try:
+        try:
+            with open(ELCANO_RAW_FILE, "rb") as f:
+                if f.read() == raw:
+                    log(f"{ELCANO_RAW_FILE}: contenido idéntico (no se reescribe)")
+                    return
+        except FileNotFoundError:
+            pass
+        with open(ELCANO_RAW_FILE, "wb") as f:
+            f.write(raw)
+        log(f"{ELCANO_RAW_FILE}: escrito tal cual se descargó · {len(raw)} bytes")
+    except Exception as e:  # noqa: BLE001
+        log(f"No se pudo guardar {ELCANO_RAW_FILE}: {type(e).__name__}: {e}", "WARN")
 
 
 def build_channels_m3u(elcano, path):
@@ -1041,7 +1064,7 @@ def escribir_resumen_actions(info):
 
 
 def log_ficheros_salida():
-    for ruta in (ELCANO_FILE, CHANNELS_M3U, OUTPUT_FILE, EVENTS_M3U, EQUIVALENCIAS_FILE):
+    for ruta in (ELCANO_FILE, ELCANO_RAW_FILE, CHANNELS_M3U, OUTPUT_FILE, EVENTS_M3U, EQUIVALENCIAS_FILE):
         if os.path.exists(ruta):
             edad = (time.time() - os.path.getmtime(ruta)) / 60
             log(f"  {ruta}: {os.path.getsize(ruta)} bytes · modificado hace {edad:.1f} min")
