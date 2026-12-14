@@ -39,16 +39,33 @@ jobs:
           cat ids.txt
       - name: Comparar (60 s por id, los dos motores a la vez)
         run: |
-          probar() {
-            curl -sL -o "$2" --max-time 60 -w "%{size_download} %{time_starttransfer} %{http_code}" "$1" || true
-          }
-          printf "%-8s %-3s | %-24s | %-24s | %s\n" id src "OFICIAL bytes ttfb http" "OUTPACE bytes ttfb http" titulo
+          cat > oficial.py <<'PY'
+          import json, sys, time, urllib.request
+          def get(u, t=15):
+              with urllib.request.urlopen(u, timeout=t) as r: return json.loads(r.read().decode())
+          h = sys.argv[1]; peers = vel = 0; est = "?"; t0 = time.time(); ok_t = None
+          try:
+              r = get(f"http://127.0.0.1:6878/ace/getstream?id={h}&format=json", 30)
+              if r.get("error"): print(f"error:{r['error'][:30]}"); sys.exit()
+              st, cmd = r["response"]["stat_url"], r["response"]["command_url"]
+              while time.time() - t0 < 58:
+                  s = get(st).get("response") or {}
+                  est = s.get("status", "?"); peers = max(peers, s.get("peers") or 0); vel = max(vel, s.get("speed_down") or 0)
+                  if peers and vel and ok_t is None: ok_t = time.time() - t0
+                  if ok_t and time.time() - t0 > ok_t + 10: break
+                  time.sleep(2)
+              try: get(f"{cmd}?method=stop")
+              except Exception: pass
+          except Exception as e: print(f"exc:{str(e)[:30]}"); sys.exit()
+          print(f"{'OK' if peers and vel else 'CAIDO'} p={peers} {vel}KB/s t={ok_t and round(ok_t)}")
+          PY
+          printf "%-8s %-3s | %-28s | %-26s | %s\n" id src "OFICIAL" "OUTPACE bytes ttfb http" titulo
           while read h src titulo; do
-            probar "http://127.0.0.1:6878/ace/getstream?id=$h" a.ts > a.txt &
-            probar "http://127.0.0.1:6879/ace/getstream?id=$h" b.ts > b.txt &
+            rm -f b.ts
+            python3 oficial.py "$h" > a.txt &
+            curl -sL -o b.ts --max-time 60 -w "%{size_download} %{time_starttransfer} %{http_code}" "http://127.0.0.1:6879/streams/ace/$h" > b.txt || true &
             wait
-            printf "%-8s %-3s | %-24s | %-24s | %s\n" "${h:0:8}" "$src" "$(cat a.txt)" "$(cat b.txt)" "$titulo"
-            if [ -s b.ts ]; then echo "    outpace inicio: $(head -c 4 b.ts | od -An -tx1)"; fi
+            printf "%-8s %-3s | %-28s | %-26s | %s\n" "${h:0:8}" "$src" "$(cat a.txt)" "$(cat b.txt)" "$titulo"
             sleep 2
           done < ids.txt
       - name: Logs
