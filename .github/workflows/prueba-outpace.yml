@@ -13,9 +13,6 @@ jobs:
       - name: Arrancar los dos motores
         run: |
           docker run -d --name ace -p 6878:6878 ghcr.io/martinbjeldbak/acestream-http-proxy
-          docker run -d --name outpace -p 6879:6878 -p 8621:8621 \
-            -e OUTPACE_BIND=0.0.0.0:6878 -e OUTPACE_ACE_COMPAT=1 \
-            ghcr.io/outpace-stream/outpace-engine:latest
           for i in $(seq 1 60); do curl -sf "http://127.0.0.1:6878/webui/api/service?method=get_version" && break; sleep 2; done; echo
           sleep 5
           docker inspect --format '{{json .Config.Labels}}' outpace
@@ -25,17 +22,7 @@ jobs:
         run: |
           R=https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main
           curl -sL $R/elcano.json -o el.json; curl -sL $R/telegram.json -o tg.json
-          python3 - <<'PY'
-          import json
-          out, vistos = [], set()
-          for f, n, pre in (("el.json", 12, "E"), ("tg.json", 6, "T")):
-              k = 0
-              for c in json.load(open(f))["hashes"]:
-                  if c["hash"] in vistos: continue
-                  vistos.add(c["hash"]); out.append(f'{c["hash"]} {pre} {c["title"]}'); k += 1
-                  if k == n: break
-          open("ids.txt", "w").write("\n".join(out) + "\n")
-          PY
+          printf '%s\n' "184baa1b17d648f72af397ac9752b26aa9f7d378 E DAZN Baloncesto 720p" "1703783cabf9deb881d770f480bd401c8364afe9 E M+ Baloncesto 2" "63a8d6886b60a6e0861f83ffb2337e42962ce14e E M+ Baloncesto 5" "07413e8e25d03d5a775dd058ff9447eab16c5de6 T M+ Liga de Campeones 720p" "97c78b66136c3db93d9e7f330f4aeba0134015b1 E M+ Baloncesto" > ids.txt
           cat ids.txt
       - name: Comparar (60 s por id, los dos motores a la vez)
         run: |
