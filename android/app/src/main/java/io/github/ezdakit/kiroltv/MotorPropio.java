@@ -49,6 +49,9 @@ final class MotorPropio {
         parado = true;
         if (vigilante != null) vigilante.interrupt();
         vigilante = null;
+        soltarCaliente();
+        if (calienteHilo != null) calienteHilo.interrupt();
+        calienteHilo = null;
         if (proceso != null) proceso.destroy();
         proceso = null;
     }
@@ -76,6 +79,12 @@ final class MotorPropio {
                 env.put("OUTPACE_CACHE_TYPE", "memory");
                 env.put("OUTPACE_BIND", "127.0.0.1:" + BuildConfig.MOTOR_PUERTO);
                 env.put("OUTPACE_ACE_COMPAT", "1");
+                // Arranque más rápido: más conexiones a la vez al buscar usuarios
+                // (por defecto 12) y menos colchón antes de dar vídeo (por defecto
+                // 30 s con 15 s de plazo para reunirlo).
+                env.put("OUTPACE_MAX_PARALLEL_CONNECT", "32");
+                env.put("OUTPACE_PREBUFFER_MS", "8000");
+                env.put("OUTPACE_PREBUFFER_TIMEOUT_MS", "6000");
                 escribir(log, "\n=== Arrancando " + binario + " en 127.0.0.1:" + BuildConfig.MOTOR_PUERTO + "\n");
                 Process p;
                 synchronized (MotorPropio.class) {
@@ -107,6 +116,70 @@ final class MotorPropio {
         try (FileOutputStream o = new FileOutputStream(f, true)) {
             o.write(texto.getBytes("UTF-8"));
         } catch (Exception ignorado) { }
+    }
+
+    // --- Opción "en caliente" ------------------------------------------------
+    // Una sola sesión abierta a la vez: la mejor de las que han ido hace poco. Se
+    // mantiene viva leyendo su stat cada 20 s (Outpace la suelta a los 60 s sin
+    // lecturas) y se cierra si en CALIENTE_MS nadie la vuelve a confirmar.
+    private static final long CALIENTE_MS = 3 * 60 * 1000;
+    private static final long CAMBIAR_TRAS_MS = 60 * 1000;
+    private static String calienteId, calienteCmd, calienteStat;
+    private static int calientePeers;
+    private static long calienteDesde;
+    private static Thread calienteHilo;
+
+    /**
+     * Tras una comprobación buena: ¿se queda abierta esta sesión? Si devuelve false,
+     * quien llama la cierra.
+     */
+    static synchronized boolean dejarCaliente(String id, int peers, String cmd, String stat) {
+        if (!activo()) return false;
+        long ahora = System.currentTimeMillis();
+        if (id.equals(calienteId)) {           // la misma: se renueva y la nueva sobra
+            calienteDesde = ahora;
+            calientePeers = Math.max(calientePeers, peers);
+            return false;
+        }
+        boolean cambiar = calienteId == null || peers >= calientePeers
+                || ahora - calienteDesde > CAMBIAR_TRAS_MS;
+        if (!cambiar) return false;
+        soltarCaliente();
+        calienteId = id; calienteCmd = cmd; calienteStat = stat;
+        calientePeers = peers; calienteDesde = ahora;
+        if (calienteHilo == null) {
+            calienteHilo = new Thread(new Runnable() {
+                @Override public void run() { mantenerCaliente(); }
+            }, "motor-caliente");
+            calienteHilo.setDaemon(true);
+            calienteHilo.start();
+        }
+        return true;
+    }
+
+    private static synchronized void soltarCaliente() {
+        final String cmd = calienteCmd;
+        calienteId = calienteCmd = calienteStat = null;
+        calientePeers = 0;
+        if (cmd != null) new Thread(new Runnable() {
+            @Override public void run() {
+                try { Motor.get(cmd + "?method=stop", 3000); } catch (Exception ignorado) { }
+            }
+        }).start();
+    }
+
+    private static void mantenerCaliente() {
+        while (!parado) {
+            try { Thread.sleep(20000); } catch (InterruptedException e) { return; }
+            String stat;
+            synchronized (MotorPropio.class) {
+                if (calienteId != null && System.currentTimeMillis() - calienteDesde > CALIENTE_MS) soltarCaliente();
+                stat = calienteStat;
+            }
+            if (stat != null) {
+                try { Motor.get(stat, 5000); } catch (Exception ignorado) { }
+            }
+        }
     }
 
     /** Las últimas líneas del registro del motor, para verlas en la tele. */

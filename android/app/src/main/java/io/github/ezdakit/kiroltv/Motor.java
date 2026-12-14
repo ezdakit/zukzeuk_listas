@@ -170,7 +170,7 @@ public class Motor {
     }
 
     private String probar(String id, int gen, long espera) {
-        String estado = "mal", cmd = null, detalle = null;
+        String estado = "mal", cmd = null, detalle = null, statUrl = null;
         int peers = 0, vel = 0;
         long t0 = System.currentTimeMillis();
         try {
@@ -181,6 +181,7 @@ public class Motor {
             if (!r.isNull("error")) return json(id, "mal", 0, 0, String.valueOf(r.opt("error")));
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");
+            statUrl = stat;
             cmd = resp.optString("command_url", null);
             // En cuanto va, se siguen mirando los peers unos segundos más: al principio
             // casi siempre hay solo 1 y el número no diría nada.
@@ -206,7 +207,11 @@ public class Motor {
             estado = "error";
             detalle = e.getClass().getSimpleName() + ": " + e.getMessage();
         } finally {
-            if (cmd != null) {
+            // Con motor propio, la mejor opción que acaba de ir se deja abierta un rato
+            // para que, si se elige, el vídeo salga al momento.
+            boolean caliente = cmd != null && "ok".equals(estado) && statUrl != null
+                    && MotorPropio.dejarCaliente(id, peers, cmd, statUrl);
+            if (cmd != null && !caliente) {
                 try { get(cmd + "?method=stop", 3000); } catch (Exception ignorado) { }
             }
         }
