@@ -14,7 +14,7 @@ import java.util.Map;
  * Motor de Ace Stream propio (APK de prueba con Outpace, código abierto en Rust).
  * El binario va en el APK como lib/ABI/liboutpace.so: Android lo deja en
  * nativeLibraryDir, que es el único sitio desde el que una app puede ejecutar un
- * programa. Se arranca como proceso aparte escuchando en BuildConfig.MOTOR_PUERTO
+ * programa. Se arranca como proceso aparte escuchando en Ajustes.PUERTO_INTERNO
  * (127.0.0.1) y se vuelve a arrancar si se cae. Su salida va a logcat (etiqueta
  * "Outpace") y a files/outpace.log, que se puede ver desde la app.
  * Solo funciona si la APK se compiló con MOTOR_PROPIO=1; si no, no hace nada.
@@ -32,9 +32,10 @@ final class MotorPropio {
 
     private MotorPropio() { }
 
-    static boolean activo() { return BuildConfig.MOTOR_PROPIO; }
+    static boolean activo() { return Ajustes.motorInterno(); }
 
     static synchronized void arrancar(Context contexto) {
+        Ajustes.init(contexto);
         if (!activo() || vigilante != null) return;
         final Context app = contexto.getApplicationContext();
         parado = false;
@@ -44,6 +45,16 @@ final class MotorPropio {
         vigilante.setDaemon(true);
         vigilante.start();
     }
+
+    /** Para aplicar ajustes nuevos: se para y se vuelve a arrancar. */
+    static void reiniciar(final Context c) {
+        parar();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override public void run() { arrancar(c); }
+        }, 1500);
+    }
+
+    static synchronized void soltarCalienteYa() { soltarCaliente(); }
 
     static synchronized void parar() {
         parado = true;
@@ -77,15 +88,17 @@ final class MotorPropio {
                 env.put("TMPDIR", app.getCacheDir().getAbsolutePath());
                 env.put("OUTPACE_DATA_DIR", datos.getAbsolutePath());
                 env.put("OUTPACE_CACHE_TYPE", "memory");
-                env.put("OUTPACE_BIND", "127.0.0.1:" + BuildConfig.MOTOR_PUERTO);
+                env.put("OUTPACE_BIND", "127.0.0.1:" + Ajustes.PUERTO_INTERNO);
                 env.put("OUTPACE_ACE_COMPAT", "1");
                 // Arranque más rápido: más conexiones a la vez al buscar usuarios
                 // (por defecto 12) y menos colchón antes de dar vídeo (por defecto
                 // 30 s con 15 s de plazo para reunirlo).
-                env.put("OUTPACE_MAX_PARALLEL_CONNECT", "32");
-                env.put("OUTPACE_PREBUFFER_MS", "8000");
-                env.put("OUTPACE_PREBUFFER_TIMEOUT_MS", "6000");
-                escribir(log, "\n=== Arrancando " + binario + " en 127.0.0.1:" + BuildConfig.MOTOR_PUERTO + "\n");
+                env.put("OUTPACE_MAX_PARALLEL_CONNECT", String.valueOf(Ajustes.conexiones()));
+                int colchon = Ajustes.colchon();
+                env.put("OUTPACE_PREBUFFER_MS", String.valueOf(colchon * 1000));
+                if (colchon > 0) env.put("OUTPACE_PREBUFFER_TIMEOUT_MS", String.valueOf(Math.max(3000, colchon * 750)));
+                escribir(log, "\n=== Arrancando " + binario + " en 127.0.0.1:" + Ajustes.PUERTO_INTERNO
+                        + " (colchón " + Ajustes.colchon() + " s, conexiones " + Ajustes.conexiones() + ")\n");
                 Process p;
                 synchronized (MotorPropio.class) {
                     if (parado) return;
@@ -134,7 +147,7 @@ final class MotorPropio {
      * quien llama la cierra.
      */
     static synchronized boolean dejarCaliente(String id, int peers, String cmd, String stat) {
-        if (!activo()) return false;
+        if (!activo() || !Ajustes.caliente()) return false;
         long ahora = System.currentTimeMillis();
         if (id.equals(calienteId)) {           // la misma: se renueva y la nueva sobra
             calienteDesde = ahora;

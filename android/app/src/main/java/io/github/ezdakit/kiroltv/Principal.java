@@ -57,6 +57,7 @@ public class Principal extends Activity {
         ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV/" + BuildConfig.VERSION_NAME);
 
         // APK de prueba con motor propio (Outpace): se arranca aquí y vive con la app.
+        Ajustes.init(this);
         MotorPropio.arrancar(this);
 
         // La web pregunta al motor de Ace Stream del aparato si cada id funciona.
@@ -116,7 +117,22 @@ public class Principal extends Activity {
         if (url.startsWith("http://") || url.startsWith("https://")) return false;
         if (url.startsWith("acestream:")) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("([0-9a-fA-F]{40})").matcher(url);
-            if (m.find()) { abrirReproductor(m.group(1).toLowerCase()); return true; }
+            if (m.find()) {
+                String id = m.group(1).toLowerCase();
+                if (Ajustes.reproductorInterno()) { abrirReproductor(id); return true; }
+                if (Ajustes.motorInterno()) {
+                    // Reproductor externo con el motor interno: se le pasa el vídeo por HTTP.
+                    try {
+                        Intent v = new Intent(Intent.ACTION_VIEW);
+                        v.setDataAndType(Uri.parse(Ajustes.urlMotor() + "/ace/getstream?id=" + id), "video/*");
+                        startActivity(Intent.createChooser(v, "Ver con…"));
+                    } catch (Exception e) {
+                        Toast.makeText(this, "No hay ningún reproductor de vídeo instalado", Toast.LENGTH_LONG).show();
+                    }
+                    return true;
+                }
+                // Reproductor externo con motor externo: el acestream:// va a su app, como antes.
+            }
         }
         try {
             Intent intent = url.startsWith("intent:")

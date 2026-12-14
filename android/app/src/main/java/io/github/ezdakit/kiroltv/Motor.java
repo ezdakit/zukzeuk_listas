@@ -25,11 +25,10 @@ public class Motor {
 
     interface Aviso { void resultado(String json); }
 
-    private static final String MOTOR = "http://127.0.0.1:" + BuildConfig.MOTOR_PUERTO;
-    // Con AceServe un id bueno responde en 1-3 s; Outpace (motor propio) tarda 20-60 s en frío.
-    private static final long ESPERA_MS = BuildConfig.MOTOR_PROPIO ? 45000 : 8000;
+    // Con AceServe un id bueno responde en 1-3 s; Outpace (motor interno) tarda más en frío.
+    private static long esperaCorta() { return Ajustes.motorInterno() ? 45000 : 8000; }
     private static final long CONTAR_PEERS_MS = 5000;  // tras ir bien, para contar peers
-    private static final long ESPERA_LARGA_MS = BuildConfig.MOTOR_PROPIO ? 60000 : 20000; // segunda prueba de un id que falló
+    private static long esperaLarga() { return Ajustes.motorInterno() ? 60000 : 20000; } // segunda prueba de un id que falló
 
     private final Aviso aviso;
     private final ExecutorService hilos = Executors.newFixedThreadPool(3);
@@ -56,10 +55,10 @@ public class Motor {
     }
 
     @JavascriptInterface
-    public void comprobar(String id) { lanzar(id, ESPERA_MS); }
+    public void comprobar(String id) { lanzar(id, esperaCorta()); }
 
     @JavascriptInterface
-    public void comprobarLargo(String id) { lanzar(id, ESPERA_LARGA_MS); }
+    public void comprobarLargo(String id) { lanzar(id, esperaLarga()); }
 
     private void lanzar(final String id, final long espera) {
         if (id == null || !id.matches("[0-9a-f]{40}")) return;
@@ -76,7 +75,7 @@ public class Motor {
     public boolean motorVivo() {
         java.net.Socket s = new java.net.Socket();
         try {
-            s.connect(new java.net.InetSocketAddress("127.0.0.1", BuildConfig.MOTOR_PUERTO), 1500);
+            s.connect(new java.net.InetSocketAddress("127.0.0.1", Ajustes.puerto()), 1500);
             return true;
         } catch (Exception e) {
             return false;
@@ -115,7 +114,12 @@ public class Motor {
     }
 
     static void abrirAppMotor(android.app.Activity a) {
-        if (MotorPropio.activo()) { verLogMotor(a); return; }
+        // APK con motor propio: el botón abre la pantalla de ajustes.
+        if (BuildConfig.MOTOR_PROPIO) { a.startActivity(new android.content.Intent(a, Ajustes.class)); return; }
+        abrirAppExterna(a);
+    }
+
+    static void abrirAppExterna(android.app.Activity a) {
         android.content.pm.PackageManager pm = a.getPackageManager();
         android.content.Intent ver = new android.content.Intent(android.content.Intent.ACTION_VIEW,
                 android.net.Uri.parse("acestream://0000000000000000000000000000000000000000"));
@@ -155,7 +159,7 @@ public class Motor {
         sv.addView(t);
         sv.post(new Runnable() { @Override public void run() { sv.fullScroll(android.view.View.FOCUS_DOWN); } });
         new android.app.AlertDialog.Builder(a)
-                .setTitle("Motor Outpace (puerto " + BuildConfig.MOTOR_PUERTO + ")")
+                .setTitle("Motor Outpace (puerto " + Ajustes.PUERTO_INTERNO + ")")
                 .setView(sv)
                 .setPositiveButton("Cerrar", null)
                 .show();
@@ -177,7 +181,7 @@ public class Motor {
             while (esperarReproductor && ocupado && gen == generacion.get()) Thread.sleep(1000);
             t0 = System.currentTimeMillis();
             if (gen != generacion.get()) { estado = "cancelado"; return json(id, estado, 0, 0, null); }
-            JSONObject r = new JSONObject(get(MOTOR + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));
+            JSONObject r = new JSONObject(get(Ajustes.urlMotor() + "/ace/getstream?id=" + id + "&format=json&pid=kirol" + pid.incrementAndGet(), 8000));
             if (!r.isNull("error")) return json(id, "mal", 0, 0, String.valueOf(r.opt("error")));
             JSONObject resp = r.getJSONObject("response");
             String stat = resp.getString("stat_url");

@@ -40,5 +40,10 @@
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:exported="false"
             android:screenOrientation="landscape" />
+        <!-- Ajustes (APK con motor propio): motor y reproductor interno/externo, parámetros. -->
+        <activity
+            android:name=".Ajustes"
+            android:exported="false"
+            android:screenOrientation="landscape" />
     </application>
 </manifest>
