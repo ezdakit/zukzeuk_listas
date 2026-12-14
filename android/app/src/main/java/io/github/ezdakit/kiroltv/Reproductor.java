@@ -44,7 +44,7 @@ import java.util.ArrayList;
 public class Reproductor extends Activity {
 
     private static final String MOTOR = "http://127.0.0.1:" + BuildConfig.MOTOR_PUERTO;
-    private static final long SIN_IMAGEN_MS = 15_000;   // de abrir la opción a ver imagen
+    private static final long SIN_IMAGEN_MS = BuildConfig.MOTOR_PROPIO ? 60_000 : 15_000;   // de abrir la opción a ver imagen
     private static final long PARADO_MS = 20_000;       // cargando tras haber tenido imagen
 
     private final Handler handler = new Handler(Looper.getMainLooper());

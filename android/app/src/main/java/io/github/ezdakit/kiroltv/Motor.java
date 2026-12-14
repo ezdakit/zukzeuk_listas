@@ -26,9 +26,10 @@ public class Motor {
     interface Aviso { void resultado(String json); }
 
     private static final String MOTOR = "http://127.0.0.1:" + BuildConfig.MOTOR_PUERTO;
-    private static final long ESPERA_MS = 8000;        // un id bueno responde en 1-3 s
+    // Con AceServe un id bueno responde en 1-3 s; Outpace (motor propio) tarda 20-60 s en frío.
+    private static final long ESPERA_MS = BuildConfig.MOTOR_PROPIO ? 45000 : 8000;
     private static final long CONTAR_PEERS_MS = 5000;  // tras ir bien, para contar peers
-    private static final long ESPERA_LARGA_MS = 20000; // segunda prueba de un id que falló
+    private static final long ESPERA_LARGA_MS = BuildConfig.MOTOR_PROPIO ? 60000 : 20000; // segunda prueba de un id que falló
 
     private final Aviso aviso;
     private final ExecutorService hilos = Executors.newFixedThreadPool(3);
@@ -190,6 +191,8 @@ public class Motor {
                 if (s != null) {
                     peers = Math.max(peers, s.optInt("peers"));
                     vel = Math.max(vel, s.optInt("speed_down"));
+                    // Outpace puede dar peers 0 mientras ya descarga: cuenta lo descargado.
+                    if (s.optLong("downloaded") > 0) { peers = Math.max(peers, 1); vel = Math.max(vel, 1); }
                     if (peers > 0 && vel > 0 && okDesde == 0) { estado = "ok"; okDesde = System.currentTimeMillis(); }
                 }
                 if (okDesde > 0 && System.currentTimeMillis() - okDesde >= CONTAR_PEERS_MS) break;
