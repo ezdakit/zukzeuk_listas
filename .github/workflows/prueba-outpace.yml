@@ -1,0 +1,59 @@
+name: prueba-outpace (temporal)
+on:
+  push:
+    branches: [claude/project-thread-0ct2nt]
+    paths: [".github/workflows/prueba-outpace.yml"]
+permissions:
+  contents: read
+jobs:
+  comparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Arrancar los dos motores
+        run: |
+          docker run -d --name ace -p 6878:6878 ghcr.io/martinbjeldbak/acestream-http-proxy
+          for i in $(seq 1 60); do curl -sf "http://127.0.0.1:6878/webui/api/service?method=get_version" && break; sleep 2; done; echo
+          sleep 5
+      - name: Elegir ids
+        run: |
+          R=https://raw.githubusercontent.com/ezdakit/zukzeuk_listas/main
+          curl -sL $R/elcano.json -o el.json; curl -sL $R/telegram.json -o tg.json
+          printf '%s\n' "184baa1b17d648f72af397ac9752b26aa9f7d378 E DAZN Baloncesto 720p" "1703783cabf9deb881d770f480bd401c8364afe9 E M+ Baloncesto 2" "63a8d6886b60a6e0861f83ffb2337e42962ce14e E M+ Baloncesto 5" "07413e8e25d03d5a775dd058ff9447eab16c5de6 T M+ Liga de Campeones 720p" "97c78b66136c3db93d9e7f330f4aeba0134015b1 E M+ Baloncesto" > ids.txt
+          cat ids.txt
+      - name: Comparar (60 s por id, los dos motores a la vez)
+        run: |
+          cat > oficial.py <<'PY'
+          import json, sys, time, urllib.request
+          def get(u, t=15):
+              with urllib.request.urlopen(u, timeout=t) as r: return json.loads(r.read().decode())
+          h = sys.argv[1]; peers = vel = 0; est = "?"; t0 = time.time(); ok_t = None
+          try:
+              r = get(f"http://127.0.0.1:6878/ace/getstream?id={h}&format=json", 30)
+              if r.get("error"): print(f"error:{r['error'][:30]}"); sys.exit()
+              st, cmd = r["response"]["stat_url"], r["response"]["command_url"]
+              while time.time() - t0 < 58:
+                  s = get(st).get("response") or {}
+                  est = s.get("status", "?"); peers = max(peers, s.get("peers") or 0); vel = max(vel, s.get("speed_down") or 0)
+                  if peers and vel and ok_t is None: ok_t = time.time() - t0
+                  if ok_t and time.time() - t0 > ok_t + 10: break
+                  time.sleep(2)
+              try: get(f"{cmd}?method=stop")
+              except Exception: pass
+          except Exception as e: print(f"exc:{str(e)[:30]}"); sys.exit()
+          print(f"{'OK' if peers and vel else 'CAIDO'} p={peers} {vel}KB/s t={ok_t and round(ok_t)}")
+          PY
+          printf "%-8s %-3s | %-28s | %-26s | %s\n" id src "OFICIAL" "OUTPACE bytes ttfb http" titulo
+          while read h src titulo; do
+            rm -f b.ts
+            python3 oficial.py "$h" > a.txt &
+            curl -sL -o b.ts --max-time 1 -w "-" "http://127.0.0.1:6879/streams/ace/$h" > b.txt || true &
+            wait
+            printf "%-8s %-3s | %-28s | %-26s | %s\n" "${h:0:8}" "$src" "$(cat a.txt)" "$(cat b.txt)" "$titulo"
+            sleep 2
+          done < ids.txt
+      - name: Logs
+        if: always()
+        run: |
+          echo "== outpace"; docker logs --tail 80 outpace 2>&1
+          echo "== oficial"; docker logs --tail 20 ace 2>&1
