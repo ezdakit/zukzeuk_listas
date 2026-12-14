@@ -98,13 +98,9 @@ ELCANO_COPIA_MAX_HORAS = float(os.getenv("ELCANO_COPIA_MAX_HORAS", "24"))
 # --- Ficheros ---
 OUTPUT_FILE = os.getenv("OUTPUT_FILE", "eventos.json")
 ELCANO_FILE = os.getenv("ELCANO_FILE", "elcano.json")
-# hashes.json tal cual se descarga (sin combinar con la copia anterior ni añadir Telegram)
+# hashes.json tal cual se descarga (sin combinar con la copia anterior ni añadir Icastresana)
 ELCANO_RAW_FILE = os.getenv("ELCANO_RAW_FILE", "hashes.json")
 CHANNELS_M3U = os.getenv("CHANNELS_M3U", "ezdakit.m3u")
-# Ids del canal de Telegram "Eventos Acestream" (los deja telegram/leer_canal.py antes del script).
-# Se añaden a los de Elcano con la marca (T-xxx); se ignoran si son más viejos que TELEGRAM_MAX_HORAS.
-TELEGRAM_FILE = os.getenv("TELEGRAM_FILE", "telegram.json")
-TELEGRAM_MAX_HORAS = float(os.getenv("TELEGRAM_MAX_HORAS", "30"))
 # Lista pública de Icastresana (github Icastresana/lista1). Se prueban las URLs en orden (peticiones y
 # Probando traen los mismos ids). Sus ids se añaden con la marca (I-xxx) y se guarda una copia en
 # ICASTRESANA_FILE, que se usa si no se puede descargar mientras tenga menos de ICASTRESANA_MAX_HORAS.
@@ -994,8 +990,8 @@ def cruzar_eventos(agenda, equivalencias, elcano):
                 name = f"{e['hora']} - {e['partido']} ({nombre_canal})"
                 if calidad:
                     name += f" ({calidad})"
-                # Los de Telegram e Icastresana llevan "T-" / "I-" para que la app los distinga
-                name += f" ({fuente + '-' if fuente in ('T', 'I') else ''}{h[:3]})"
+                # Los de Icastresana llevan "I-" para que la app los distinga
+                name += f" ({'I-' if fuente == 'I' else ''}{h[:3]})"
                 group = f"{e['fecha']} | {e['competicion']}"
                 lines.append(f'#EXTINF:-1 group-title="{attr(group)}" tvg-name="{attr(name)}",{name}')
                 lines.append(EVENTS_URL_TEMPLATE.format(hash=h))
@@ -1146,9 +1142,6 @@ def _fmt_fichero_remoto(titulo, c, es_hashes):
                 + (f" · útiles tras combinar: {comb['utiles_total']}" if comb.get("utiles_total") is not None else "")
             )
 
-    tg = c.get("telegram") if es_hashes else None
-    if tg is not None:
-        out.append(f"  Telegram:         {tg.get('anadidos', 0)} ids añadidos (T-xxx) · telegram.json de {tg.get('fecha_json') or '—'}")
     ic = c.get("icastresana") if es_hashes else None
     if ic is not None:
         out.append(f"  Icastresana:      {ic.get('anadidos', 0)} ids añadidos (I-xxx) de {ic.get('ids', 0)} · origen: {ic.get('origen') or '—'}")
@@ -1239,27 +1232,6 @@ def actualizar_scraper_log(ctrl):
 # ============================================================================
 # Hilo principal
 # ============================================================================
-def cargar_telegram():
-    """Entradas de telegram.json si es reciente; [] si no hay o está caducado."""
-    try:
-        with open(TELEGRAM_FILE, encoding="utf-8") as f:
-            data = json.load(f)
-        gen = datetime.fromisoformat(data["generated"])
-        edad = (datetime.now(timezone.utc) - gen).total_seconds() / 3600
-        entradas = [x for x in data.get("hashes", []) if HASH_RE.match((x.get("hash") or "").strip())]
-    except FileNotFoundError:
-        log(f"Sin {TELEGRAM_FILE}: no se añaden ids de Telegram")
-        return [], None
-    except Exception as e:  # noqa: BLE001
-        log(f"{TELEGRAM_FILE} no se puede leer: {type(e).__name__}: {e}", "WARN")
-        return [], None
-    if edad > TELEGRAM_MAX_HORAS:
-        log(f"{TELEGRAM_FILE} tiene {edad:.0f} h (máximo {TELEGRAM_MAX_HORAS:g}); no se usa", "WARN")
-        return [], data.get("generated")
-    log(f"Telegram: {len(entradas)} ids de {TELEGRAM_FILE} ({edad:.1f} h)")
-    return entradas, data.get("generated")
-
-
 _ICA_EXTINF_RE = re.compile(r'^#EXTINF:[^,]*?(?P<attrs>(?:\s+[\w-]+="[^"]*")*)\s*,\s*(?P<nombre>.*)$')
 _ICA_ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 _ICA_ID_RE = re.compile(r"(?:acestream://|getstream\?id=|ace/manifest\.m3u8\?id=)([0-9a-f]{40})", re.I)
@@ -1350,7 +1322,7 @@ def cargar_icastresana():
 
 
 def combinar_fuente(elcano, entradas, marca, grupo_defecto):
-    """Copia de elcano con los ids de otra fuente añadidos (marca T o I, sin repetir hashes).
+    """Copia de elcano con los ids de otra fuente añadidos (marca I, sin repetir hashes).
     Grupo, logo y tvg-id se toman de la entrada de Elcano con el mismo nombre base; si no hay,
     los que traiga la propia fuente."""
     if not entradas:
@@ -1527,17 +1499,14 @@ def ejecutar(errores):
                     "error": "no se pudo descargar y no hay copia válida", "fallos": list(_FALLOS_ELCANO),
                 }
 
-        tg_entradas, tg_fecha = cargar_telegram()
-        elcano_mas_tg, n_tg = combinar_fuente(elcano, tg_entradas, "T", "TELEGRAM") if elcano else (None, 0)
-        CTRL["hashes"]["telegram"] = {"fecha_json": tg_fecha, "anadidos": n_tg}
         ic_entradas, ic_origen = cargar_icastresana()
-        elcano_mas_tg, n_ic = combinar_fuente(elcano_mas_tg, ic_entradas, "I", "ICASTRESANA") if elcano else (None, 0)
+        elcano_mas, n_ic = combinar_fuente(elcano, ic_entradas, "I", "ICASTRESANA") if elcano else (None, 0)
         CTRL["hashes"]["icastresana"] = {"origen": ic_origen, "ids": len(ic_entradas), "anadidos": n_ic}
-        if elcano and (CTRL["hashes"].get("descargado") or n_tg or n_ic):
+        if elcano and (CTRL["hashes"].get("descargado") or n_ic):
             try:
                 if CTRL["hashes"].get("descargado"):
                     write_json_if_changed(ELCANO_FILE, elcano)
-                n = build_channels_m3u(elcano_mas_tg, CHANNELS_M3U)
+                n = build_channels_m3u(elcano_mas, CHANNELS_M3U)
                 log(f"{ELCANO_FILE} y {CHANNELS_M3U} actualizados ({n} canales)")
             except Exception as e:  # noqa: BLE001
                 log(f"ERROR guardando los ficheros de Elcano: {type(e).__name__}: {e}", "ERROR")
@@ -1545,10 +1514,9 @@ def ejecutar(errores):
                 errores.append("elcano")
     tabla.append(("Origen de hashes.json", origen_elcano))
     tabla.append(("Streams en Elcano", len(elcano["hashes"]) if elcano else 0))
-    tabla.append(("Streams añadidos de Telegram", n_tg))
     tabla.append(("Streams añadidos de Icastresana", n_ic))
     if elcano:
-        elcano = elcano_mas_tg
+        elcano = elcano_mas
 
     stats = None
     equivalencias, origen_eq = {}, "—"

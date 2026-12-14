@@ -82,12 +82,8 @@ h3.comp { margin: 10px 0 4px; font-size: 13px; font-weight: 600; color: var(--su
 #opciones a:active { background: var(--linea); }
 .cal { font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--linea); color: var(--suave); }
 .cal.FHD, .cal.UHD { background: var(--acento); color: var(--texto); }
-/* Opción que viene del canal de Telegram */
-.tgram { margin-left: auto; align-self: center; font-size: 11px; font-weight: 800; letter-spacing: .04em;
-  padding: 2px 6px; border-radius: 6px; background: #1e9e4a; color: #fff; }
 /* Disponibilidad comprobada con el motor de la tele */
 .disp { margin-left: auto; align-self: center; font-size: 12px; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
-.disp ~ .tgram { margin-left: 0; }
 .disp.ok { background: #1e9e4a; color: #fff; text-align: center; box-sizing: border-box; }
 .disp.mal { background: var(--linea); color: var(--suave); }
 .disp.probando { color: var(--suave); }
@@ -170,7 +166,6 @@ html.tv { font-size: 1.9vw; }
 .tv #opciones a { align-items: center; padding: .8rem 1.2rem; margin: .5rem 0; border-radius: .6rem; font-size: 1.1rem; }
 .tv .cal { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
 .tv .disp { font-size: .75rem; padding: .15rem .5rem; border-radius: .35rem; }
-.tv .tgram { font-size: .7rem; padding: .15rem .5rem; border-radius: .35rem; }
 
 /* Estado del motor de Ace Stream (tele) */
 #motor { display: block; font-size: .7rem; color: var(--suave); }
