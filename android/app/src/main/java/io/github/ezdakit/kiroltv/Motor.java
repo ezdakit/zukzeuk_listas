@@ -119,17 +119,37 @@ public class Motor {
         abrirAppExterna(a);
     }
 
-    /** ¿Tiene esta APK pantalla de ajustes? (la web enseña entonces el botón de la llave) */
+    /** La web enseña el engranaje de ajustes si la APK los tiene. */
     @JavascriptInterface
-    public boolean tieneAjustes() { return BuildConfig.MOTOR_PROPIO; }
+    public boolean tieneAjustes() { return true; }
 
-    /** Botón de la llave inglesa: abre la pantalla de ajustes. */
+    /** Ajustes actuales, en JSON (ver Ajustes.json). */
     @JavascriptInterface
-    public void abrirAjustes() {
+    public String ajustes() { return Ajustes.json(); }
+
+    /** Cambia un ajuste al valor siguiente y devuelve los ajustes nuevos. */
+    @JavascriptInterface
+    public String cambiarAjuste(String clave) {
+        Ajustes.cambiar(clave);
+        return Ajustes.json();
+    }
+
+    /** Final del registro del motor interno, para verlo en la web. */
+    @JavascriptInterface
+    public String logMotor() {
+        android.app.Activity a = actividad;
+        if (a == null) return "";
+        String error = MotorPropio.ultimoError;
+        return (error != null ? "ERROR: " + error + "\n\n" : "") + MotorPropio.finalDelLog(a, 6000);
+    }
+
+    /** Abre la app del motor externo (AceServe) aunque se use el interno (desde ajustes). */
+    @JavascriptInterface
+    public void abrirMotorExterno() {
         final android.app.Activity a = actividad;
-        if (a == null || !BuildConfig.MOTOR_PROPIO) return;
+        if (a == null) return;
         a.runOnUiThread(new Runnable() {
-            @Override public void run() { a.startActivity(new android.content.Intent(a, Ajustes.class)); }
+            @Override public void run() { abrirAppExterna(a); }
         });
     }
 
@@ -158,25 +178,6 @@ public class Motor {
         try { a.startActivity(abrir); } catch (Exception e) {
             android.widget.Toast.makeText(a, "No se pudo abrir AceServe", android.widget.Toast.LENGTH_LONG).show();
         }
-    }
-
-    /** APK con motor propio: en vez de abrir AceServe, enseña el final del registro del motor. */
-    static void verLogMotor(android.app.Activity a) {
-        String error = MotorPropio.ultimoError;
-        String texto = (error != null ? "ERROR: " + error + "\n\n" : "") + MotorPropio.finalDelLog(a, 6000);
-        android.widget.TextView t = new android.widget.TextView(a);
-        t.setText(texto);
-        t.setTextSize(11);
-        t.setTypeface(android.graphics.Typeface.MONOSPACE);
-        t.setPadding(24, 24, 24, 24);
-        android.widget.ScrollView sv = new android.widget.ScrollView(a);
-        sv.addView(t);
-        sv.post(new Runnable() { @Override public void run() { sv.fullScroll(android.view.View.FOCUS_DOWN); } });
-        new android.app.AlertDialog.Builder(a)
-                .setTitle("Motor Outpace (puerto " + Ajustes.PUERTO_INTERNO + ")")
-                .setView(sv)
-                .setPositiveButton("Cerrar", null)
-                .show();
     }
 
     @JavascriptInterface

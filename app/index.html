@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KirolEmanaldiak</title>
-<meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.webmanifest?v=44">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="manifest" href="manifest.webmanifest?v=45">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=44">
+<link rel="stylesheet" href="styles.css?v=45">
 <script>
 // Modo TV: se activa con ?tv=1 (y se queda guardado; ?tv=0 lo quita) o si el navegador es de una tele.
 (function () {
@@ -34,10 +34,10 @@
   <h1 class="marca"><span class="rojo">Kirol</span>Emanaldiak <small id="version"></small></h1>
   <div class="barra">
     <input id="buscar" type="search" placeholder="Buscar…" autocomplete="off">
-    <button id="recargar" title="Recargar listas" aria-label="Recargar listas"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
-    <button id="vpn" hidden title="Encender o apagar la VPN" aria-label="VPN">VPN</button>
-    <button id="abrir-motor" hidden title="Motor: abre la app del motor (AceServe) para pararlo y arrancarlo" aria-label="Motor">Motor</button>
-    <button id="ajustes" hidden title="Ajustes" aria-label="Ajustes"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.4-.4-.4-2.4z"/></svg></button>
+    <button id="recargar" class="icono" title="Recargar listas" aria-label="Recargar listas"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+    <button id="vpn" class="icono" hidden title="VPN" aria-label="VPN"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="punto"></span></button>
+    <button id="abrir-motor" class="icono" hidden title="Motor" aria-label="Motor"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span class="punto"></span></button>
+    <button id="ajustes" class="icono" hidden title="Ajustes" aria-label="Ajustes"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
 </header>
 <main id="lista" aria-live="polite"><p class="aviso">Cargando listas…</p></main>
@@ -56,12 +56,13 @@
         <h2 id="hoja-titulo"></h2>
         <p id="hoja-sub"></p>
       </div>
-      <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <button class="cerrar icono" data-cerrar aria-label="Cerrar"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <ul id="opciones"></ul>
+    <p id="hoja-pie"></p>
   </section>
 </div>
-<script src="marcador.js?v=44"></script>
-<script src="app.js?v=44"></script>
+<script src="marcador.js?v=45"></script>
+<script src="app.js?v=45"></script>
 </body>
 </html>

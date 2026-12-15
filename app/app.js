@@ -207,7 +207,7 @@ async function cargar() {
   actualizarMarcadores(true);
   comprobarEnJuego();
   if (TV) {
-    $("#estado").textContent = fallos.length ? `No se pudo cargar: ${fallos.join(" y ")}` : `Actualizado ${hora}`;
+    $("#estado").textContent = fallos.length ? `No se pudo cargar: ${fallos.join(" y ")}` : `Listas ${hora}`;
     const foco = document.activeElement;
     if ($("#hoja").hidden && (!foco || foco === document.body)) enfocarInicio();
   }
@@ -459,7 +459,9 @@ let hojaAbierta = null;
 function abrir(titulo, sub, opciones) {
   $("#hoja-titulo").textContent = titulo;
   $("#hoja-sub").textContent = sub;
+  $("#hoja-sub").className = "";
   hojaAbierta = { opciones, movido: false };
+  ajustesAbiertos = false;
   Calidad.fijarFoco(opciones.map((o) => o.id));
   pintarOpciones();
   guardarFoco();
@@ -552,7 +554,7 @@ function pintarOpciones() {
     // Solo el número de peers, en una etiqueta más ancha cuantos más peers tenga (respecto a la mejor).
     const disp = r ? (r.ok ? el("span", { class: "disp ok", title: `${r.peers} peers`,
         style: `min-width: calc(2.2em + ${(6 * Math.min(r.peers, maxPeers) / maxPeers).toFixed(2)}em)` }, String(r.peers))
-      : el("span", { class: "disp mal", title: "No arranca" }, "✗ no va"))
+      : el("span", { class: "disp mal", title: "No arranca" }, "NO VA"))
       : probando ? el("span", { class: "disp probando" }, "…") : null;
     const def = Defectuosos.es(o.id);
     return el("li", {}, el("a", { href: `acestream://${o.id}`, "data-id": o.id, class: (r && !r.ok) || def ? "falla" : "",
@@ -568,12 +570,112 @@ function pintarOpciones() {
       disp,
       o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
   }));
+  const FUENTE = { E: "Elcano", I: "Icastresana", T: "Telegram" };
+  const letras = [...new Set(lista.map((o) => (o.codigo || "")[0]).filter((l) => FUENTE[l]))];
+  $("#hoja-pie").textContent = [letras.map((l) => `${l} = ${FUENTE[l]}`).join(" · "),
+    TV ? "Mantén OK para marcar KO" : "Mantén pulsado para marcar KO"].filter(Boolean).join(" · ");
   // Mientras no se haya movido el cursor, se queda en la primera (la mejor); si ya se
   // ha movido, sigue en la misma opción aunque cambie de sitio.
   if (TV && !$("#hoja").hidden) {
     const e = hojaAbierta.movido && focoId ? $(`#opciones a[data-id="${focoId}"]`) : $("#opciones a");
     if (e) enfocar(e);
   }
+}
+
+// ---------------------------------------------------------------- ajustes (APK de la tele)
+// Se ven en la misma ventana que las opciones. Cada fila cambia su valor con OK; la APK
+// lo guarda y lo aplica (arranca, para o reinicia el motor interno).
+let ajustesAbiertos = false;
+function leerAjustes() {
+  if (!window.KirolMotor || typeof window.KirolMotor.ajustes !== "function") return null;
+  try { return JSON.parse(window.KirolMotor.ajustes()); } catch (e) { return null; }
+}
+const COSAS_DEL_MOTOR = ["interno", "colchon", "conexiones", "reiniciar"];
+function filaAjuste(clave, titulo, desc, valores, actual) {
+  const valor = valores ? el("span", { class: "valor" }, ...valores.map((v) =>
+    el("span", { class: v === actual ? "si" : "" }, v))) : null;
+  return el("li", {}, el("button", { class: "ajuste", "data-clave": clave, onclick: () => cambiarAjuste(clave) },
+    el("span", { class: "txt" }, el("strong", {}, titulo), desc ? el("small", {}, desc) : null), valor));
+}
+function filaNumero(clave, titulo, desc, texto) {
+  return el("li", {}, el("button", { class: "ajuste", "data-clave": clave, onclick: () => cambiarAjuste(clave) },
+    el("span", { class: "txt" }, el("strong", {}, titulo), desc ? el("small", {}, desc) : null),
+    el("span", { class: "valor" }, el("span", { class: "flecha" }, "‹"), el("span", { class: "si" }, texto), el("span", { class: "flecha" }, "›"))));
+}
+function filaAccion(clave, texto, accion) {
+  return el("li", {}, el("button", { class: "ajuste accion", "data-clave": clave, onclick: accion }, texto));
+}
+function pintarAjustes(a, focoClave) {
+  const vivo = motorVivoAntes;
+  const sub = $("#hoja-sub");
+  sub.className = "estado-motor " + (vivo === true ? "ok" : vivo === false ? "ko" : "");
+  sub.textContent = `Motor ${a.interno ? "interno" : "externo"} ${vivo === false ? "sin respuesta" : vivo ? "funcionando" : ""}`.trim()
+    + ` · puerto ${a.puerto}` + (a.error ? ` · ${a.error}` : "");
+  const filas = [el("li", { class: "grupo" }, "MOTOR")];
+  if (a.propio) filas.push(filaAjuste("interno", "Motor",
+    "Interno: va dentro de la app (Outpace). Externo: AceServe u otra app de Ace Stream.", ["Interno", "Externo"], a.interno ? "Interno" : "Externo"));
+  if (a.interno) {
+    filas.push(filaNumero("colchon", "Colchón antes de dar vídeo",
+      "Menos segundos: la imagen sale antes. Más: menos cortes si la conexión va justa.", a.colchon + " s"));
+    filas.push(filaNumero("conexiones", "Conexiones a la vez", "Cuántos usuarios se prueban a la vez al buscar un canal.", String(a.conexiones)));
+    filas.push(filaAjuste("caliente", "Dejar lista la mejor opción",
+      "Mantiene abierta la opción que mejor va para que el vídeo salga al momento.", ["Sí", "No"], a.caliente ? "Sí" : "No"));
+    filas.push(filaAccion("reiniciar", "Reiniciar el motor", () => cambiarAjuste("reiniciar")));
+    filas.push(filaAccion("registro", "Ver el registro del motor", verRegistro));
+  } else {
+    filas.push(filaAccion("aceserve", "Abrir AceServe", () => {
+      motorTocado = true;
+      try { window.KirolMotor.abrirMotorExterno(); } catch (e) { /* nada */ }
+    }));
+  }
+  filas.push(el("li", { class: "grupo" }, "REPRODUCTOR"));
+  filas.push(filaAjuste("reproInterno", "Reproductor",
+    a.reproInterno ? "Interno: el de la app, con cambio de opción automático."
+      : a.interno ? "Externo: eliges la app (VLC, MX Player…)." : "Externo: la app de Ace Stream / AceServe.",
+    ["Interno", "Externo"], a.reproInterno ? "Interno" : "Externo"));
+  filas.push(el("li", { class: "grupo" }, "VERSIÓN"));
+  filas.push(el("li", { class: "dato" }, `App ${VERSION_APP} · APK ${a.version || APK || "?"}`));
+  $("#opciones").replaceChildren(...filas);
+  $("#hoja-pie").textContent = "OK cambia el valor · Atrás cierra";
+  if (TV) enfocar((focoClave && $(`#opciones [data-clave="${focoClave}"]`)) || $("#opciones .ajuste"));
+}
+function abrirAjustes() {
+  const a = leerAjustes();
+  if (!a) return;
+  cerrarConfirmar();
+  guardarFoco();
+  if (hojaAbierta) Calidad.fijarFoco(null);
+  hojaAbierta = null;
+  ajustesAbiertos = true;
+  $("#hoja-titulo").textContent = "Ajustes";
+  pintarAjustes(a);
+  $("#hoja").hidden = false;
+  $("#hoja .panel").scrollTop = 0;
+  history.pushState(instantanea(true), "");
+  if (TV) enfocar($("#opciones .ajuste"));
+  vigilarMotor();
+}
+function cambiarAjuste(clave) {
+  let a = null;
+  try { a = JSON.parse(window.KirolMotor.cambiarAjuste(clave)); } catch (e) { return; }
+  pintarAjustes(a, clave);
+  if (COSAS_DEL_MOTOR.includes(clave)) {
+    // El motor se para y vuelve a arrancar: se prueba todo de nuevo cuando conteste.
+    motorVivoAntes = false;
+    Calidad.reiniciar();
+    setTimeout(() => { vigilarMotor(); if (ajustesAbiertos) pintarAjustes(leerAjustes() || a, document.activeElement && document.activeElement.dataset.clave); }, 4000);
+  }
+}
+function verRegistro() {
+  let texto = "";
+  try { texto = window.KirolMotor.logMotor() || "(sin registro todavía)"; } catch (e) { texto = "No se pudo leer el registro."; }
+  const pre = el("pre", { class: "registro" }, texto);
+  $("#opciones").replaceChildren(
+    el("li", {}, el("button", { class: "ajuste accion", "data-clave": "volver", onclick: () => pintarAjustes(leerAjustes() || {}, "registro") }, "Volver a los ajustes")),
+    el("li", {}, pre));
+  $("#hoja-pie").textContent = "";
+  pre.scrollTop = pre.scrollHeight;
+  if (TV) enfocar($("#opciones .ajuste"));
 }
 
 function marcarPestana() {
@@ -589,18 +691,17 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
 }));
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
-// Botón de la llave inglesa (solo en la APK que tiene pantalla de ajustes).
-if (TV && window.KirolMotor && typeof window.KirolMotor.tieneAjustes === "function") {
-  let tiene = false;
-  try { tiene = window.KirolMotor.tieneAjustes(); } catch (e) { /* nada */ }
-  if (tiene) {
-    const b = $("#ajustes");
-    b.hidden = false;
-    b.addEventListener("click", () => {
-      motorTocado = true; // al volver de ajustes (pudo cambiar el motor) se prueba todo de nuevo
-      try { window.KirolMotor.abrirAjustes(); } catch (e) { /* nada */ }
-    });
-  }
+// Botón del engranaje (solo en la APK de la tele): abre los ajustes. Con APK nueva son
+// parte de la web (abrirAjustes, más abajo); con la APK de prueba antigua, su pantalla.
+if (TV && window.KirolMotor && (typeof window.KirolMotor.ajustes === "function" ||
+    (typeof window.KirolMotor.tieneAjustes === "function" && (() => { try { return window.KirolMotor.tieneAjustes(); } catch (e) { return false; } })()))) {
+  const b = $("#ajustes");
+  b.hidden = false;
+  b.addEventListener("click", () => {
+    if (typeof window.KirolMotor.ajustes === "function") { abrirAjustes(); return; }
+    motorTocado = true; // al volver de ajustes (pudo cambiar el motor) se prueba todo de nuevo
+    try { window.KirolMotor.abrirAjustes(); } catch (e) { /* nada */ }
+  });
 }
 // Botón "Motor" (solo en la APK de la tele): dice si el motor está encendido y, si es
 // uno externo (AceServe), abre su app para pararlo y arrancarlo.
@@ -635,8 +736,9 @@ function pintarBotonVpn() {
   if (!b || b.hidden) return;
   let e = "off";
   try { e = window.KirolMotor.vpnEstado(); } catch (err) { /* nada */ }
-  b.replaceChildren("VPN", el("br"), e === "on" ? "ON" : e === "conectando" ? "…" : "OFF");
   b.classList.toggle("on", e === "on");
+  b.classList.toggle("conectando", e === "conectando");
+  b.title = e === "on" ? "VPN encendida" : e === "conectando" ? "VPN conectando…" : "VPN apagada";
   // Al cambiar la VPN, las conexiones del motor cambian: se vuelve a probar todo.
   if (vpnAntes !== null && vpnAntes !== e && e !== "conectando") Calidad.reiniciar();
   vpnAntes = e;
@@ -651,14 +753,17 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.vpnEstado === "function"
   setInterval(pintarBotonVpn, 3 * 1000);
   pintarBotonVpn();
 }
-// El botón dice si el motor contesta: verde "Motor ON" o naranja "Motor OFF".
+// El botón dice si el motor contesta: punto verde (encendido) o ámbar (apagado).
+function tipoMotor() {
+  const a = leerAjustes();
+  return !a ? "" : a.interno ? "interno" : "externo";
+}
 // Cuando vuelve a contestar tras estar caído, las pruebas empiezan de nuevo.
 function pintarBotonMotor(vivo) {
   const b = $("#abrir-motor");
   if (!b || b.hidden) return;
-  // "OK"/"KO" en una segunda línea para que el botón no sea más ancho.
-  b.replaceChildren("Motor", el("br"), vivo ? "ON" : "OFF");
   b.classList.toggle("ok", vivo);
+  b.title = `Motor ${tipoMotor()}${vivo ? " encendido" : " apagado"}`;
   b.classList.toggle("ko", !vivo);
   const volvio = motorVivoAntes === false && vivo;
   motorVivoAntes = vivo;
@@ -676,7 +781,7 @@ document.querySelectorAll("[data-cerrar]").forEach((b) => b.addEventListener("cl
 window.addEventListener("popstate", (e) => {
   const s = e.state || { tab: TAB_INICIO, comp: null, grupo: null, hoja: false };
   $("#hoja").hidden = !s.hoja;
-  if (!s.hoja) { if (hojaAbierta) Calidad.fijarFoco(null); hojaAbierta = null; cerrarConfirmar(); }
+  if (!s.hoja) { if (hojaAbierta) Calidad.fijarFoco(null); hojaAbierta = null; cerrarConfirmar(); ajustesAbiertos = false; }
   const cambia = s.tab !== estado.tab || s.comp !== estado.comp || s.grupo !== estado.grupo;
   Object.assign(estado, { tab: s.tab, comp: s.comp, grupo: s.grupo });
   if (cambia) { marcarPestana(); pintar(); }
@@ -871,22 +976,21 @@ const Calidad = (() => {
   };
 })();
 
-// En la tele, junto a la hora de actualización: en qué está el motor de Ace Stream.
+// En la tele, bajo la hora: en qué está el motor de Ace Stream (una sola línea; el
+// detalle, con cuántas pruebas a la vez y los errores, va en el title).
 function mostrarMotor() {
   if (!TV) return;
-  let e = $("#motor");
-  if (!e) { const lado = $(".lado"); if (!lado) return; e = el("span", { id: "motor" }); lado.append(e); }
+  const e = $("#motor");
+  if (!e) return;
   const c = Calidad.cuenta(), est = Calidad.estadistica;
-  // Primera línea: qué pasa; segunda: cuántas pruebas a la vez (y errores, si los hay).
-  const linea1 = !Calidad.activo ? "Motor: no disponible (APK antigua)"
-    : Calidad.ultimo === "sin-motor" ? "Motor: Ace Stream no responde"
-    : Calidad.ultimo === "error" ? `Motor: error${Calidad.detalle ? " · " + Calidad.detalle : ""}`
-    : c.total ? `Motor: ${c.ok} activos de ${c.total}`
-    : Calidad.ocupado() ? "Motor: comprobando…" : "Motor: sin pruebas";
-  const linea2 = !Calidad.activo ? ""
-    : `${est.aLaVez} a la vez${est.errores ? ` · ${est.errores} errores, ${est.respuestas} respuestas` : ""}`;
-  e.replaceChildren(el("span", {}, linea1), linea2 ? el("span", {}, linea2) : null);
-  e.title = linea1;
+  const texto = !Calidad.activo ? ""
+    : Calidad.ultimo === "sin-motor" ? "Motor sin respuesta"
+    : Calidad.ultimo === "error" ? "Error del motor"
+    : c.total ? `${c.ok} de ${c.total} activos`
+    : Calidad.ocupado() ? "Comprobando…" : "";
+  e.textContent = texto;
+  e.title = !Calidad.activo ? "" : [texto, Calidad.ultimo === "error" && Calidad.detalle ? Calidad.detalle : "",
+    `${est.aLaVez} a la vez`, est.errores ? `${est.errores} errores, ${est.respuestas} respuestas` : ""].filter(Boolean).join(" · ");
 }
 
 // Los partidos en juego o a punto de empezar se comprueban solos; cada minuto se
@@ -1029,7 +1133,8 @@ const esAtras = (e) => ["GoBack", "BrowserBack", "Backspace", "Escape"].includes
 function iniciarTV() {
   // Las pestañas van arriba, junto al título.
   $("header").insertBefore($(".tabs"), $(".barra"));
-  const lado = el("div", { class: "lado" }, el("span", { id: "reloj" }), $("#estado"));
+  const lado = el("div", { class: "lado" }, el("span", { id: "reloj" }),
+    el("span", { class: "linea-estado" }, el("span", { id: "motor" }), $("#estado")));
   $("header").append(lado);
   marcarPestana();
   const reloj = () => { $("#reloj").textContent = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }); };
