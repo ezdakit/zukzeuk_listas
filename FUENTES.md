@@ -150,5 +150,10 @@ mismos ids con enlaces `acestream://`). Su `eventos.m3u` no se lee: sus ids est�
   para que no se mezclen con el canal español del mismo nombre.
 - Los ids se añaden tras los de Elcano sin repetir hashes, con la marca `(I-xxx)` en
   `ezdakit.m3u` y `ezdakit_eventos.m3u`. En la app salen como opciones I1, I2…
+- Grupo (`group-title`): el de Elcano para el mismo canal; si Elcano no lo tiene, el de su familia en
+  Elcano ("M+ Deportes 6" toma el de "M+ Deportes") o el de la tabla `GRUPOS_ICASTRESANA`
+  ("M Deportes" → MOVISTAR DEPORTES, "Liga" → LA LIGA…). Los canales de países van todos al grupo
+  INTERNACIONAL (la app lo pone al final). Los de cine, series e infantiles (grupos
+  `GRUPOS_FUERA_ICASTRESANA`) no se añaden. Los grupos salen siempre en mayúsculas.
 - Se guarda una copia en `icastresana.json`; si la descarga falla se usa mientras tenga menos de
   `ICASTRESANA_MAX_HORAS` (30 h).

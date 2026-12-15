@@ -592,7 +592,7 @@ def build_channels_m3u(elcano, path):
         marca = item.get("fuente") or "E"
         partes = [base.upper(), stars, f"({quality})" if quality else "", f"({marca}-{h[:3]})"]
         name = " ".join(p for p in partes if p)
-        tvg_id, group = attr(item.get("tvg_id") or base or "Unknown"), attr(item.get("group", ""))
+        tvg_id, group = attr(item.get("tvg_id") or base or "Unknown"), attr(item.get("group", "")).upper()
         lines.append(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{attr(name)}" group-title="{group}",{name}')
         lines.append(CHANNELS_URL_TEMPLATE.format(hash=h))
     if omitidos:
@@ -1321,15 +1321,54 @@ def cargar_icastresana():
     return entradas, f"copia {ICASTRESANA_FILE} ({edad:.0f} h)"
 
 
+# Grupos de Icastresana -> grupos de Elcano, para los canales que Elcano no tiene (los que sí, toman el de Elcano).
+GRUPOS_ICASTRESANA = {
+    "m deportes": "MOVISTAR DEPORTES", "vamos": "MOVISTAR DEPORTES", "otros m": "MOVISTAR",
+    "liga": "LA LIGA", "dazn laliga": "LA LIGA", "segunda": "HYPERMOTION",
+    "m campeones": "LIGA DE CAMPEONES", "dazn": "DAZN", "dazn eventos": "DAZN",
+    "1rfef": "RFEF TV", "eurosport": "EUROSPORT", "motor": "DEPORTES", "otros": "DEPORTES",
+}
+# Grupos de Icastresana que no son de deporte (cine, series, infantiles): se quitan si Elcano no tiene el canal.
+GRUPOS_FUERA_ICASTRESANA = {"cine y documentales", "tdt"}
+# Grupos de Icastresana que son países: todos sus canales van a un solo grupo.
+PAISES_ICASTRESANA = {
+    "alemania", "polonia", "rusia", "inglaterra", "turquia", "paisesbajos", "paises bajos", "usa",
+    "eslovaquia", "portugal", "chequia", "francia", "ukrania", "ucrania", "italia",
+}
+GRUPO_INTERNACIONAL = "INTERNACIONAL"
+
+
+def _familia(base):
+    """Nombre sin el número final, para casar "M+ Deportes 6" con "M+ Deportes" o "DAZN 4" con "DAZN 1"."""
+    return re.sub(r"\s*\d+$", "", norm(base))
+
+
+def grupo_icastresana(x):
+    """Grupo de un canal de Icastresana que Elcano no tiene, o None si se quita."""
+    g = norm(x.get("group"))
+    if g in GRUPOS_FUERA_ICASTRESANA:
+        return None
+    if g in GRUPOS_ICASTRESANA:
+        return GRUPOS_ICASTRESANA[g]
+    if g in PAISES_ICASTRESANA or (g and norm(x.get("title")).endswith(f"· {g}")):
+        return GRUPO_INTERNACIONAL
+    return (x.get("group") or "").strip().upper() or None
+
+
 def combinar_fuente(elcano, entradas, marca, grupo_defecto):
     """Copia de elcano con los ids de otra fuente añadidos (marca I, sin repetir hashes).
-    Grupo, logo y tvg-id se toman de la entrada de Elcano con el mismo nombre base; si no hay,
-    los que traiga la propia fuente."""
+    Grupo, logo y tvg-id se toman de la entrada de Elcano con el mismo nombre base. Si no hay, el grupo
+    es el de la misma familia en Elcano ("M+ Deportes 6" -> el de "M+ Deportes") o el de
+    grupo_icastresana(); los canales que no son de deporte se quitan."""
     if not entradas:
         return elcano, 0
-    por_base = {}
+    por_base, por_familia = {}, {}
     for it in elcano.get("hashes", []):
-        por_base.setdefault(norm(split_title(it.get("title"))[0]), it)
+        base = split_title(it.get("title"))[0]
+        por_base.setdefault(norm(base), it)
+        if it.get("group"):
+            por_familia.setdefault(_familia(base), it["group"])
+    quitados = 0
     vistos = {(it.get("hash") or "").strip().lower() for it in elcano.get("hashes", [])}
     extra = []
     for x in entradas:
@@ -1339,12 +1378,22 @@ def combinar_fuente(elcano, entradas, marca, grupo_defecto):
         vistos.add(h)
         base = split_title(x.get("title"))[0]
         ref = por_base.get(norm(base), {})
+        grupo = ref.get("group")
+        if not grupo:
+            grupo = grupo_icastresana(x)
+            if grupo is None:
+                quitados += 1
+                continue
+            if grupo != GRUPO_INTERNACIONAL:
+                grupo = por_familia.get(_familia(base)) or grupo
         extra.append({
             "title": x.get("title") or base, "hash": h, "fuente": marca,
-            "group": ref.get("group") or x.get("group") or grupo_defecto,
+            "group": grupo or grupo_defecto,
             "logo": ref.get("logo") or x.get("logo", ""),
             "tvg_id": ref.get("tvg_id") or base,
         })
+    if quitados:
+        log(f"{quitados} canales de la fuente {marca} quitados por no ser de deporte")
     return dict(elcano, hashes=list(elcano.get("hashes", [])) + extra), len(extra)
 
 

@@ -345,6 +345,8 @@ function cabeceraNivel(cont, texto) {
 }
 
 const ordenEs = (a, b) => a.localeCompare(b, "es", { numeric: true, sensitivity: "base" });
+// Grupos de canales en orden alfabético, con INTERNACIONAL (canales extranjeros) al final.
+const ordenGrupos = (a, b) => (a === "INTERNACIONAL") - (b === "INTERNACIONAL") || ordenEs(a, b);
 
 // Repinta la lista. En la TV, si el foco estaba en la lista, vuelve al mismo elemento
 // (o al que ocupe su sitio) para que el repintado de cada minuto y la recarga no lo muevan.
@@ -437,7 +439,7 @@ function pintarContenido() {
       if (!mapa.has(c.grupo)) mapa.set(c.grupo, []);
       mapa.get(c.grupo).push(situacionCanal(c, porId).sit);
     }
-    const grupos = [...mapa.keys()].sort(ordenEs).map((nombre) => ({ nombre, n: mapa.get(nombre).length, sit: mejorSituacion(mapa.get(nombre)) }));
+    const grupos = [...mapa.keys()].sort(ordenGrupos).map((nombre) => ({ nombre, n: mapa.get(nombre).length, sit: mejorSituacion(mapa.get(nombre)) }));
     pintarConAhora(cont, grupos, (g) => activa(g.sit), (lista) => {
       for (const { nombre, n, sit } of lista) {
         cont.append(filaGrupo(nombre || "Sin grupo", `${n} ${n === 1 ? "canal" : "canales"}`, n, sit, () => navegar({ grupo: nombre }), "grupo¦" + nombre));
