@@ -19,6 +19,7 @@ const RANGO_CALIDAD = { UHD: 0, FHD: 1, HD: 2, SD: 3, "": 4 };
 // (aunque pasen las 2 h 30 min, p. ej. prórroga y penaltis) y terminado en cuanto acabe.
 const PRONTO_MS = 30 * 60 * 1000;
 const DURACION_MS = 2.5 * 3600 * 1000;
+const PROXIMOS_MS = 24 * 3600 * 1000;
 
 // Modo TV (lo decide el script de index.html): botones grandes, mando a distancia
 // y recarga automática de las listas.
@@ -380,7 +381,11 @@ function pintarContenido() {
     if (!evs.length) return vacio(true);
     // Los que empiezan más tarde, arriba.
     const vivos = evs.filter(activo).sort((a, b) => b.inicio - a.inicio);
-    const proximos = evs.filter((ev) => ev.inicio > ahora && !activo(ev)).slice(0, 12);
+    // Próximos: todo lo que empieza en las próximas 24 h (antes solo los 12 primeros, y de
+    // madrugada la lista se cortaba a media tarde); si hay pocos, al menos los 12 siguientes.
+    const siguientes = evs.filter((ev) => ev.inicio > ahora && !activo(ev));
+    const enUnDia = siguientes.filter((ev) => ev.inicio - ahora <= PROXIMOS_MS);
+    const proximos = enUnDia.length >= 12 ? enUnDia : siguientes.slice(0, 12);
     if (vivos.length) {
       cont.append(el("h3", { class: "seccion ahora" }, "En juego o a punto de empezar"));
       for (const ev of vivos) cont.append(filaEvento(ev, ahora, true));
