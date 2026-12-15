@@ -77,7 +77,9 @@ public class Reproductor extends Activity {
     // hasta que el usuario cambie con las flechas o salga (Ramón lo pidió).
     private boolean seQuedaEnEsta;
     private boolean parado;         // se ha dado la vuelta a todas: se espera al mando
-    private boolean panelVisible = false;
+    // Información en pantalla: 0 nada, 1 recuadro pequeño arriba a la derecha, 2 además el detalle completo.
+    // OK sube un paso (y desde el detalle vuelve a nada); Atrás baja un paso.
+    private int nivelInfo = 0;
 
     private ExoPlayer player;
     private volatile int sesion;
@@ -125,7 +127,7 @@ public class Reproductor extends Activity {
         raiz.addView(centro, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
         esquina = texto(15);
-        esquina.setBackground(fondo(0xE617171B, 10));
+        esquina.setBackground(fondo(0xB817171B, 10));
         esquina.setShadowLayer(0, 0, 0, 0);
         esquina.setPadding(dp(14), dp(6), dp(14), dp(6));
         FrameLayout.LayoutParams pe = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
@@ -163,7 +165,7 @@ public class Reproductor extends Activity {
     }
 
     // Colores de la web (styles.css): tarjeta, línea, texto y texto suave.
-    private static final int TARJETA = 0xF217171B, CAJA = 0xFF202026, TEXTO = 0xFFF4F4F5, SUAVE = 0xFFA1A1AA;
+    private static final int TARJETA = 0xB817171B, CAJA = 0x99303038, TEXTO = 0xFFF4F4F5, SUAVE = 0xFFA1A1AA;
 
     private TextView rotulo(int sp, int color, boolean negrita) {
         TextView t = new TextView(this);
@@ -177,12 +179,12 @@ public class Reproductor extends Activity {
         LinearLayout p = new LinearLayout(this);
         p.setOrientation(LinearLayout.VERTICAL);
         p.setBackground(fondo(TARJETA, 18));
-        p.setPadding(dp(24), dp(18), dp(24), dp(18));
+        p.setPadding(dp(18), dp(12), dp(18), dp(12));
 
-        panelTitulo = rotulo(20, TEXTO, true);
+        panelTitulo = rotulo(17, TEXTO, true);
         p.addView(panelTitulo);
-        panelSub = rotulo(14, SUAVE, false);
-        panelSub.setPadding(0, dp(2), 0, dp(12));
+        panelSub = rotulo(13, SUAVE, false);
+        panelSub.setPadding(0, 0, 0, dp(8));
         p.addView(panelSub);
 
         LinearLayout fila = new LinearLayout(this);
@@ -192,28 +194,28 @@ public class Reproductor extends Activity {
             LinearLayout caja = new LinearLayout(this);
             caja.setOrientation(LinearLayout.VERTICAL);
             caja.setBackground(fondo(CAJA, 12));
-            caja.setPadding(dp(14), dp(10), dp(14), dp(10));
+            caja.setPadding(dp(12), dp(6), dp(12), dp(6));
             TextView n = rotulo(12, SUAVE, false);
             n.setText(nombres[i]);
             caja.addView(n);
-            datos[i] = rotulo(18, TEXTO, true);
+            datos[i] = rotulo(15, TEXTO, true);
             datos[i].setSingleLine(true);
             datos[i].setEllipsize(android.text.TextUtils.TruncateAt.END);
             caja.addView(datos[i]);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            if (i > 0) lp.setMargins(dp(10), 0, 0, 0);
+            if (i > 0) lp.setMargins(dp(8), 0, 0, 0);
             fila.addView(caja, lp);
         }
         p.addView(fila);
 
-        panelExtra = rotulo(13, SUAVE, false);
-        panelExtra.setPadding(0, dp(10), 0, 0);
+        panelExtra = rotulo(12, SUAVE, false);
+        panelExtra.setPadding(0, dp(6), 0, 0);
         p.addView(panelExtra);
 
         LinearLayout ayuda = new LinearLayout(this);
         ayuda.setOrientation(LinearLayout.HORIZONTAL);
-        ayuda.setPadding(0, dp(12), 0, 0);
-        String[][] teclas = {{"OK", "Ocultar"}, {"Atrás", "Ocultar"}, {"OK largo", "Ir al directo"},
+        ayuda.setPadding(0, dp(8), 0, 0);
+        String[][] teclas = {{"OK", "Ocultar"}, {"Atrás", "Menos info"}, {"OK largo", "Ir al directo"},
                 {"← →", "Otra opción"}, {"↑", "La de más usuarios"}, {"↓", "Abrir fuera"}};
         for (String[] k : teclas) {
             TextView tecla = rotulo(12, TEXTO, true);
@@ -543,8 +545,8 @@ public class Reproductor extends Activity {
         String codigo = nombres[actual];
         esquina.setText("● " + codigo + " · " + peers + " usuarios · " + velocidad(vel));
         // Por defecto la pantalla va limpia; OK enseña la información.
-        esquina.setVisibility(panelVisible ? View.VISIBLE : View.GONE);
-        if (!panelVisible) { panel.setVisibility(View.GONE); return; }
+        esquina.setVisibility(nivelInfo >= 1 ? View.VISIBLE : View.GONE);
+        if (nivelInfo < 2) { panel.setVisibility(View.GONE); return; }
         panel.setVisibility(View.VISIBLE);
         panelTitulo.setText(titulo.length() > 0 ? titulo : codigo);
         panelSub.setText("Opción " + (actual + 1) + " de " + ids.length + " · " + codigo
@@ -614,18 +616,18 @@ public class Reproductor extends Activity {
     @Override
     public boolean onKeyUp(int codigo, KeyEvent ev) {
         if (esOK(codigo)) {
-            if (!okLargo && !ev.isCanceled()) { panelVisible = !panelVisible; pintar(); }
+            if (!okLargo && !ev.isCanceled()) { nivelInfo = (nivelInfo + 1) % 3; pintar(); }
             okLargo = false;
             return true;
         }
         return super.onKeyUp(codigo, ev);
     }
 
-    /** Con los detalles abiertos, Atrás solo los quita (no cierra el reproductor). */
+    /** Con información en pantalla, Atrás la quita paso a paso (no cierra el reproductor). */
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (panelVisible) { panelVisible = false; pintar(); return; }
+        if (nivelInfo > 0) { nivelInfo--; pintar(); return; }
         super.onBackPressed();
     }
 
