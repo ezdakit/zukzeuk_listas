@@ -14,6 +14,7 @@ import android.view.SurfaceView;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.media3.common.MediaItem;
@@ -49,7 +50,11 @@ public class Reproductor extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private FrameLayout raiz;
     private SurfaceView superficie;
-    private TextView esquina, panel, centro;
+    private TextView esquina, centro;
+    // Panel de detalles (OK): título, opción, cuatro datos y ayuda de teclas.
+    private LinearLayout panel;
+    private TextView panelTitulo, panelSub, panelExtra;
+    private final TextView[] datos = new TextView[4];
 
     private String titulo;
     private String[] ids, nombres;
@@ -120,18 +125,18 @@ public class Reproductor extends Activity {
         raiz.addView(centro, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
         esquina = texto(15);
-        esquina.setBackground(fondo());
-        esquina.setPadding(dp(10), dp(4), dp(10), dp(4));
+        esquina.setBackground(fondo(0xE617171B, 10));
+        esquina.setShadowLayer(0, 0, 0, 0);
+        esquina.setPadding(dp(14), dp(6), dp(14), dp(6));
         FrameLayout.LayoutParams pe = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
-        pe.setMargins(0, dp(16), dp(24), 0);
+        pe.setMargins(0, dp(24), dp(32), 0);
         raiz.addView(esquina, pe);
 
-        panel = texto(16);
-        panel.setBackground(fondo());
-        panel.setPadding(dp(16), dp(12), dp(16), dp(12));
-        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(dp(420), -2, Gravity.BOTTOM | Gravity.START);
-        pp.setMargins(dp(24), 0, 0, dp(24));
+        panel = crearPanel();
+        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        pp.setMargins(dp(32), 0, dp(32), dp(24));
         raiz.addView(panel, pp);
+        panel.setVisibility(View.GONE);
 
         setContentView(raiz);
         Motor.ocupado = true;
@@ -150,11 +155,85 @@ public class Reproductor extends Activity {
         return t;
     }
 
-    private GradientDrawable fondo() {
+    private GradientDrawable fondo(int color, int radio) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(0xB0000000);
-        g.setCornerRadius(dp(8));
+        g.setColor(color);
+        g.setCornerRadius(dp(radio));
         return g;
+    }
+
+    // Colores de la web (styles.css): tarjeta, línea, texto y texto suave.
+    private static final int TARJETA = 0xF217171B, CAJA = 0xFF202026, TEXTO = 0xFFF4F4F5, SUAVE = 0xFFA1A1AA;
+
+    private TextView rotulo(int sp, int color, boolean negrita) {
+        TextView t = new TextView(this);
+        t.setTextColor(color);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        if (negrita) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        return t;
+    }
+
+    private LinearLayout crearPanel() {
+        LinearLayout p = new LinearLayout(this);
+        p.setOrientation(LinearLayout.VERTICAL);
+        p.setBackground(fondo(TARJETA, 18));
+        p.setPadding(dp(24), dp(18), dp(24), dp(18));
+
+        panelTitulo = rotulo(20, TEXTO, true);
+        p.addView(panelTitulo);
+        panelSub = rotulo(14, SUAVE, false);
+        panelSub.setPadding(0, dp(2), 0, dp(12));
+        p.addView(panelSub);
+
+        LinearLayout fila = new LinearLayout(this);
+        fila.setOrientation(LinearLayout.HORIZONTAL);
+        String[] nombres = {"Usuarios", "Bajada", "Retraso sobre el directo", "Motor"};
+        for (int i = 0; i < 4; i++) {
+            LinearLayout caja = new LinearLayout(this);
+            caja.setOrientation(LinearLayout.VERTICAL);
+            caja.setBackground(fondo(CAJA, 12));
+            caja.setPadding(dp(14), dp(10), dp(14), dp(10));
+            TextView n = rotulo(12, SUAVE, false);
+            n.setText(nombres[i]);
+            caja.addView(n);
+            datos[i] = rotulo(18, TEXTO, true);
+            datos[i].setSingleLine(true);
+            datos[i].setEllipsize(android.text.TextUtils.TruncateAt.END);
+            caja.addView(datos[i]);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (i > 0) lp.setMargins(dp(10), 0, 0, 0);
+            fila.addView(caja, lp);
+        }
+        p.addView(fila);
+
+        panelExtra = rotulo(13, SUAVE, false);
+        panelExtra.setPadding(0, dp(10), 0, 0);
+        p.addView(panelExtra);
+
+        LinearLayout ayuda = new LinearLayout(this);
+        ayuda.setOrientation(LinearLayout.HORIZONTAL);
+        ayuda.setPadding(0, dp(12), 0, 0);
+        String[][] teclas = {{"OK", "Ocultar"}, {"Atrás", "Ocultar"}, {"OK largo", "Ir al directo"},
+                {"← →", "Otra opción"}, {"↑", "La de más usuarios"}, {"↓", "Abrir fuera"}};
+        for (String[] k : teclas) {
+            TextView tecla = rotulo(12, TEXTO, true);
+            tecla.setText(k[0]);
+            tecla.setBackground(fondo(CAJA, 6));
+            tecla.setPadding(dp(8), dp(2), dp(8), dp(2));
+            ayuda.addView(tecla);
+            TextView que = rotulo(12, SUAVE, false);
+            que.setText(k[1]);
+            que.setPadding(dp(6), dp(2), dp(18), dp(2));
+            ayuda.addView(que);
+        }
+        p.addView(ayuda);
+        return p;
+    }
+
+    /** 4100 KB/s → "4,1 MB/s"; 850 → "850 KB/s". */
+    private static String velocidad(int kb) {
+        if (kb < 1000) return kb + " KB/s";
+        return String.format(java.util.Locale.forLanguageTag("es-ES"), "%.1f MB/s", kb / 1024f);
     }
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
@@ -462,25 +541,28 @@ public class Reproductor extends Activity {
     private void pintar() {
         if (ids.length == 0) return;
         String codigo = nombres[actual];
-        esquina.setText(codigo + " · " + peers + " peers · " + vel + " KB/s");
+        esquina.setText("● " + codigo + " · " + peers + " usuarios · " + velocidad(vel));
         // Por defecto la pantalla va limpia; OK enseña la información.
         esquina.setVisibility(panelVisible ? View.VISIBLE : View.GONE);
         if (!panelVisible) { panel.setVisibility(View.GONE); return; }
         panel.setVisibility(View.VISIBLE);
-        StringBuilder t = new StringBuilder();
-        if (titulo.length() > 0) t.append(titulo).append('\n');
-        t.append("Opción ").append(actual + 1).append(" de ").append(ids.length).append(": ").append(codigo).append('\n');
-        t.append("Peers: ").append(peers).append(" · bajada ").append(vel).append(" KB/s · subida ").append(velSubida).append(" KB/s\n");
-        t.append("Motor: ").append(estadoMotor.length() > 0 ? estadoMotor : "…")
-                .append(" · descargado ").append(descargado / (1024 * 1024)).append(" MB\n");
+        panelTitulo.setText(titulo.length() > 0 ? titulo : codigo);
+        panelSub.setText("Opción " + (actual + 1) + " de " + ids.length + " · " + codigo
+                + " · motor " + (Ajustes.motorInterno() ? "interno" : "externo"));
+        datos[0].setText(String.valueOf(peers));
+        datos[1].setText(velocidad(vel) + " · ↑ " + velocidad(velSubida));
+        String retraso = "…";
         if (player != null && huboImagen) {
             long colchon = Math.max(0, player.getBufferedPosition() - player.getCurrentPosition()) / 1000;
-            t.append("Retraso del reproductor: ").append(colchon).append(" s\n");
+            retraso = colchon + " s";
         }
-        for (String h : historial) t.append("· ").append(h).append('\n');
-        if (ultimaPrueba.length() > 0) t.append("Última prueba: ").append(ultimaPrueba).append('\n');
-        t.append("OK: ocultar · OK largo: al directo · ←/→: otra opción · ↑: la de más peers · ↓: abrir en Ace Stream");
-        panel.setText(t.toString());
+        datos[2].setText(retraso);
+        datos[3].setText((estadoMotor.length() > 0 ? estadoMotor : "…") + " · " + descargado / (1024 * 1024) + " MB");
+        StringBuilder t = new StringBuilder();
+        for (String h : historial) { if (t.length() > 0) t.append('\n'); t.append("· ").append(h); }
+        if (ultimaPrueba.length() > 0) { if (t.length() > 0) t.append('\n'); t.append("Última prueba: ").append(ultimaPrueba); }
+        panelExtra.setText(t.toString());
+        panelExtra.setVisibility(t.length() > 0 ? View.VISIBLE : View.GONE);
     }
 
     // ------------------------------------------------------------------ mando

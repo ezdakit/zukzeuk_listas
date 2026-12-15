@@ -11,7 +11,7 @@ import java.io.RandomAccessFile;
 import java.util.Map;
 
 /**
- * Motor de Ace Stream propio (APK de prueba con Outpace, código abierto en Rust).
+ * Motor de Ace Stream propio (Outpace, código abierto en Rust).
  * El binario va en el APK como lib/ABI/liboutpace.so: Android lo deja en
  * nativeLibraryDir, que es el único sitio desde el que una app puede ejecutar un
  * programa. Se arranca como proceso aparte escuchando en Ajustes.PUERTO_INTERNO
