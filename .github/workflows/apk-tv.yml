@@ -109,19 +109,22 @@ jobs:
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_CLAVE" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$almacen"
             clave="$KEYSTORE_CLAVE"
-            echo "Firma: la del secreto ANDROID_KEYSTORE_B64"
+            # El alias puede ser cualquiera (p. ej. un .pfx hecho en Windows): se lee del almacén.
+            alias="$(keytool -list -keystore "$almacen" -storepass "$clave" 2>/dev/null | grep -i PrivateKeyEntry | head -1 | cut -d, -f1)"
+            echo "Firma: la del secreto ANDROID_KEYSTORE_B64 (alias $alias)"
           else
             clave="$(openssl rand -hex 16)"
             keytool -genkeypair -keystore "$almacen" -storepass "$clave" -keypass "$clave" \
               -alias kiroltv -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=KirolEmanaldiak TV" -noprompt
+            alias=kiroltv
             echo "::warning::Sin secreto ANDROID_KEYSTORE_B64: firma nueva en cada compilación (para actualizar hay que desinstalar antes)."
           fi
           echo "::add-mask::$clave"
           {
             echo "FIRMA_ALMACEN=$almacen"
             echo "FIRMA_CLAVE=$clave"
-            echo "FIRMA_ALIAS=kiroltv"
+            echo "FIRMA_ALIAS=$alias"
           } >> "$GITHUB_ENV"
 
       - name: Compilar
