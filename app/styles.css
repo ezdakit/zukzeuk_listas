@@ -2,7 +2,7 @@
 :root {
   --fondo: #0B0B0D; --tarjeta: #17171B; --caja: #202026; --linea: #24242A; --chip: #26262C;
   --texto: #F4F4F5; --suave: #A1A1AA; --apagado: #71717A;
-  --acento: #E11D2A; --verde: #34D399; --verde-fondo: #0F2A21; --ambar: #FBBF24; --ambar-fondo: #2A2111;
+  --acento: #E11D2A; --verde: #1e9e4a; --verde-fondo: #1e9e4a; --ambar: #FBBF24; --ambar-fondo: #2A2111;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -77,7 +77,7 @@ h2.nivel { margin: 6px 0 10px; font-size: 18px; font-weight: 700; }
 .etq.en-juego { background: var(--acento); color: #fff; }
 .etq.pronto { background: var(--ambar-fondo); color: var(--ambar); }
 .etq.terminado { background: var(--chip); color: var(--apagado); }
-.etq.activo { background: var(--verde-fondo); color: var(--verde); }
+.etq.activo { background: var(--verde); color: #fff; }
 .etq.sin-senal { background: var(--chip); color: var(--apagado); }
 .etq.marcador { font-variant-numeric: tabular-nums; }
 
@@ -103,7 +103,7 @@ h2.nivel { margin: 6px 0 10px; font-size: 18px; font-weight: 700; }
 /* Disponibilidad comprobada con el motor de la tele: número de usuarios, más ancho cuantos más */
 .disp { align-self: center; font-size: 12px; font-weight: 700; padding: 0 .6em; height: 1.85em; display: inline-flex;
   align-items: center; justify-content: center; border-radius: .45em; white-space: nowrap; }
-.disp.ok { background: var(--verde-fondo); color: var(--verde); box-sizing: border-box; }
+.disp.ok { background: var(--verde); color: #fff; box-sizing: border-box; }
 .disp.mal { background: var(--chip); color: var(--apagado); }
 .disp.probando { color: var(--apagado); }
 .disp.ko { background: var(--ambar-fondo); color: var(--ambar); }
