@@ -478,7 +478,7 @@ function abrir(titulo, sub, opciones) {
   if (TV) enfocar($("#opciones a"));
 }
 
-// Etiqueta naranja en la lista (solo TV con motor): cuántas opciones funcionan
+// Etiqueta naranja en la lista (solo en la APK con motor): cuántas opciones funcionan
 // ("3 ACTIVOS") o "SIN SEÑAL" si se han probado todas y ninguna va.
 // Ids marcados a mano como defectuosos (vídeo que se repite, se corta…): pulsación
 // larga de OK en la tele, o pulsación larga en el móvil. Duran 2 horas y se quitan igual.
@@ -643,7 +643,7 @@ function pintarAjustes(a, focoClave) {
   filas.push(el("li", { class: "grupo" }, "VERSIÓN"));
   filas.push(el("li", { class: "dato" }, `App ${VERSION_APP} · APK ${a.version || APK || "?"}`));
   $("#opciones").replaceChildren(...filas);
-  $("#hoja-pie").textContent = "OK cambia el valor · Atrás cierra";
+  $("#hoja-pie").textContent = TV ? "OK cambia el valor · Atrás cierra" : "Toca una fila para cambiar el valor";
   if (TV) enfocar((focoClave && $(`#opciones [data-clave="${focoClave}"]`)) || $("#opciones .ajuste"));
 }
 function abrirAjustes() {
@@ -698,9 +698,9 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
 }));
 $("#buscar").addEventListener("input", (e) => { estado.filtro = e.target.value; pintar(); });
 $("#recargar").addEventListener("click", cargar);
-// Botón del engranaje (solo en la APK de la tele): abre los ajustes. Con APK nueva son
+// Botón del engranaje (solo en la APK, en la tele y en el móvil): abre los ajustes. Con APK nueva son
 // parte de la web (abrirAjustes, más abajo); con la APK de prueba antigua, su pantalla.
-if (TV && window.KirolMotor && (typeof window.KirolMotor.ajustes === "function" ||
+if (window.KirolMotor && (typeof window.KirolMotor.ajustes === "function" ||
     (typeof window.KirolMotor.tieneAjustes === "function" && (() => { try { return window.KirolMotor.tieneAjustes(); } catch (e) { return false; } })()))) {
   const b = $("#ajustes");
   b.hidden = false;
@@ -710,7 +710,7 @@ if (TV && window.KirolMotor && (typeof window.KirolMotor.ajustes === "function" 
     try { window.KirolMotor.abrirAjustes(); } catch (e) { /* nada */ }
   });
 }
-// Botón "Motor" (solo en la APK de la tele): dice si el motor está encendido y, si es
+// Botón "Motor" (solo en la APK, en la tele y en el móvil): dice si el motor está encendido y, si es
 // uno externo (AceServe), abre su app para pararlo y arrancarlo.
 // Al volver a la app, las pruebas empiezan de nuevo (ver Calidad.reiniciar).
 let motorTocado = false;
@@ -724,7 +724,7 @@ function alVolverDelMotor() {
 }
 // La APK la llama al volver a primer plano (por si la página no se entera de que estuvo oculta).
 window.alVolverApp = alVolverDelMotor;
-if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function") {
+if (window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function") {
   const b = $("#abrir-motor");
   b.hidden = false;
   b.addEventListener("click", () => {
@@ -734,7 +734,7 @@ if (TV && window.KirolMotor && typeof window.KirolMotor.abrirMotor === "function
   setInterval(vigilarMotor, 10 * 1000);
   vigilarMotor();
 }
-// Botón VPN (solo en la APK de la tele): enciende o apaga la VPN de la app, que lleva
+// Botón VPN (solo en la APK, en la tele y en el móvil): enciende o apaga la VPN de la app, que lleva
 // también el tráfico de AceServe. La APK recuerda cómo se dejó. Verde "VPN ON" cuando
 // está conectada; sin color "VPN OFF" si no; "VPN …" mientras conecta.
 let vpnAntes = null;
@@ -751,7 +751,7 @@ function pintarBotonVpn() {
   vpnAntes = e;
 }
 window.alCambiarVpn = pintarBotonVpn;
-if (TV && window.KirolMotor && typeof window.KirolMotor.vpnEstado === "function") {
+if (window.KirolMotor && typeof window.KirolMotor.vpnEstado === "function") {
   const b = $("#vpn");
   b.hidden = false;
   b.addEventListener("click", () => {
@@ -816,12 +816,12 @@ document.addEventListener("visibilitychange", () => {
   } else Calidad.pausar();
 });
 
-// ---------------------------------------------------------------- calidad de los ids (solo APK de la tele)
+// ---------------------------------------------------------------- calidad de los ids (solo en la APK)
 // La APK expone window.KirolMotor, que pregunta al motor de Ace Stream del aparato
 // (127.0.0.1:6878) si un id arranca y con cuántos peers. Se prueban 3 a la vez; el
 // resultado vale RECIENTE_MS. Mientras se ve un canal (app en segundo plano) se pausa.
 const Calidad = (() => {
-  const motor = TV && window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
+  const motor = window.KirolMotor && typeof window.KirolMotor.comprobar === "function" ? window.KirolMotor : null;
   // Un resultado se enseña durante RECIENTE_MS; mientras tanto se va renovando.
   const RECIENTE_MS = 10 * 60 * 1000;
   // Cada cuánto se repite como mucho un mismo id: con un partido abierto, sin parar;
@@ -983,10 +983,9 @@ const Calidad = (() => {
   };
 })();
 
-// En la tele, bajo la hora: en qué está el motor de Ace Stream (una sola línea; el
+// En la tele, bajo la hora (en el móvil, bajo el buscador): en qué está el motor de Ace Stream (una sola línea; el
 // detalle, con cuántas pruebas a la vez y los errores, va en el title).
 function mostrarMotor() {
-  if (!TV) return;
   const e = $("#motor");
   if (!e) return;
   const c = Calidad.cuenta(), est = Calidad.estadistica;
@@ -1056,6 +1055,8 @@ if ("serviceWorker" in navigator) {
 }
 history.replaceState(TV ? { ...instantanea(), arriba: true } : instantanea(), "");
 if (TV) iniciarTV();
+// En el móvil con la APK, la línea del motor va bajo el buscador.
+else if (Calidad.activo) $(".barra").after(el("p", { id: "motor", class: "motor-movil" }));
 cargar();
 
 // ---------------------------------------------------------------- TV y mando a distancia
