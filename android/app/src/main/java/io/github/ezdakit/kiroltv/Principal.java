@@ -1,8 +1,12 @@
 package io.github.ezdakit.kiroltv;
 
 import android.app.Activity;
+import android.app.UiModeManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -46,6 +50,8 @@ public class Principal extends Activity {
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        // En la tele, apaisada; en el móvil, la orientación del teléfono (vertical).
+        if (esTele()) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
@@ -54,6 +60,8 @@ public class Principal extends Activity {
         ajustes.setJavaScriptEnabled(true);
         ajustes.setDomStorageEnabled(true);
         // La web reconoce esta marca y se pone en modo TV aunque se pierda el ?tv=1.
+        // En el móvil la marca se queda (la web enseña la versión de la APK), pero se abre
+        // con ?movil=1 para que la web salga como en el móvil y no en modo TV.
         ajustes.setUserAgentString(ajustes.getUserAgentString() + " KirolEmanaldiakTV/" + BuildConfig.VERSION_NAME);
 
         // APK de prueba con motor propio (Outpace): se arranca aquí y vive con la app.
@@ -109,7 +117,17 @@ public class Principal extends Activity {
 
     private void cargarInicio() {
         limpiarHistorial = true;
-        web.loadUrl(BuildConfig.URL_APP);
+        web.loadUrl(esTele() ? BuildConfig.URL_APP
+            : BuildConfig.URL_APP + (BuildConfig.URL_APP.contains("?") ? "&" : "?") + "movil=1");
+    }
+
+    /** Tele (Android TV / Google TV / Fire TV) o caja sin pantalla táctil. */
+    private boolean esTele() {
+        UiModeManager modo = (UiModeManager) getSystemService(UI_MODE_SERVICE);
+        if (modo != null && modo.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) return true;
+        PackageManager pm = getPackageManager();
+        return pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+            || !pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
     }
 
     /** Las páginas web se abren dentro; el resto (acestream://, intent://…) en su app. */
