@@ -9,6 +9,8 @@
 // El APK de la tele abre siempre esta página, y esta manda a la app.
 // Si la app cambia de sitio, basta con cambiar DESTINO (no hay que reinstalar el APK).
 var DESTINO = "https://ezdakit.github.io/zukzeuk_listas/app/?tv=1";
+// La APK instalada en un móvil llega con ?movil=1: ahí la app sale como en el móvil.
+if (/[?&]movil=1/.test(location.search)) DESTINO = DESTINO.replace("tv=1", "tv=0");
 location.replace(DESTINO);
 </script>
 </head>
