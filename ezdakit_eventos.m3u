@@ -1,22 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (MOVISTAR PLUS) (I-671)",13:00 - Sorteo Octavos de Final (MOVISTAR PLUS) (I-671)
-http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (MOVISTAR PLUS) (I-fa9)",13:00 - Sorteo Octavos de Final (MOVISTAR PLUS) (I-fa9)
-http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (RFEF TV) (FHD) (b2f)",13:00 - Sorteo Octavos de Final (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (RFEF TV) (FHD) (83c)",13:00 - Sorteo Octavos de Final (RFEF TV) (FHD) (83c)
-http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (Teledeporte) (HD) (fb0)",13:00 - Sorteo Octavos de Final (Teledeporte) (HD) (fb0)
-http://127.0.0.1:6878/ace/getstream?id=fb0579e07e6d8400912aac2513c3b64b0eb62649
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (Teledeporte) (FHD) (724)",13:00 - Sorteo Octavos de Final (Teledeporte) (FHD) (724)
-http://127.0.0.1:6878/ace/getstream?id=724bd560abd94bae7cb31044c962b373df6a7097
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (Teledeporte) (FHD) (491)",13:00 - Sorteo Octavos de Final (Teledeporte) (FHD) (491)
-http://127.0.0.1:6878/ace/getstream?id=491a83f7e52cecab268e3b9adbcf845846ba704a
-#EXTINF:-1 group-title="18/12/2026 | Copa del Rey" tvg-name="13:00 - Sorteo Octavos de Final (Teledeporte) (I-404)",13:00 - Sorteo Octavos de Final (Teledeporte) (I-404)
-http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
 #EXTINF:-1 group-title="18/12/2026 | Liga U Primera Fase" tvg-name="16:00 - Barça Basket B vs Casademont Zaragoza B (DAZN Baloncesto) (FHD) (040)",16:00 - Barça Basket B vs Casademont Zaragoza B (DAZN Baloncesto) (FHD) (040)
 http://127.0.0.1:6878/ace/getstream?id=040f24b2a366bf34fa97a9f264f76439a69bb7f0
 #EXTINF:-1 group-title="18/12/2026 | Liga U Primera Fase" tvg-name="16:00 - Barça Basket B vs Casademont Zaragoza B (Teledeporte) (HD) (fb0)",16:00 - Barça Basket B vs Casademont Zaragoza B (Teledeporte) (HD) (fb0)
@@ -43,10 +27,10 @@ http://127.0.0.1:6878/ace/getstream?id=1196d74ed907fb09f2f5682de810b3fe18d9b4e4
 http://127.0.0.1:6878/ace/getstream?id=1735ff3141fa3820090fad58dc548a1390accae9
 #EXTINF:-1 group-title="18/12/2026 | PNC Championship" tvg-name="18:00 - Jornada 1 (M+ Golf) (I-872)",18:00 - Jornada 1 (M+ Golf) (I-872)
 http://127.0.0.1:6878/ace/getstream?id=872608e734992db636eb79426802cd08f4029afb
-#EXTINF:-1 group-title="18/12/2026 | Primera Federación Grupo 2" tvg-name="19:00 - Atlético Madrileño vs Algeciras CF (RFEF TV) (FHD) (b2f)",19:00 - Atlético Madrileño vs Algeciras CF (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="18/12/2026 | Primera Federación Grupo 2" tvg-name="19:00 - Atlético Madrileño vs Algeciras CF (RFEF TV) (FHD) (83c)",19:00 - Atlético Madrileño vs Algeciras CF (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="18/12/2026 | Primera Federación Grupo 2" tvg-name="19:00 - Atlético Madrileño vs Algeciras CF (RFEF TV) (FHD) (b2f)",19:00 - Atlético Madrileño vs Algeciras CF (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="18/12/2026 | Liga ASOBAL" tvg-name="19:00 - BM Granollers vs BM Torrelavega (Eurosport 2) (HD) (2e6)",19:00 - BM Granollers vs BM Torrelavega (Eurosport 2) (HD) (2e6)
 http://127.0.0.1:6878/ace/getstream?id=2e6ce2974bc3be1d29511638a828abb5efe3adfc
 #EXTINF:-1 group-title="18/12/2026 | Liga ASOBAL" tvg-name="19:00 - BM Granollers vs BM Torrelavega (Eurosport 2) (I-32f)",19:00 - BM Granollers vs BM Torrelavega (Eurosport 2) (I-32f)
@@ -93,10 +77,10 @@ http://127.0.0.1:6878/ace/getstream?id=97630f86166fc60877097cd7af1dee1b895af7f6
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="18/12/2026 | Serie A Italiana" tvg-name="20:45 - US Lecce vs Inter Milan (M+ Vamos) (I-862)",20:45 - US Lecce vs Inter Milan (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="18/12/2026 | Primera Federación Grupo 2" tvg-name="21:15 - UD Ibiza vs Real Murcia (RFEF TV) (FHD) (b2f)",21:15 - UD Ibiza vs Real Murcia (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="18/12/2026 | Primera Federación Grupo 2" tvg-name="21:15 - UD Ibiza vs Real Murcia (RFEF TV) (FHD) (83c)",21:15 - UD Ibiza vs Real Murcia (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="18/12/2026 | Primera Federación Grupo 2" tvg-name="21:15 - UD Ibiza vs Real Murcia (RFEF TV) (FHD) (b2f)",21:15 - UD Ibiza vs Real Murcia (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Liga Prime Torneo Apertura" tvg-name="12:00 - Jimbee Cartagena FS vs Palma Futsal (Teledeporte) (HD) (fb0)",12:00 - Jimbee Cartagena FS vs Palma Futsal (Teledeporte) (HD) (fb0)
 http://127.0.0.1:6878/ace/getstream?id=fb0579e07e6d8400912aac2513c3b64b0eb62649
 #EXTINF:-1 group-title="19/12/2026 | Liga Prime Torneo Apertura" tvg-name="12:00 - Jimbee Cartagena FS vs Palma Futsal (Teledeporte) (FHD) (724)",12:00 - Jimbee Cartagena FS vs Palma Futsal (Teledeporte) (FHD) (724)
@@ -109,10 +93,10 @@ http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
 http://127.0.0.1:6878/ace/getstream?id=29373dc3f35d0e85e89a2272a1d8b0ed96089e9d
 #EXTINF:-1 group-title="19/12/2026 | Liga U Primera Fase" tvg-name="12:00 - Valencia Basket B vs Fundación CB Canarias (DAZN Baloncesto 3) (FHD) (708)",12:00 - Valencia Basket B vs Fundación CB Canarias (DAZN Baloncesto 3) (FHD) (708)
 http://127.0.0.1:6878/ace/getstream?id=7085827d36614e2175b0b20481da844b14b31734
-#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="13:00 - Ponferradina vs Bilbao Athletic (RFEF TV) (FHD) (b2f)",13:00 - Ponferradina vs Bilbao Athletic (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="13:00 - Ponferradina vs Bilbao Athletic (RFEF TV) (FHD) (83c)",13:00 - Ponferradina vs Bilbao Athletic (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="13:00 - Ponferradina vs Bilbao Athletic (RFEF TV) (FHD) (b2f)",13:00 - Ponferradina vs Bilbao Athletic (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Premier League" tvg-name="13:30 - Brentford vs Newcastle (DAZN 1) (HD) (9e3)",13:30 - Brentford vs Newcastle (DAZN 1) (HD) (9e3)
 http://127.0.0.1:6878/ace/getstream?id=9e3ed583125d71b589ee494db66bc1398f7c5048
 #EXTINF:-1 group-title="19/12/2026 | Premier League" tvg-name="13:30 - Brentford vs Newcastle (DAZN 1) (FHD) (bd9)",13:30 - Brentford vs Newcastle (DAZN 1) (FHD) (bd9)
@@ -167,10 +151,10 @@ http://127.0.0.1:6878/ace/getstream?id=83e226fc944208982f253a9f37850baa098eb6d0
 http://127.0.0.1:6878/ace/getstream?id=d709d8817a70308ca71cc66cd94140ad09da4040
 #EXTINF:-1 group-title="19/12/2026 | Liga Femenina Endesa Liga Regular" tvg-name="16:30 - Ensino Lugo vs Movistar Estudiantes (M+ Baloncesto 2) (FHD) (87d)",16:30 - Ensino Lugo vs Movistar Estudiantes (M+ Baloncesto 2) (FHD) (87d)
 http://127.0.0.1:6878/ace/getstream?id=87d88b2a8941d423409d18269526c7edad72b892
-#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 2" tvg-name="16:30 - Real Zaragoza vs Hércules (RFEF TV) (FHD) (b2f)",16:30 - Real Zaragoza vs Hércules (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 2" tvg-name="16:30 - Real Zaragoza vs Hércules (RFEF TV) (FHD) (83c)",16:30 - Real Zaragoza vs Hércules (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 2" tvg-name="16:30 - Real Zaragoza vs Hércules (RFEF TV) (FHD) (b2f)",16:30 - Real Zaragoza vs Hércules (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Liga ASOBAL" tvg-name="16:45 - Ángel Ximénez Puente Genil vs Balonmano Caserío Ciudad Real (Teledeporte) (HD) (fb0)",16:45 - Ángel Ximénez Puente Genil vs Balonmano Caserío Ciudad Real (Teledeporte) (HD) (fb0)
 http://127.0.0.1:6878/ace/getstream?id=fb0579e07e6d8400912aac2513c3b64b0eb62649
 #EXTINF:-1 group-title="19/12/2026 | Liga ASOBAL" tvg-name="16:45 - Ángel Ximénez Puente Genil vs Balonmano Caserío Ciudad Real (Teledeporte) (FHD) (724)",16:45 - Ángel Ximénez Puente Genil vs Balonmano Caserío Ciudad Real (Teledeporte) (FHD) (724)
@@ -233,10 +217,10 @@ http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
 http://127.0.0.1:6878/ace/getstream?id=7921c46778b57ffbf7d4973978afe883bd25399e
 #EXTINF:-1 group-title="19/12/2026 | Bundesliga" tvg-name="18:30 - RB Leipzig vs Borussia Dortmund (M+ Vamos 3) (FHD) (12e)",18:30 - RB Leipzig vs Borussia Dortmund (M+ Vamos 3) (FHD) (12e)
 http://127.0.0.1:6878/ace/getstream?id=12e561101fd56f7f0967be18e459e89b1f00ad20
-#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="18:45 - Cultural Leonesa vs Real Avilés (RFEF TV) (FHD) (b2f)",18:45 - Cultural Leonesa vs Real Avilés (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="18:45 - Cultural Leonesa vs Real Avilés (RFEF TV) (FHD) (83c)",18:45 - Cultural Leonesa vs Real Avilés (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="18:45 - Cultural Leonesa vs Real Avilés (RFEF TV) (FHD) (b2f)",18:45 - Cultural Leonesa vs Real Avilés (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Liga Femenina Endesa Liga Regular" tvg-name="19:00 - Celta Baloncesto vs Perfumerías Avenida (M+ Baloncesto 3) (FHD) (6ae)",19:00 - Celta Baloncesto vs Perfumerías Avenida (M+ Baloncesto 3) (FHD) (6ae)
 http://127.0.0.1:6878/ace/getstream?id=6aea00f932e280cd2a642e6eabe4376dfcfedb71
 #EXTINF:-1 group-title="19/12/2026 | Liga Femenina Endesa Liga Regular" tvg-name="19:00 - Celta Baloncesto vs Perfumerías Avenida (M+ Baloncesto 3) (FHD) (8b9)",19:00 - Celta Baloncesto vs Perfumerías Avenida (M+ Baloncesto 3) (FHD) (8b9)
@@ -299,10 +283,10 @@ http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="19/12/2026 | LaLiga Hypermotion" tvg-name="21:00 - UD Almería vs Real Valladolid (LaLiga TV Hypermotion 2) (I-caf)",21:00 - UD Almería vs Real Valladolid (LaLiga TV Hypermotion 2) (I-caf)
 http://127.0.0.1:6878/ace/getstream?id=cafdd40301fad92c6929960e98b1a6feefcf6f18
-#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="21:00 - Lugo vs Barakaldo (RFEF TV) (FHD) (b2f)",21:00 - Lugo vs Barakaldo (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="21:00 - Lugo vs Barakaldo (RFEF TV) (FHD) (83c)",21:00 - Lugo vs Barakaldo (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="19/12/2026 | Primera Federación Grupo 1" tvg-name="21:00 - Lugo vs Barakaldo (RFEF TV) (FHD) (b2f)",21:00 - Lugo vs Barakaldo (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="19/12/2026 | PNC Championship" tvg-name="21:00 - Jornada 2 (M+ Golf) (FHD) (032)",21:00 - Jornada 2 (M+ Golf) (FHD) (032)
 http://127.0.0.1:6878/ace/getstream?id=0328eec792503056be8c8c54a350a4a8f0813e9c
 #EXTINF:-1 group-title="19/12/2026 | PNC Championship" tvg-name="21:00 - Jornada 2 (Sky Sports Golf) (HD) (119)",21:00 - Jornada 2 (Sky Sports Golf) (HD) (119)
@@ -329,10 +313,10 @@ http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
 http://127.0.0.1:6878/ace/getstream?id=040f24b2a366bf34fa97a9f264f76439a69bb7f0
 #EXTINF:-1 group-title="20/12/2026 | Liga Iberdrola Femenina" tvg-name="12:00 - CRAT A Coruña vs Getxo RT (M+ Vamos 2) (FHD) (07a)",12:00 - CRAT A Coruña vs Getxo RT (M+ Vamos 2) (FHD) (07a)
 http://127.0.0.1:6878/ace/getstream?id=07abea1a96c10672093f09d849c41b8801b50e41
-#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 1" tvg-name="12:00 - Racing Ferrol vs Zamora (RFEF TV) (FHD) (b2f)",12:00 - Racing Ferrol vs Zamora (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 1" tvg-name="12:00 - Racing Ferrol vs Zamora (RFEF TV) (FHD) (83c)",12:00 - Racing Ferrol vs Zamora (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 1" tvg-name="12:00 - Racing Ferrol vs Zamora (RFEF TV) (FHD) (b2f)",12:00 - Racing Ferrol vs Zamora (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | Liga Endesa Liga Regular" tvg-name="12:00 - Monbus Obradoiro vs Básquet Coruña (DAZN Baloncesto 2) (FHD) (ede)",12:00 - Monbus Obradoiro vs Básquet Coruña (DAZN Baloncesto 2) (FHD) (ede)
 http://127.0.0.1:6878/ace/getstream?id=ede69ffecb14cd65d31257e238c57f1125089236
 #EXTINF:-1 group-title="20/12/2026 | Liga Endesa Liga Regular" tvg-name="12:00 - Monbus Obradoiro vs Básquet Coruña (DAZN Baloncesto 2) (FHD) (351)",12:00 - Monbus Obradoiro vs Básquet Coruña (DAZN Baloncesto 2) (FHD) (351)
@@ -389,10 +373,10 @@ http://127.0.0.1:6878/ace/getstream?id=f5c9d38b46099eba7df738cef2384ad0e84b4913
 http://127.0.0.1:6878/ace/getstream?id=6666989340576bd7bdeacfad0b3a6c375624bbbb
 #EXTINF:-1 group-title="20/12/2026 | Premier League" tvg-name="15:00 - Nottingham Forest vs Everton (DAZN 2) (I-b0e)",15:00 - Nottingham Forest vs Everton (DAZN 2) (I-b0e)
 http://127.0.0.1:6878/ace/getstream?id=b0eabe0fdd02fdd165896236765a9b753a2ff516
-#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="16:00 - Huesca vs RM Castilla (RFEF TV) (FHD) (b2f)",16:00 - Huesca vs RM Castilla (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="16:00 - Huesca vs RM Castilla (RFEF TV) (FHD) (83c)",16:00 - Huesca vs RM Castilla (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="16:00 - Huesca vs RM Castilla (RFEF TV) (FHD) (b2f)",16:00 - Huesca vs RM Castilla (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | Segunda Federación Grupo 2" tvg-name="16:00 - Calamocha vs Barcelona Atlétic (Esport3) (HD) (83e)",16:00 - Calamocha vs Barcelona Atlétic (Esport3) (HD) (83e)
 http://127.0.0.1:6878/ace/getstream?id=83e226fc944208982f253a9f37850baa098eb6d0
 #EXTINF:-1 group-title="20/12/2026 | Segunda Federación Grupo 2" tvg-name="16:00 - Calamocha vs Barcelona Atlétic (Esport3) (FHD) (d70)",16:00 - Calamocha vs Barcelona Atlétic (Esport3) (FHD) (d70)
@@ -443,10 +427,10 @@ http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 http://127.0.0.1:6878/ace/getstream?id=83e226fc944208982f253a9f37850baa098eb6d0
 #EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="18:00 - CE Europa vs Nástic Tarragona (Esport3) (FHD) (d70)",18:00 - CE Europa vs Nástic Tarragona (Esport3) (FHD) (d70)
 http://127.0.0.1:6878/ace/getstream?id=d709d8817a70308ca71cc66cd94140ad09da4040
-#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 1" tvg-name="18:15 - AD Mérida vs CD Extremadura (RFEF TV) (FHD) (b2f)",18:15 - AD Mérida vs CD Extremadura (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 1" tvg-name="18:15 - AD Mérida vs CD Extremadura (RFEF TV) (FHD) (83c)",18:15 - AD Mérida vs CD Extremadura (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 1" tvg-name="18:15 - AD Mérida vs CD Extremadura (RFEF TV) (FHD) (b2f)",18:15 - AD Mérida vs CD Extremadura (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | La Liga EA Sports" tvg-name="18:30 - Alavés vs Elche (M+ LaLiga) (I-31c)",18:30 - Alavés vs Elche (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="20/12/2026 | La Liga EA Sports" tvg-name="18:30 - Alavés vs Elche (M+ LaLiga) (I-710)",18:30 - Alavés vs Elche (M+ LaLiga) (I-710)
@@ -497,10 +481,10 @@ http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
 http://127.0.0.1:6878/ace/getstream?id=83e226fc944208982f253a9f37850baa098eb6d0
 #EXTINF:-1 group-title="20/12/2026 | Copa de la Reina 3ª Ronda" tvg-name="20:00 - Logroño United Femenino vs FC Barcelona Femenino (Esport3) (FHD) (d70)",20:00 - Logroño United Femenino vs FC Barcelona Femenino (Esport3) (FHD) (d70)
 http://127.0.0.1:6878/ace/getstream?id=d709d8817a70308ca71cc66cd94140ad09da4040
-#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="20:30 - Villarreal B vs Sant Andreu (RFEF TV) (FHD) (b2f)",20:30 - Villarreal B vs Sant Andreu (RFEF TV) (FHD) (b2f)
-http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="20:30 - Villarreal B vs Sant Andreu (RFEF TV) (FHD) (83c)",20:30 - Villarreal B vs Sant Andreu (RFEF TV) (FHD) (83c)
 http://127.0.0.1:6878/ace/getstream?id=83cb4bd1cc2b9ce7a5bf8dedb36ea5481bc013ac
+#EXTINF:-1 group-title="20/12/2026 | Primera Federación Grupo 2" tvg-name="20:30 - Villarreal B vs Sant Andreu (RFEF TV) (FHD) (b2f)",20:30 - Villarreal B vs Sant Andreu (RFEF TV) (FHD) (b2f)
+http://127.0.0.1:6878/ace/getstream?id=b2f4a84c248e90d2aecdd75f86d576702a6b667f
 #EXTINF:-1 group-title="20/12/2026 | La Liga EA Sports" tvg-name="21:00 - Deportivo vs Real Madrid (DAZN LaLiga) (I-dda)",21:00 - Deportivo vs Real Madrid (DAZN LaLiga) (I-dda)
 http://127.0.0.1:6878/ace/getstream?id=dda5d2cace9bc4cb0918e62bc50d657d4a10496a
 #EXTINF:-1 group-title="20/12/2026 | La Liga EA Sports" tvg-name="21:00 - Deportivo vs Real Madrid (DAZN LaLiga) (I-45e)",21:00 - Deportivo vs Real Madrid (DAZN LaLiga) (I-45e)
