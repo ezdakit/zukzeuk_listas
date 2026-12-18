@@ -3,22 +3,18 @@
 
 #EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-name="DAZN BALONCESTO ** (FHD) (E-040)" group-title="BALONCESTO",DAZN BALONCESTO ** (FHD) (E-040)
 http://127.0.0.1:6878/ace/getstream?id=040f24b2a366bf34fa97a9f264f76439a69bb7f0
-#EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-ede)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-ede)
-http://127.0.0.1:6878/ace/getstream?id=ede69ffecb14cd65d31257e238c57f1125089236
 #EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-351)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-351)
 http://127.0.0.1:6878/ace/getstream?id=351a742e7d89d600c9d168356d2002fb1d1202cf
+#EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-ede)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-ede)
+http://127.0.0.1:6878/ace/getstream?id=ede69ffecb14cd65d31257e238c57f1125089236
 #EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-name="DAZN BALONCESTO 3 * (HD) (E-293)" group-title="BALONCESTO",DAZN BALONCESTO 3 * (HD) (E-293)
 http://127.0.0.1:6878/ace/getstream?id=29373dc3f35d0e85e89a2272a1d8b0ed96089e9d
 #EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-name="DAZN BALONCESTO 3 ** (FHD) (E-708)" group-title="BALONCESTO",DAZN BALONCESTO 3 ** (FHD) (E-708)
 http://127.0.0.1:6878/ace/getstream?id=7085827d36614e2175b0b20481da844b14b31734
 #EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO * (FHD) (E-857)" group-title="BALONCESTO",M+ BALONCESTO * (FHD) (E-857)
 http://127.0.0.1:6878/ace/getstream?id=857f6e7439f8a915b2d5bac7e4fa5acd059acb8f
-#EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO ** (FHD) (E-54f)" group-title="BALONCESTO",M+ BALONCESTO ** (FHD) (E-54f)
-http://127.0.0.1:6878/ace/getstream?id=54f4887c6f0f397387b3065926d830901a1577c3
 #EXTINF:-1 tvg-id="M+ Baloncesto 2" tvg-name="M+ BALONCESTO 2 ** (FHD) (E-87d)" group-title="BALONCESTO",M+ BALONCESTO 2 ** (FHD) (E-87d)
 http://127.0.0.1:6878/ace/getstream?id=87d88b2a8941d423409d18269526c7edad72b892
-#EXTINF:-1 tvg-id="M+ Baloncesto 3" tvg-name="M+ BALONCESTO 3 * (FHD) (E-6ae)" group-title="BALONCESTO",M+ BALONCESTO 3 * (FHD) (E-6ae)
-http://127.0.0.1:6878/ace/getstream?id=6aea00f932e280cd2a642e6eabe4376dfcfedb71
 #EXTINF:-1 tvg-id="M+ Baloncesto 3" tvg-name="M+ BALONCESTO 3 ** (FHD) (E-8b9)" group-title="BALONCESTO",M+ BALONCESTO 3 ** (FHD) (E-8b9)
 http://127.0.0.1:6878/ace/getstream?id=8b9eaf7ca1b964ee2cf1cc358a4e13defe622660
 #EXTINF:-1 tvg-id="M+ Baloncesto 5" tvg-name="M+ BALONCESTO 5 ** (FHD) (E-599)" group-title="BALONCESTO",M+ BALONCESTO 5 ** (FHD) (E-599)
@@ -27,8 +23,6 @@ http://127.0.0.1:6878/ace/getstream?id=5992d586fee56dbc27be91f6fc21cb703e96db0d
 http://127.0.0.1:6878/ace/getstream?id=9e3ed583125d71b589ee494db66bc1398f7c5048
 #EXTINF:-1 tvg-id="DAZN 1 HD" tvg-name="DAZN 1 ** (FHD) (E-bd9)" group-title="DAZN",DAZN 1 ** (FHD) (E-bd9)
 http://127.0.0.1:6878/ace/getstream?id=bd9bf73925058c4b705b177c32ef51ec1dcf7871
-#EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 ** (HD) (E-f5c)" group-title="DAZN",DAZN 2 ** (HD) (E-f5c)
-http://127.0.0.1:6878/ace/getstream?id=f5c9d38b46099eba7df738cef2384ad0e84b4913
 #EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 ** (FHD) (E-666)" group-title="DAZN",DAZN 2 ** (FHD) (E-666)
 http://127.0.0.1:6878/ace/getstream?id=6666989340576bd7bdeacfad0b3a6c375624bbbb
 #EXTINF:-1 tvg-id="DAZN 3 HD" tvg-name="DAZN 3 ** (FHD) (E-622)" group-title="DAZN",DAZN 3 ** (FHD) (E-622)
@@ -63,6 +57,10 @@ http://127.0.0.1:6878/ace/getstream?id=83e226fc944208982f253a9f37850baa098eb6d0
 http://127.0.0.1:6878/ace/getstream?id=d709d8817a70308ca71cc66cd94140ad09da4040
 #EXTINF:-1 tvg-id="DE | Rally TV" tvg-name="RALLY TV ** (E-edf)" group-title="DEPORTES",RALLY TV ** (E-edf)
 http://127.0.0.1:6878/ace/getstream?id=edfc63904e39eed407b1c480816bf99782d69e76
+#EXTINF:-1 tvg-id="Real Madrid TV" tvg-name="REAL MADRID TV * (FHD) (E-e6c)" group-title="DEPORTES",REAL MADRID TV * (FHD) (E-e6c)
+http://127.0.0.1:6878/ace/getstream?id=e6ccca6f3261af56653fbb3f5130d193ce831ce6
+#EXTINF:-1 tvg-id="Real Madrid TV" tvg-name="REAL MADRID TV ** (FHD) (E-416)" group-title="DEPORTES",REAL MADRID TV ** (FHD) (E-416)
+http://127.0.0.1:6878/ace/getstream?id=416e569c6dddfcf995f97ccac5b5d8a143915d0a
 #EXTINF:-1 tvg-id="Teledeporte" tvg-name="TELEDEPORTE * (HD) (E-fb0)" group-title="DEPORTES",TELEDEPORTE * (HD) (E-fb0)
 http://127.0.0.1:6878/ace/getstream?id=fb0579e07e6d8400912aac2513c3b64b0eb62649
 #EXTINF:-1 tvg-id="Teledeporte" tvg-name="TELEDEPORTE * (FHD) (E-724)" group-title="DEPORTES",TELEDEPORTE * (FHD) (E-724)
