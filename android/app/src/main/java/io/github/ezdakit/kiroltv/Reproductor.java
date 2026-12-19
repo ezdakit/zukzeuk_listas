@@ -58,7 +58,7 @@ public class Reproductor extends Activity {
 
     private String titulo;
     private String[] ids, nombres;
-    private int[] peersOpcion;      // peers de cada opción (de la lista, y en directo la actual)
+    private int[] peersOpcion;      // puntos de cada opción: nota*10000 + KB/s (ver puntos()); -1 = KO
     private boolean[] fallida;      // opciones que han fallado en esta sesión
     // Pruebas de las demás opciones mientras se ve una (de 1 en 1, con pausas, y solo
     // si el vídeo tiene colchón): así ↑ lleva de verdad a la mejor.
@@ -500,19 +500,20 @@ public class Reproductor extends Activity {
             probadaEn[k] = finPrueba;
             boolean ok = "ok".equals(estado);
             if (k != actual) {
-                peersOpcion[k] = ok ? r.optInt("peers") : 0;
+                peersOpcion[k] = ok ? puntos(r.optInt("nota", Motor.nota(r.optInt("vel"), 0)), r.optInt("vel")) : 0;
                 if (ok) fallida[k] = false;
             }
-            ultimaPrueba = nombres[k] + ": " + (ok ? r.optInt("peers") + " peers" : "no va");
+            ultimaPrueba = nombres[k] + ": " + (ok ? r.optInt("nota") + "/5 · " + velocidad(r.optInt("vel")) : "no va");
             Motor.paraLaLista.add(json);
         } catch (Exception ignorado) { }
     }
 
     private static String jsonResultado(String id, String estado, int peers, int vel) {
-        try {
-            return new JSONObject().put("id", id).put("estado", estado).put("peers", peers).put("vel", vel).toString();
-        } catch (Exception e) { return "{}"; }
+        return Motor.json(id, estado, peers, vel, "ok".equals(estado) ? Motor.nota(vel, 0) : 0, null);
     }
+
+    /** Para ordenar opciones: primero la nota y, con la misma nota, la velocidad. */
+    static int puntos(int nota, int kbs) { return nota * 10000 + Math.min(Math.max(kbs, 0), 9999); }
 
     /** Pregunta al motor cada 2 s por los peers y la velocidad de la opción abierta. */
     private void leerEstado() {
@@ -530,7 +531,7 @@ public class Reproductor extends Activity {
                         descargado = s.optLong("downloaded");
                         estadoMotor = s.optString("status");
                         int a = actual;
-                        if (a < peersOpcion.length) peersOpcion[a] = peers;
+                        if (a < peersOpcion.length && vel > 0) peersOpcion[a] = puntos(Motor.nota(vel, 0), vel);
                     } else if (!r.isNull("error") && mia == sesion) {
                         estadoMotor = "error: " + r.opt("error");
                     }
@@ -631,7 +632,7 @@ public class Reproductor extends Activity {
         super.onBackPressed();
     }
 
-    /** La opción con más peers (sin contar la actual ni las que han fallado). */
+    /** La opción con mejor nota y velocidad (sin contar la actual ni las que han fallado). */
     private void irALaMejor() {
         int mejor = -1;
         for (int k = 0; k < ids.length; k++) {
@@ -639,7 +640,8 @@ public class Reproductor extends Activity {
             if (mejor < 0 || peersOpcion[k] > peersOpcion[mejor]) mejor = k;
         }
         if (mejor < 0) { avisar("No hay otra opción disponible"); return; }
-        avisar("Cambiando a " + nombres[mejor] + (peersOpcion[mejor] > 0 ? " (" + peersOpcion[mejor] + " peers)" : ""));
+        int pm = peersOpcion[mejor];
+        avisar("Cambiando a " + nombres[mejor] + (pm >= 10000 ? " (" + (pm / 10000) + "/5 · " + velocidad(pm % 10000) + ")" : ""));
         cambiarAMano(mejor);
     }
 

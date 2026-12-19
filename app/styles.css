@@ -113,6 +113,15 @@ h2.nivel { margin: 6px 0 10px; font-size: 18px; font-weight: 700; }
   align-items: center; justify-content: center; border-radius: .45em; white-space: nowrap; }
 .disp.ok { background: var(--verde); color: #fff; box-sizing: border-box; }
 .disp.mal { background: var(--chip); color: var(--apagado); }
+/* Nota por velocidad (1-5): la velocidad media y cinco barras de cobertura */
+.disp.vel { background: none; color: var(--suave); gap: .55em; padding: 0 .2em; font-weight: 600; }
+.barras { display: inline-flex; align-items: flex-end; gap: .14em; height: 1.35em; }
+.barras b { width: .36em; border-radius: .08em; background: #3f3f46; }
+.barras b:nth-child(1) { height: 20%; } .barras b:nth-child(2) { height: 40%; } .barras b:nth-child(3) { height: 60%; }
+.barras b:nth-child(4) { height: 80%; } .barras b:nth-child(5) { height: 100%; }
+.barras.n5 b, .barras.n4 b:nth-child(-n+4), .barras.n3 b:nth-child(-n+3) { background: var(--verde); }
+.barras.n2 b:nth-child(-n+2) { background: var(--ambar); }
+.barras.n1 b:nth-child(1) { background: #ef4444; }
 .disp.probando { color: var(--apagado); }
 .disp.ko { background: var(--ambar-fondo); color: var(--ambar); }
 #opciones a.falla > span:first-child { color: var(--apagado); }

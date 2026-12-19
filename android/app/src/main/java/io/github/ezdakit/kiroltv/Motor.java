@@ -18,7 +18,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Comprueba ids de Acestream con el motor de Ace Stream del aparato
  * (http://127.0.0.1:6878): abre la sesión unos segundos, mira peers y velocidad
  * y la para. La web lo usa como window.KirolMotor y recibe cada resultado en
- * window.resultadoMotor({id, estado, peers, vel}); estado es ok, mal,
+ * window.resultadoMotor({id, estado, peers, vel, nota}); vel es la media en KB/s
+ * de los 5 s tras arrancar y nota va de 1 a 5 (solo si va); estado es ok, mal,
  * cancelado, sin-motor o error.
  */
 public class Motor {
@@ -27,7 +28,14 @@ public class Motor {
 
     // Con AceServe un id bueno responde en 1-3 s; Outpace (motor interno) tarda más en frío.
     private static long esperaCorta() { return Ajustes.motorInterno() ? 45000 : 8000; }
-    private static final long CONTAR_PEERS_MS = 5000;  // tras ir bien, para contar peers
+    static final long MEDIR_MS = 5000;  // tras arrancar, cuánto se mide la velocidad
+
+    /** Nota de 0 a 5 por la velocidad media (KB/s); un punto menos si se paró 2 s o más. */
+    static int nota(int kbs, int parados) {
+        int n = kbs >= 900 ? 5 : kbs >= 650 ? 4 : kbs >= 450 ? 3 : kbs >= 250 ? 2 : 1;
+        if (parados >= 2) n--;
+        return Math.max(1, n);
+    }
     private static long esperaLarga() { return Ajustes.motorInterno() ? 60000 : 20000; } // segunda prueba de un id que falló
 
     private final Aviso aviso;
@@ -190,7 +198,11 @@ public class Motor {
 
     private String probar(String id, int gen, long espera) {
         String estado = "mal", cmd = null, detalle = null, statUrl = null;
-        int peers = 0, vel = 0;
+        int peers = 0, vel = 0, nota = 0;
+        // Medida de velocidad tras arrancar: bytes descargados al empezar y al acabar,
+        // suma de speed_down (por si el motor no da "downloaded") y segundos parados.
+        long bytesIni = -1, bytesFin = -1, tIni = 0, tFin = 0;
+        int sumaVel = 0, muestras = 0, parados = 0;
         long t0 = System.currentTimeMillis();
         try {
             while (esperarReproductor && ocupado && gen == generacion.get()) Thread.sleep(1000);
@@ -202,21 +214,40 @@ public class Motor {
             String stat = resp.getString("stat_url");
             statUrl = stat;
             cmd = resp.optString("command_url", null);
-            // En cuanto va, se siguen mirando los peers unos segundos más: al principio
-            // casi siempre hay solo 1 y el número no diría nada.
+            // En cuanto va, se mide la velocidad media durante MEDIR_MS (los peers cambian
+            // demasiado para decir si una opción va bien; la velocidad, no tanto).
             long okDesde = 0;
+            int velAntes = 0;
+            long bytesAntes = -1;
             while (System.currentTimeMillis() - t0 < espera || okDesde > 0) {
                 if (gen != generacion.get()) { estado = "cancelado"; break; }
                 JSONObject s = new JSONObject(get(stat, 5000)).optJSONObject("response");
                 if (s != null) {
+                    long ahora = System.currentTimeMillis();
+                    long bytes = s.optLong("downloaded", -1);
+                    int v = s.optInt("speed_down");
                     peers = Math.max(peers, s.optInt("peers"));
-                    vel = Math.max(vel, s.optInt("speed_down"));
                     // Outpace puede dar peers 0 mientras ya descarga: cuenta lo descargado.
-                    if (s.optLong("downloaded") > 0) { peers = Math.max(peers, 1); vel = Math.max(vel, 1); }
-                    if (peers > 0 && vel > 0 && okDesde == 0) { estado = "ok"; okDesde = System.currentTimeMillis(); }
+                    boolean descarga = v > 0 || bytes > 0;
+                    if (bytes > 0) peers = Math.max(peers, 1);
+                    if (okDesde == 0 && peers > 0 && descarga) {
+                        estado = "ok"; okDesde = ahora; bytesIni = bytes; tIni = ahora;
+                    } else if (okDesde > 0) {
+                        sumaVel += v; muestras++;
+                        boolean quieto = bytes >= 0 && bytesAntes >= 0 ? bytes <= bytesAntes : v == 0 && velAntes == 0;
+                        if (quieto) parados++;
+                        bytesFin = bytes; tFin = ahora;
+                    }
+                    bytesAntes = bytes; velAntes = v;
                 }
-                if (okDesde > 0 && System.currentTimeMillis() - okDesde >= CONTAR_PEERS_MS) break;
+                if (okDesde > 0 && System.currentTimeMillis() - okDesde >= MEDIR_MS) break;
                 Thread.sleep(1000);
+            }
+            if ("ok".equals(estado)) {
+                if (bytesIni >= 0 && bytesFin > bytesIni && tFin > tIni)
+                    vel = (int) ((bytesFin - bytesIni) * 1000 / 1024 / (tFin - tIni));
+                else if (muestras > 0) vel = sumaVel / muestras;
+                nota = nota(vel, parados);
             }
         } catch (ConnectException e) {
             estado = "sin-motor";
@@ -229,17 +260,22 @@ public class Motor {
             // Con motor propio, la mejor opción que acaba de ir se deja abierta un rato
             // para que, si se elige, el vídeo salga al momento.
             boolean caliente = cmd != null && "ok".equals(estado) && statUrl != null
-                    && MotorPropio.dejarCaliente(id, peers, cmd, statUrl);
+                    && MotorPropio.dejarCaliente(id, nota * 10000 + Math.min(vel, 9999), cmd, statUrl);
             if (cmd != null && !caliente) {
                 try { get(cmd + "?method=stop", 3000); } catch (Exception ignorado) { }
             }
         }
-        return json(id, estado, peers, vel, detalle);
+        return json(id, estado, peers, vel, nota, detalle);
     }
 
     private static String json(String id, String estado, int peers, int vel, String detalle) {
+        return json(id, estado, peers, vel, 0, detalle);
+    }
+
+    static String json(String id, String estado, int peers, int vel, int nota, String detalle) {
         try {
             JSONObject o = new JSONObject().put("id", id).put("estado", estado).put("peers", peers).put("vel", vel);
+            if (nota > 0) o.put("nota", nota);
             if (detalle != null) {
                 // Texto corto y sin caracteres raros: va dentro de un trozo de JavaScript.
                 String d = detalle.replaceAll("[^\\x20-\\x7E\\u00A0-\\u00FF]", " ");

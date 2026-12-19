@@ -149,20 +149,21 @@ final class MotorPropio {
      * Tras una comprobación buena: ¿se queda abierta esta sesión? Si devuelve false,
      * quien llama la cierra.
      */
-    static synchronized boolean dejarCaliente(String id, int peers, String cmd, String stat) {
+    /** puntos: cuanto más, mejor (nota y velocidad, ver Motor.probar). */
+    static synchronized boolean dejarCaliente(String id, int puntos, String cmd, String stat) {
         if (!activo() || !Ajustes.caliente()) return false;
         long ahora = System.currentTimeMillis();
         if (id.equals(calienteId)) {           // la misma: se renueva y la nueva sobra
             calienteDesde = ahora;
-            calientePeers = Math.max(calientePeers, peers);
+            calientePeers = Math.max(calientePeers, puntos);
             return false;
         }
-        boolean cambiar = calienteId == null || peers >= calientePeers
+        boolean cambiar = calienteId == null || puntos >= calientePeers
                 || ahora - calienteDesde > CAMBIAR_TRAS_MS;
         if (!cambiar) return false;
         soltarCaliente();
         calienteId = id; calienteCmd = cmd; calienteStat = stat;
-        calientePeers = peers; calienteDesde = ahora;
+        calientePeers = puntos; calienteDesde = ahora;
         if (calienteHilo == null) {
             calienteHilo = new Thread(new Runnable() {
                 @Override public void run() { mantenerCaliente(); }

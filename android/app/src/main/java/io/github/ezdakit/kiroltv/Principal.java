@@ -174,7 +174,7 @@ public class Principal extends Activity {
         + "var t=document.getElementById('hoja-titulo');"
         + "var o=[].map.call(document.querySelectorAll('#opciones a[data-id]'),function(a){"
         + "var s=a.querySelector('span'),p=a.querySelector('.disp.ok');"
-        + "return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla'),ko:!!a.querySelector('.disp.ko'),p:p?parseInt(p.textContent,10)||0:0};});"
+        + "return {id:a.getAttribute('data-id'),n:(s||a).textContent,mal:a.classList.contains('falla'),ko:!!a.querySelector('.disp.ko'),p:p?parseInt(p.getAttribute('data-puntos')||p.textContent,10)||0:0};});"
         + "return JSON.stringify({t:t?t.textContent:'',o:o});})()";
 
     private void abrirReproductor(final String id) {
