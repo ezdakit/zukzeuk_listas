@@ -18,6 +18,8 @@ final class Ajustes {
 
     static final int PUERTO_INTERNO = 6879;
     static final int PUERTO_EXTERNO = 6878;
+    // Puerto de los demás usuarios (P2P) del motor interno; el externo usa el 8621.
+    static final int PUERTO_P2P_INTERNO = 8622;
 
     private static final int[] COLCHONES = {0, 4, 8, 15, 30};
     private static final int[] CONEXIONES = {12, 24, 32, 64};

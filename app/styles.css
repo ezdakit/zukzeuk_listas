@@ -33,6 +33,11 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo);
 .motor-movil:empty { display: none; }
 .conectando .punto { background: var(--ambar); animation: late 1s ease-in-out infinite; }
 #vpn:not(.on), #abrir-motor.ko { color: var(--suave); }
+/* Botón del motor: debajo del icono, INT (motor de la app) o EXT (AceServe u otro). */
+.tipo-motor { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 8px; font-weight: 800;
+  letter-spacing: .04em; line-height: 1; text-align: center; }
+.tipo-motor:empty { display: none; }
+#abrir-motor.con-tipo .ico-btn { transform: translateY(-4px); }
 @keyframes late { 50% { opacity: .3; } }
 #recargar.girando svg { animation: gira 0.8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
@@ -108,6 +113,15 @@ h2.nivel { margin: 6px 0 10px; font-size: 18px; font-weight: 700; }
   align-items: center; justify-content: center; border-radius: .45em; white-space: nowrap; }
 .disp.ok { background: var(--verde); color: #fff; box-sizing: border-box; }
 .disp.mal { background: var(--chip); color: var(--apagado); }
+/* Nota por velocidad (1-5): la velocidad media y cinco barras de cobertura */
+.disp.vel { background: none; color: var(--suave); gap: .55em; padding: 0 .2em; font-weight: 600; }
+.barras { display: inline-flex; align-items: flex-end; gap: .14em; height: 1.35em; }
+.barras b { width: .36em; border-radius: .08em; background: #3f3f46; }
+.barras b:nth-child(1) { height: 20%; } .barras b:nth-child(2) { height: 40%; } .barras b:nth-child(3) { height: 60%; }
+.barras b:nth-child(4) { height: 80%; } .barras b:nth-child(5) { height: 100%; }
+.barras.n5 b, .barras.n4 b:nth-child(-n+4), .barras.n3 b:nth-child(-n+3) { background: var(--verde); }
+.barras.n2 b:nth-child(-n+2) { background: var(--ambar); }
+.barras.n1 b:nth-child(1) { background: #ef4444; }
 .disp.probando { color: var(--apagado); }
 .disp.ko { background: var(--ambar-fondo); color: var(--ambar); }
 #opciones a.falla > span:first-child { color: var(--apagado); }
@@ -166,6 +180,8 @@ html.tv { font-size: 1.9vw; }
 .tv .icono { width: 2.25rem; height: 2.25rem; border-radius: .6rem; }
 .tv .ico-btn { width: 1.05rem; height: 1.05rem; }
 .tv .punto { right: .38rem; top: .38rem; width: .42rem; height: .42rem; }
+.tv .tipo-motor { bottom: .2rem; font-size: .4rem; }
+.tv #abrir-motor.con-tipo .ico-btn { transform: translateY(-.2rem); }
 /* Hora y una línea de estado a la derecha */
 .tv .lado { flex: 0 0 auto; text-align: right; min-width: 6rem; white-space: nowrap; }
 .tv #reloj { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }

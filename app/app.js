@@ -512,7 +512,7 @@ function etiquetaDisp(opciones) {
 }
 
 // Pinta las opciones de la hoja. Con el motor de la tele, las que funcionan van arriba
-// (más peers primero), luego las que aún se están probando y abajo las que no arrancan.
+// (mejor nota de velocidad primero), luego las que aún se están probando y abajo las que no arrancan.
 // Cada opción lleva su código fijo (E1, I1…), que no depende del orden.
 function marcarDefectuoso(id) {
   const ahora = Defectuosos.cambiar(id);
@@ -554,13 +554,15 @@ function pintarOpciones() {
   const act = document.activeElement;
   const focoId = act && $("#opciones").contains(act) ? act.dataset.id : null;
   const lista = Calidad.ordenar(hojaAbierta.opciones);
-  const maxPeers = Math.max(1, ...lista.map((o) => { const r = Calidad.activo ? Calidad.resultado(o.id) : null; return r && r.ok ? r.peers : 0; }));
   $("#opciones").replaceChildren(...lista.map((o) => {
     const r = Calidad.activo ? Calidad.resultado(o.id) : null;
     const probando = Calidad.activo && !r && Calidad.pendiente(o.id);
-    // Solo el número de peers, en una etiqueta más ancha cuantos más peers tenga (respecto a la mejor).
-    const disp = r ? (r.ok ? el("span", { class: "disp ok", title: `${r.peers} peers`,
-        style: `min-width: calc(2.2em + ${(6 * Math.min(r.peers, maxPeers) / maxPeers).toFixed(2)}em)` }, String(r.peers))
+    // Nota por velocidad: barras de cobertura y la velocidad media. data-puntos lo lee la APK
+    // para ordenar las opciones en el reproductor (nota y, con la misma, velocidad).
+    const nota = r && r.ok ? notaVelocidad(r) : 0;
+    const disp = r ? (r.ok ? el("span", { class: "disp ok vel", title: `${nota} de 5 · ${textoVelocidad(r.vel)} · ${r.peers} peers`,
+        "data-puntos": String(nota * 10000 + Math.min(r.vel || 0, 9999)) },
+        el("span", { class: "kbs" }, textoVelocidad(r.vel)), barras(nota))
       : el("span", { class: "disp mal", title: "No arranca" }, "NO VA"))
       : probando ? el("span", { class: "disp probando" }, "…") : null;
     const def = Defectuosos.es(o.id);
@@ -770,7 +772,12 @@ function pintarBotonMotor(vivo) {
   const b = $("#abrir-motor");
   if (!b || b.hidden) return;
   b.classList.toggle("ok", vivo);
-  b.title = `Motor ${tipoMotor()}${vivo ? " encendido" : " apagado"}`;
+  const tipo = tipoMotor();
+  b.title = `Motor ${tipo}${vivo ? " encendido" : " apagado"}`;
+  // INT/EXT bajo el icono: se ve de un vistazo qué motor se está usando.
+  const t = $("#tipo-motor");
+  if (t) t.textContent = tipo === "interno" ? "INT" : tipo === "externo" ? "EXT" : "";
+  b.classList.toggle("con-tipo", !!tipo);
   b.classList.toggle("ko", !vivo);
   const volvio = motorVivoAntes === false && vivo;
   motorVivoAntes = vivo;
@@ -817,6 +824,21 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ---------------------------------------------------------------- calidad de los ids (solo en la APK)
+// Nota de 1 a 5 por la velocidad media de descarga (KB/s). La da la APK nueva (que además
+// quita un punto si se paró); con una APK antigua se saca de su velocidad.
+function notaVelocidad(r) {
+  if (!r) return 0;
+  if (r.nota) return r.nota;
+  const v = r.vel || 0;
+  return v >= 900 ? 5 : v >= 650 ? 4 : v >= 450 ? 3 : v >= 250 ? 2 : 1;
+}
+function textoVelocidad(kb) {
+  return kb >= 1000 ? `${(kb / 1024).toLocaleString("es-ES", { maximumFractionDigits: 1 })} MB/s` : `${kb} KB/s`;
+}
+// Cinco barras como la cobertura del móvil: verdes con 3-5, ámbar con 2, roja con 1.
+function barras(nota) {
+  return el("span", { class: `barras n${nota}`, "aria-hidden": "true" }, ...[1, 2, 3, 4, 5].map(() => el("b")));
+}
 // La APK expone window.KirolMotor, que pregunta al motor de Ace Stream del aparato
 // (127.0.0.1:6878) si un id arranca y con cuántos peers. Se prueban 3 a la vez; el
 // resultado vale RECIENTE_MS. Mientras se ve un canal (app en segundo plano) se pausa.
@@ -887,7 +909,8 @@ const Calidad = (() => {
     enCurso.clear();
     try { motor.cancelar(); } catch (e) { /* nada */ }
   }
-  // Respuesta de la APK: { id, estado: ok|mal|cancelado|sin-motor|error, peers, vel }.
+  // Respuesta de la APK: { id, estado: ok|mal|cancelado|sin-motor|error, peers, vel, nota }
+  // (vel: media en KB/s de los 5 s tras arrancar; nota de 1 a 5, ver notaVelocidad).
   // También llegan aquí, al volver, las pruebas que hizo el reproductor mientras se veía un canal.
   window.resultadoMotor = (r) => {
     if (!r || !r.id) return;
@@ -905,7 +928,7 @@ const Calidad = (() => {
       sinMotorHasta = Date.now() + 20 * 1000;
     } else {
       // ok, mal o error del motor: todo lo que no es "ok" cuenta como que no va.
-      resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, t: Date.now() });
+      resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, nota: r.estado === "ok" ? notaVelocidad(r) : 0, t: Date.now() });
       guardar();
     }
     // Se agrupan los repintados de la hoja para no mover la lista a cada resultado.
@@ -963,7 +986,7 @@ const Calidad = (() => {
       if (hojaAbierta) pintarOpciones();
       siguiente();
     },
-    // Funcionan (más peers y velocidad primero), sin resultado y no arrancan; si no, el orden de siempre.
+    // Funcionan (mejor nota y más velocidad primero), sin resultado y no arrancan; si no, el orden de siempre.
     ordenar(opciones) {
       const grupo = (o) => {
         if (Defectuosos.es(o.id)) return 3;
@@ -975,7 +998,7 @@ const Calidad = (() => {
         if (ga !== gb) return ga - gb;
         if (ga === 0 && motor) {
           const ra = reciente(a.o.id), rb = reciente(b.o.id);
-          return rb.peers - ra.peers || rb.vel - ra.vel || a.i - b.i;
+          return notaVelocidad(rb) - notaVelocidad(ra) || rb.vel - ra.vel || a.i - b.i;
         }
         return a.i - b.i;
       }).map((x) => x.o);
