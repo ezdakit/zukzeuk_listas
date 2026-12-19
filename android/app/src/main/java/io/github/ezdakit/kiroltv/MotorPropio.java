@@ -90,6 +90,9 @@ final class MotorPropio {
                 env.put("OUTPACE_CACHE_TYPE", "memory");
                 env.put("OUTPACE_BIND", "127.0.0.1:" + Ajustes.PUERTO_INTERNO);
                 env.put("OUTPACE_ACE_COMPAT", "1");
+                // Puerto P2P propio: el 8621 (el de siempre) lo usa AceServe / Ace Stream si
+                // está encendido, y Outpace no arrancaría ("address in use").
+                env.put("OUTPACE_PEER_LISTEN", "0.0.0.0:" + Ajustes.PUERTO_P2P_INTERNO);
                 // Arranque más rápido: más conexiones a la vez al buscar usuarios
                 // (por defecto 12) y menos colchón antes de dar vídeo (por defecto
                 // 30 s con 15 s de plazo para reunirlo).

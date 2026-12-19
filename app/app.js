@@ -770,7 +770,12 @@ function pintarBotonMotor(vivo) {
   const b = $("#abrir-motor");
   if (!b || b.hidden) return;
   b.classList.toggle("ok", vivo);
-  b.title = `Motor ${tipoMotor()}${vivo ? " encendido" : " apagado"}`;
+  const tipo = tipoMotor();
+  b.title = `Motor ${tipo}${vivo ? " encendido" : " apagado"}`;
+  // INT/EXT bajo el icono: se ve de un vistazo qué motor se está usando.
+  const t = $("#tipo-motor");
+  if (t) t.textContent = tipo === "interno" ? "INT" : tipo === "externo" ? "EXT" : "";
+  b.classList.toggle("con-tipo", !!tipo);
   b.classList.toggle("ko", !vivo);
   const volvio = motorVivoAntes === false && vivo;
   motorVivoAntes = vivo;
