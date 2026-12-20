@@ -1,4 +1,34 @@
 ================================================================================
+EJECUCIÓN 2026-12-20 20:10:00 UTC · 2026-12-20 21:10:00 Madrid
+================================================================================
+hashes.json
+  Estado:           DESCARGADO
+  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmW5eRZEGevcjKiZJoRSzgVMwpQvsBKb9X8g5bZ8DCjCq4
+  Fecha en el JSON: 2026-12-20T20:00:12Z
+  Entradas:         70 (campo 'count' del JSON: 70)
+  Útiles:           66 (casan con algún canal de equivalencias)
+  Icastresana:      197 ids añadidos (I-xxx) de 210 · origen: https://raw.githubusercontent.com/Icastresana/lista1/main/peticiones
+
+equivalencias_canales.json
+  Estado:           DESCARGADO
+  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
+  Fecha en el JSON: el fichero no incluye fecha
+  Canales (claves): 108 · subcanales: 114
+
+eventos (futbolenlatv.es)
+  Total extraídos:  247 · ya pasados (quitados): 125
+  En las listas:    122
+    20/12/2026: 45
+    21/12/2026: 25
+    22/12/2026: 52
+  ezdakit_eventos.m3u: 178 entradas · 62 eventos con streams
+    20/12/2026: 75 entradas · 19 eventos
+    21/12/2026: 46 entradas · 13 eventos
+    22/12/2026: 57 entradas · 30 eventos
+
+Resultado: OK · duración 18.2s
+
+================================================================================
 EJECUCIÓN 2026-12-20 14:39:51 UTC · 2026-12-20 15:39:51 Madrid
 ================================================================================
 hashes.json
@@ -1005,63 +1035,3 @@ eventos (futbolenlatv.es)
     15/12/2026: 55 entradas · 26 eventos
 
 Resultado: OK · duración 40.1s
-
-================================================================================
-EJECUCIÓN 2026-12-13 17:35:18 UTC · 2026-12-13 18:35:18 Madrid
-================================================================================
-hashes.json
-  Estado:           DESCARGADO
-  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmY6uG6YtGfJRH1PDMmCgmY8oNXsjko7fNowMkuidzujA4
-  Fecha en el JSON: 2026-12-13T17:30:09Z
-  Entradas:         81 (campo 'count' del JSON: 81)
-  Útiles:           77 (casan con algún canal de equivalencias)
-  Telegram:         4 ids añadidos (T-xxx) · telegram.json de 2026-12-13T17:35:18+00:00
-
-equivalencias_canales.json
-  Estado:           DESCARGADO
-  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
-  Fecha en el JSON: el fichero no incluye fecha
-  Canales (claves): 108 · subcanales: 114
-
-eventos (futbolenlatv.es)
-  Total extraídos:  303 · ya pasados (quitados): 119
-  En las listas:    184
-    13/12/2026: 103
-    14/12/2026: 30
-    15/12/2026: 51
-  ezdakit_eventos.m3u: 176 entradas · 62 eventos con streams
-    13/12/2026: 103 entradas · 33 eventos
-    14/12/2026: 29 entradas · 9 eventos
-    15/12/2026: 44 entradas · 20 eventos
-
-Resultado: OK · duración 16.4s
-
-================================================================================
-EJECUCIÓN 2026-12-13 15:35:11 UTC · 2026-12-13 16:35:11 Madrid
-================================================================================
-hashes.json
-  Estado:           DESCARGADO
-  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmZJ9294U5FFrC19YPTHAdZPUb4WEFTrPWmbzRJg3i7yK8
-  Fecha en el JSON: 2026-12-13T15:30:09Z
-  Entradas:         85 (campo 'count' del JSON: 85)
-  Útiles:           81 (casan con algún canal de equivalencias)
-  Telegram:         4 ids añadidos (T-xxx) · telegram.json de 2026-12-13T15:35:11+00:00
-
-equivalencias_canales.json
-  Estado:           DESCARGADO
-  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
-  Fecha en el JSON: el fichero no incluye fecha
-  Canales (claves): 108 · subcanales: 114
-
-eventos (futbolenlatv.es)
-  Total extraídos:  303 · ya pasados (quitados): 98
-  En las listas:    205
-    13/12/2026: 124
-    14/12/2026: 30
-    15/12/2026: 51
-  ezdakit_eventos.m3u: 212 entradas · 72 eventos con streams
-    13/12/2026: 135 entradas · 40 eventos
-    14/12/2026: 31 entradas · 10 eventos
-    15/12/2026: 46 entradas · 22 eventos
-
-Resultado: OK · duración 38.3s
