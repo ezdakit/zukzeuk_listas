@@ -203,6 +203,7 @@ public class Motor {
         // suma de speed_down (por si el motor no da "downloaded") y segundos parados.
         long bytesIni = -1, bytesFin = -1, tIni = 0, tFin = 0;
         int sumaVel = 0, muestras = 0, parados = 0;
+        long arranque = 0; // ms desde pedir el id hasta que llegan datos
         long t0 = System.currentTimeMillis();
         try {
             while (esperarReproductor && ocupado && gen == generacion.get()) Thread.sleep(1000);
@@ -231,7 +232,7 @@ public class Motor {
                     boolean descarga = v > 0 || bytes > 0;
                     if (bytes > 0) peers = Math.max(peers, 1);
                     if (okDesde == 0 && peers > 0 && descarga) {
-                        estado = "ok"; okDesde = ahora; bytesIni = bytes; tIni = ahora;
+                        estado = "ok"; okDesde = ahora; bytesIni = bytes; tIni = ahora; arranque = ahora - t0;
                     } else if (okDesde > 0) {
                         sumaVel += v; muestras++;
                         boolean quieto = bytes >= 0 && bytesAntes >= 0 ? bytes <= bytesAntes : v == 0 && velAntes == 0;
@@ -265,7 +266,11 @@ public class Motor {
                 try { get(cmd + "?method=stop", 3000); } catch (Exception ignorado) { }
             }
         }
-        return json(id, estado, peers, vel, nota, detalle);
+        String j = json(id, estado, peers, vel, nota, detalle);
+        if (arranque > 0) {
+            try { j = new JSONObject(j).put("ms", arranque).toString(); } catch (Exception ignorado) { }
+        }
+        return j;
     }
 
     private static String json(String id, String estado, int peers, int vel, String detalle) {

@@ -23,6 +23,7 @@ final class Ajustes {
 
     private static final int[] COLCHONES = {0, 4, 8, 15, 30};
     private static final int[] CONEXIONES = {12, 24, 32, 64};
+    private static final int[] SIN_IMAGEN = {10, 15, 20, 30, 45};
 
     private Ajustes() { }
 
@@ -47,6 +48,8 @@ final class Ajustes {
     static int colchon() { return prefs == null ? 8 : prefs.getInt("colchon", 8); }
     /** Conexiones a la vez al buscar usuarios (Outpace trae 12). */
     static int conexiones() { return prefs == null ? 32 : prefs.getInt("conexiones", 32); }
+    /** Segundos sin imagen al abrir una opción antes de pasar a la siguiente. */
+    static int sinImagen() { return prefs == null ? 15 : prefs.getInt("sin_imagen", 15); }
     /** Dejar abierta la mejor opción que acaba de ir bien. */
     static boolean caliente() { return prefs == null || prefs.getBoolean("caliente", true); }
 
@@ -61,6 +64,7 @@ final class Ajustes {
                     .put("colchon", colchon())
                     .put("conexiones", conexiones())
                     .put("caliente", caliente())
+                    .put("sinImagen", sinImagen())
                     .put("puerto", puerto())
                     .put("version", BuildConfig.VERSION_NAME)
                     .put("error", MotorPropio.ultimoError == null ? "" : MotorPropio.ultimoError)
@@ -90,6 +94,9 @@ final class Ajustes {
             case "conexiones":
                 siguiente("conexiones", conexiones(), CONEXIONES);
                 MotorPropio.reiniciar(app);
+                break;
+            case "sinImagen":
+                siguiente("sin_imagen", sinImagen(), SIN_IMAGEN);
                 break;
             case "caliente":
                 prefs.edit().putBoolean("caliente", !caliente()).apply();

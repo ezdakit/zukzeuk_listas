@@ -114,7 +114,11 @@ h2.nivel { margin: 6px 0 10px; font-size: 18px; font-weight: 700; }
 .disp.ok { background: var(--verde); color: #fff; box-sizing: border-box; }
 .disp.mal { background: var(--chip); color: var(--apagado); }
 /* Nota por velocidad (1-5): la velocidad media y cinco barras de cobertura */
-.disp.vel { background: none; color: var(--suave); gap: .55em; padding: 0 .2em; font-weight: 600; }
+.disp.vel { background: none; color: var(--suave); gap: .55em; padding: 0 .2em; font-weight: 600;
+  min-width: 8.4em; justify-content: flex-end; }
+/* Calidad de la imagen junto al nombre de la opción */
+.cal-nombre { margin-left: .55em; font-size: .72em; font-weight: 700; color: var(--suave); letter-spacing: .03em; }
+.cal-nombre.FHD, .cal-nombre.UHD { color: var(--texto); }
 .barras { display: inline-flex; align-items: flex-end; gap: .14em; height: 1.35em; }
 .barras b { width: .36em; border-radius: .08em; background: #3f3f46; }
 .barras b:nth-child(1) { height: 20%; } .barras b:nth-child(2) { height: 40%; } .barras b:nth-child(3) { height: 60%; }
