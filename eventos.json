@@ -1,20 +1,8 @@
 {
   "fuente": "futbolenlatv.es/deporte",
-  "elcano_cid": "Qmcx9y7yPqWuZjdYqVABaJzDLq8A2bDRYZxyU38zymuPyy",
-  "generado_utc": "2026-12-21T10:35:20+00:00",
+  "elcano_cid": "QmVT5inGUiqCmzsniRFi8cqbkAXiuzueQjnKjqhhGPH34m",
+  "generado_utc": "2026-12-21T15:35:14+00:00",
   "agenda": [
-    {
-      "fecha": "21/12/2026",
-      "hora": "09:00",
-      "competicion": "A-League",
-      "partido": "Macarthur FC vs Central Coast Mariners",
-      "canales": [
-        "A-Leagues YouTube"
-      ],
-      "local": "Macarthur FC",
-      "visitante": "Central Coast Mariners",
-      "canales_equivalencia": []
-    },
     {
       "fecha": "21/12/2026",
       "hora": "15:45",
@@ -141,7 +129,8 @@
         "M+ Vamos (11 y 50)",
         "M+ #Vamos Bar (307)",
         "DAZN 1 (M72)",
-        "DAZN 1 Bar (M148)"
+        "DAZN 1 Bar (M148)",
+        "DAZN App Gratis (Ver gratis)"
       ],
       "local": "Chelsea",
       "visitante": "Aston Villa",
@@ -160,6 +149,31 @@
       ],
       "local": "FC Famalicão",
       "visitante": "FC Porto",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "21/12/2026",
+      "hora": "22:00",
+      "competicion": "NCAA",
+      "partido": "Detroit Mercy vs Michigan",
+      "canales": [
+        "DAZN (Ver en directo)",
+        "DAZN App Gratis (Ver gratis)"
+      ],
+      "local": "Detroit Mercy",
+      "visitante": "Michigan",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "22/12/2026",
+      "hora": "00:00",
+      "competicion": "NCAA",
+      "partido": "Purdue vs California Baptist",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Purdue",
+      "visitante": "California Baptist",
       "canales_equivalencia": []
     },
     {
@@ -208,6 +222,18 @@
       ],
       "local": "Tigres de Aragua",
       "visitante": "Leones del Caracas",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "22/12/2026",
+      "hora": "01:00",
+      "competicion": "NCAA",
+      "partido": "Iowa vs Alabama Athletics",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Iowa",
+      "visitante": "Alabama Athletics",
       "canales_equivalencia": []
     },
     {
@@ -461,6 +487,18 @@
     },
     {
       "fecha": "22/12/2026",
+      "hora": "16:00",
+      "competicion": "NCAA",
+      "partido": "Purdue Fort Wayne vs Wisconsin Badgers",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Purdue Fort Wayne",
+      "visitante": "Wisconsin Badgers",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "22/12/2026",
       "hora": "16:30",
       "competicion": "FIH Pro League",
       "partido": "España vs Bélgica",
@@ -559,7 +597,9 @@
       "partido": "Kutxabank Araski vs Casademont Zaragoza",
       "canales": [
         "Siroko TV",
-        "M+ Baloncesto 3 (M194)"
+        "M+ Baloncesto 3 (M194)",
+        "Aragón Play",
+        "Aragón TV"
       ],
       "local": "Kutxabank Araski",
       "visitante": "Casademont Zaragoza",
@@ -588,11 +628,13 @@
       "competicion": "FIBA Europe Cup Liga Regular",
       "partido": "Patrioti Levice vs Basquet Girona",
       "canales": [
-        "Canal por confirmar"
+        "Esport3 (Cataluña)"
       ],
       "local": "Patrioti Levice",
       "visitante": "Basquet Girona",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Esport3 (Cataluña)"
+      ]
     },
     {
       "fecha": "22/12/2026",
@@ -603,26 +645,15 @@
         "ASOBAL TV",
         "HBO MAX",
         "DAZN (Ver en directo)",
+        "Teledeporte",
+        "RTVE Play",
         "Eurosport 2"
       ],
       "local": "BM Torrelavega",
       "visitante": "Barça BM",
       "canales_equivalencia": [
+        "Teledeporte",
         "Eurosport 2"
-      ]
-    },
-    {
-      "fecha": "22/12/2026",
-      "hora": "19:00",
-      "competicion": "Euroliga Liga Regular",
-      "partido": "Hapoel Tel Aviv BC vs BC Partizan Beograd",
-      "canales": [
-        "M+ Baloncesto 5 (M196)"
-      ],
-      "local": "Hapoel Tel Aviv BC",
-      "visitante": "BC Partizan Beograd",
-      "canales_equivalencia": [
-        "M+ Baloncesto 5 (M196)"
       ]
     },
     {
@@ -676,6 +707,20 @@
       "local": "EÓN Balonmano Alicante",
       "visitante": "BM Logroño La Rioja",
       "canales_equivalencia": []
+    },
+    {
+      "fecha": "22/12/2026",
+      "hora": "19:45",
+      "competicion": "Euroliga Liga Regular",
+      "partido": "Hapoel Tel Aviv BC vs BC Partizan Beograd",
+      "canales": [
+        "M+ Baloncesto 5 (M196)"
+      ],
+      "local": "Hapoel Tel Aviv BC",
+      "visitante": "BC Partizan Beograd",
+      "canales_equivalencia": [
+        "M+ Baloncesto 5 (M196)"
+      ]
     },
     {
       "fecha": "22/12/2026",
@@ -777,11 +822,14 @@
       "competicion": "Liga Prime Torneo Clausura",
       "partido": "Noia Portus Apostoli FS vs Barça FS",
       "canales": [
-        "DAZN (Ver en directo)"
+        "DAZN (Ver en directo)",
+        "Esport3 (Cataluña)"
       ],
       "local": "Noia Portus Apostoli FS",
       "visitante": "Barça FS",
-      "canales_equivalencia": []
+      "canales_equivalencia": [
+        "Esport3 (Cataluña)"
+      ]
     },
     {
       "fecha": "22/12/2026",
@@ -854,7 +902,8 @@
       "partido": "BC Roma SPQR vs Kids&Us Manresa",
       "canales": [
         "M+ Vamos (11 y 50)",
-        "M+ #Vamos Bar (307)"
+        "M+ #Vamos Bar (307)",
+        "Esport3 Web"
       ],
       "local": "BC Roma SPQR",
       "visitante": "Kids&Us Manresa",
@@ -872,6 +921,90 @@
       ],
       "local": "Sporting CP",
       "visitante": "Estoril Praia",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "22/12/2026",
+      "hora": "22:00",
+      "competicion": "NCAA",
+      "partido": "Mississippi Valley State vs Ohio State",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Mississippi Valley State",
+      "visitante": "Ohio State",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "00:00",
+      "competicion": "NCAA",
+      "partido": "Oakland vs Michigan State",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Oakland",
+      "visitante": "Michigan State",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Cardenales de Lara vs Bravos de Margarita",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Cardenales de Lara",
+      "visitante": "Bravos de Margarita",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Navegantes del Magallanes vs Águilas del Zulia",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Navegantes del Magallanes",
+      "visitante": "Águilas del Zulia",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Tiburones de la Guaira vs Leones del Caracas",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Tiburones de la Guaira",
+      "visitante": "Leones del Caracas",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "00:00",
+      "competicion": "LVBP",
+      "partido": "Tigres de Aragua vs Caribes de Anzoátegui",
+      "canales": [
+        "BeisbolPlay"
+      ],
+      "local": "Tigres de Aragua",
+      "visitante": "Caribes de Anzoátegui",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "00:30",
+      "competicion": "NCAA",
+      "partido": "Villanova vs Providence",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Villanova",
+      "visitante": "Providence",
       "canales_equivalencia": []
     },
     {
@@ -1012,6 +1145,18 @@
     },
     {
       "fecha": "23/12/2026",
+      "hora": "02:30",
+      "competicion": "NCAA",
+      "partido": "Creighton vs Xavier",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Creighton",
+      "visitante": "Xavier",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
       "hora": "03:30",
       "competicion": "NHL Liga Regular",
       "partido": "Anaheim Ducks vs Vegas Golden Knights",
@@ -1032,6 +1177,18 @@
       ],
       "local": "Seattle Kraken",
       "visitante": "San Jose Sharks",
+      "canales_equivalencia": []
+    },
+    {
+      "fecha": "23/12/2026",
+      "hora": "04:00",
+      "competicion": "NCAA",
+      "partido": "Western Michigan vs USC",
+      "canales": [
+        "DAZN (Ver en directo)"
+      ],
+      "local": "Western Michigan",
+      "visitante": "USC",
       "canales_equivalencia": []
     },
     {
@@ -1111,6 +1268,24 @@
     },
     {
       "fecha": "23/12/2026",
+      "hora": "17:45",
+      "competicion": "Basketball Champions League Liga Regular",
+      "partido": "Bnei Herzliya vs Joventut Badalona",
+      "canales": [
+        "DAZN (Ver en directo)",
+        "Teledeporte",
+        "RTVE Play",
+        "Esport3 (Cataluña)"
+      ],
+      "local": "Bnei Herzliya",
+      "visitante": "Joventut Badalona",
+      "canales_equivalencia": [
+        "Teledeporte",
+        "Esport3 (Cataluña)"
+      ]
+    },
+    {
+      "fecha": "23/12/2026",
       "hora": "18:00",
       "competicion": "Basketball Champions League Liga Regular",
       "partido": "Galatasaray Istanbul vs Cibona Zagreb",
@@ -1132,24 +1307,6 @@
       "local": "Legia Warszawa BC",
       "visitante": "Strasbourg Basket",
       "canales_equivalencia": []
-    },
-    {
-      "fecha": "23/12/2026",
-      "hora": "18:30",
-      "competicion": "Basketball Champions League Liga Regular",
-      "partido": "Bnei Herzliya vs Joventut Badalona",
-      "canales": [
-        "DAZN (Ver en directo)",
-        "Teledeporte",
-        "RTVE Play",
-        "Esport3 (Cataluña)"
-      ],
-      "local": "Bnei Herzliya",
-      "visitante": "Joventut Badalona",
-      "canales_equivalencia": [
-        "Teledeporte",
-        "Esport3 (Cataluña)"
-      ]
     },
     {
       "fecha": "23/12/2026",
@@ -1200,7 +1357,8 @@
       "competicion": "Liga ASOBAL",
       "partido": "Ademar León vs Balonmano Proin Sevilla",
       "canales": [
-        "ASOBAL TV"
+        "ASOBAL TV",
+        "Siroko TV"
       ],
       "local": "Ademar León",
       "visitante": "Balonmano Proin Sevilla",
