@@ -559,10 +559,12 @@ function pintarOpciones() {
     const probando = Calidad.activo && !r && Calidad.pendiente(o.id);
     // Nota por velocidad: barras de cobertura y la velocidad media. data-puntos lo lee la APK
     // para ordenar las opciones en el reproductor (nota y, con la misma, velocidad).
-    const nota = r && r.ok ? notaVelocidad(r) : 0;
-    const disp = r ? (r.ok ? el("span", { class: "disp ok vel", title: `${nota} de 5 · ${textoVelocidad(r.vel)} · ${r.peers} peers`,
-        "data-puntos": String(nota * 10000 + Math.min(r.vel || 0, 9999)) },
-        el("span", { class: "kbs" }, textoVelocidad(r.vel)), barras(nota))
+    // La nota es la del historial (Calidad.puntuar), no la de la última prueba.
+    const p = r && r.ok ? Calidad.puntuar(o.id) : { nota: 0, vel: 0 };
+    const nota = p.nota;
+    const disp = r ? (r.ok ? el("span", { class: "disp ok vel", title: `${nota} de 5 · ${textoVelocidad(p.vel)} · ${r.peers} peers`,
+        "data-puntos": String(nota * 10000 + Math.min(p.vel || 0, 9999)) },
+        el("span", { class: "kbs" }, textoVelocidad(p.vel)), barras(nota))
       : el("span", { class: "disp mal", title: "No arranca" }, "NO VA"))
       : probando ? el("span", { class: "disp probando" }, "…") : null;
     const def = Defectuosos.es(o.id);
@@ -574,10 +576,10 @@ function pintarOpciones() {
         // Si no se llega a abrir Ace Stream (la página sigue a la vista), se reanuda.
         setTimeout(() => { if (document.visibilityState === "visible") Calidad.reanudar(); }, 10000);
       } },
-      el("span", {}, `${o.canal} · ${o.codigo}`),
+      // La calidad (FHD, HD…) va con el nombre; a la derecha solo la nota, alineada.
+      el("span", {}, `${o.canal} · ${o.codigo}`, o.calidad ? " " : null, o.calidad ? el("small", { class: "cal-nombre " + o.calidad }, o.calidad) : null),
       def ? el("span", { class: "disp ko", title: "Marcado a mano como defectuoso (2 h)" }, "KO") : null,
-      disp,
-      o.calidad ? el("span", { class: "cal " + o.calidad }, o.calidad) : null));
+      disp));
   }));
   const FUENTE = { E: "Elcano", I: "Icastresana", T: "Telegram" };
   const letras = [...new Set(lista.map((o) => (o.codigo || "")[0]).filter((l) => FUENTE[l]))];
@@ -642,6 +644,8 @@ function pintarAjustes(a, focoClave) {
     a.reproInterno ? "Interno: el de la app, con cambio de opción automático."
       : a.interno ? "Externo: eliges la app (VLC, MX Player…)." : "Externo: la app de Ace Stream / AceServe.",
     ["Interno", "Externo"], a.reproInterno ? "Interno" : "Externo"));
+  if (a.reproInterno && a.sinImagen) filas.push(filaNumero("sinImagen", "Espera sin imagen",
+    "Segundos que se espera la imagen al abrir una opción antes de pasar a la siguiente.", a.sinImagen + " s"));
   filas.push(el("li", { class: "grupo" }, "VERSIÓN"));
   filas.push(el("li", { class: "dato" }, `App ${VERSION_APP} · APK ${a.version || APK || "?"}`));
   $("#opciones").replaceChildren(...filas);
@@ -853,7 +857,13 @@ const Calidad = (() => {
   // La primera vuelta (ids sin resultado) va de 3 en 3; después, de 1 en 1 para no saturar.
   const PRIMERA_VUELTA = 3;
   let aLaVez = PRIMERA_VUELTA, errores = 0, buenos = 0;
-  const resultados = new Map(); // id -> { ok, peers, vel, t }
+  const resultados = new Map(); // id -> { ok, peers, vel, nota, t, h: [{ t, ok, vel, nota, ms }] }
+  // Historial: la nota sale de las últimas HIST_N pruebas (de HIST_MS como mucho), no de una sola.
+  const HIST_N = 5, HIST_MS = 30 * 60 * 1000;
+  // Cortes al ver cada id con el reproductor (id -> [t]): cada uno de la última media hora quita una barra.
+  const cortes = new Map();
+  // Último orden de cada opción: con la misma nota no se cambian de sitio.
+  const ordenPrevio = new Map();
   const enCurso = new Set();
   let lista = [];   // ids de los partidos en juego o a punto
   let foco = null;  // ids del partido o canal abierto: si hay, solo se prueban esos
@@ -861,7 +871,30 @@ const Calidad = (() => {
   try {
     const guardado = JSON.parse(localStorage.getItem("calidadIds") || "{}");
     for (const [id, r] of Object.entries(guardado)) if (Date.now() - r.t < RECIENTE_MS) resultados.set(id, r);
+    const c = JSON.parse(localStorage.getItem("cortesIds") || "{}");
+    for (const [id, ts] of Object.entries(c)) cortes.set(id, ts.filter((t) => Date.now() - t < HIST_MS));
   } catch (e) { /* sin copia */ }
+  const mediana = (xs) => { if (!xs.length) return 0; const o = [...xs].sort((a, b) => a - b); return o[Math.floor((o.length - 1) / 2)]; };
+  // Nota estable de 1 a 5 (0 si la última prueba no arrancó) y la velocidad que se enseña:
+  // mediana de las notas y velocidades de las últimas pruebas buenas; una barra menos si
+  // arranca menos del 80 % de las veces (dos si menos de la mitad), si tarda más de 10 s en
+  // dar datos, y por cada corte al verlo (como mucho dos).
+  function puntuar(id) {
+    const r = reciente(id);
+    if (!r || !r.ok) return { nota: 0, vel: 0 };
+    const h = (r.h || [{ ok: true, vel: r.vel, nota: r.nota }]).filter((x) => !x.t || Date.now() - x.t < HIST_MS).slice(-HIST_N);
+    const buenas = h.filter((x) => x.ok);
+    const vel = mediana(buenas.map((x) => x.vel || 0));
+    let nota = mediana(buenas.map((x) => x.nota || notaVelocidad({ vel: x.vel })));
+    if (h.length >= 3) {
+      const tasa = buenas.length / h.length;
+      if (tasa < 0.8) nota--;
+      if (tasa < 0.5) nota--;
+    }
+    if (mediana(buenas.map((x) => x.ms || 0)) > 10000) nota--;
+    nota -= Math.min(2, (cortes.get(id) || []).filter((t) => Date.now() - t < HIST_MS).length);
+    return { nota: Math.max(1, Math.min(5, nota)), vel };
+  }
 
   const reciente = (id) => { const r = resultados.get(id); return r && Date.now() - r.t < RECIENTE_MS ? r : null; };
   function guardar() {
@@ -871,6 +904,9 @@ const Calidad = (() => {
         if (Date.now() - r.t < RECIENTE_MS) obj[id] = r; else resultados.delete(id);
       }
       localStorage.setItem("calidadIds", JSON.stringify(obj));
+      const c = {};
+      for (const [id, ts] of cortes) { const v = ts.filter((t) => Date.now() - t < HIST_MS); if (v.length) c[id] = v; else cortes.delete(id); }
+      localStorage.setItem("cortesIds", JSON.stringify(c));
     } catch (e) { /* lleno o sin permiso */ }
   }
   // Elige qué probar: primero los que no tienen resultado (en orden) y luego el que lleva
@@ -914,6 +950,13 @@ const Calidad = (() => {
   // También llegan aquí, al volver, las pruebas que hizo el reproductor mientras se veía un canal.
   window.resultadoMotor = (r) => {
     if (!r || !r.id) return;
+    if (r.estado === "corte") {
+      // Se cortó mientras se veía (lo manda el reproductor): no es una prueba.
+      cortes.set(r.id, [...(cortes.get(r.id) || []), Date.now()]);
+      guardar();
+      if (hojaAbierta && !repintar) repintar = setTimeout(() => { repintar = 0; pintarOpciones(); }, 300);
+      return;
+    }
     const mia = enCurso.delete(r.id);
     if (r.estado === "cancelado") { if (mia) siguiente(); return; }
     Calidad.ultimo = r.estado;
@@ -928,7 +971,11 @@ const Calidad = (() => {
       sinMotorHasta = Date.now() + 20 * 1000;
     } else {
       // ok, mal o error del motor: todo lo que no es "ok" cuenta como que no va.
-      resultados.set(r.id, { ok: r.estado === "ok", peers: r.peers || 0, vel: r.vel || 0, nota: r.estado === "ok" ? notaVelocidad(r) : 0, t: Date.now() });
+      const ok = r.estado === "ok", t = Date.now();
+      const antes = resultados.get(r.id);
+      const h = [...((antes && antes.h) || []), { t, ok, vel: r.vel || 0, nota: ok ? notaVelocidad(r) : 0, ms: r.ms || 0 }]
+        .filter((x) => t - x.t < HIST_MS).slice(-HIST_N);
+      resultados.set(r.id, { ok, peers: r.peers || 0, vel: r.vel || 0, nota: ok ? notaVelocidad(r) : 0, t, h });
       guardar();
     }
     // Se agrupan los repintados de la hoja para no mover la lista a cada resultado.
@@ -952,6 +999,7 @@ const Calidad = (() => {
       return { ok, total };
     },
     resultado: reciente,
+    puntuar,
     pendiente: (id) => enCurso.has(id) || !reciente(id),
     // Ids de los partidos en juego o a punto (se renueva cada minuto).
     fijarLista(ids) {
@@ -993,15 +1041,20 @@ const Calidad = (() => {
         if (!motor) return 1;
         const r = reciente(o.id); return r ? (r.ok ? 0 : 2) : 1;
       };
-      return opciones.map((o, i) => ({ o, i })).sort((a, b) => {
+      // Con la misma nota se respeta el orden anterior: solo se mueve si cambia una barra.
+      const pa = new Map(opciones.map((o) => [o.id, puntuar(o.id)]));
+      const orden = opciones.map((o, i) => ({ o, i })).sort((a, b) => {
         const ga = grupo(a.o), gb = grupo(b.o);
         if (ga !== gb) return ga - gb;
         if (ga === 0 && motor) {
-          const ra = reciente(a.o.id), rb = reciente(b.o.id);
-          return notaVelocidad(rb) - notaVelocidad(ra) || rb.vel - ra.vel || a.i - b.i;
+          const ra = pa.get(a.o.id), rb = pa.get(b.o.id);
+          const oa = ordenPrevio.get(a.o.id), ob = ordenPrevio.get(b.o.id);
+          return rb.nota - ra.nota || (oa != null && ob != null ? oa - ob : 0) || rb.vel - ra.vel || a.i - b.i;
         }
         return a.i - b.i;
       }).map((x) => x.o);
+      orden.forEach((o, k) => ordenPrevio.set(o.id, k));
+      return orden;
     },
   };
 })();

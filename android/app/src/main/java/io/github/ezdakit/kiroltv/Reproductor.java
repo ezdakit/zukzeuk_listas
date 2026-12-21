@@ -44,7 +44,6 @@ import java.util.ArrayList;
  */
 public class Reproductor extends Activity {
 
-    private static final long SIN_IMAGEN_MS_EXTERNO = 15_000;   // de abrir la opción a ver imagen
     private static final long PARADO_MS = 20_000;       // cargando tras haber tenido imagen
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -70,6 +69,7 @@ public class Reproductor extends Activity {
     private long finPrueba;
     private String ultimaPrueba = "";
     private boolean resultadoDado;
+    private long viendoDesde;       // desde cuándo hay imagen sin parar (0 = no hay)
     private int actual;
     private int fallosSeguidos;     // opciones seguidas que han fallado sin intervención
     private boolean reintentado;    // ya se reintentó una vez la opción actual
@@ -248,6 +248,7 @@ public class Reproductor extends Activity {
         final int mia = ++sesion;
         reintentado = false;
         huboImagen = false;
+        viendoDesde = 0;
         parado = false;
         desde = inicioOpcion = System.currentTimeMillis();
         peers = vel = velSubida = 0;
@@ -434,9 +435,18 @@ public class Reproductor extends Activity {
             if (cerrando) return;
             if (!parado) {
                 boolean viendo = player != null && player.getPlaybackState() == Player.STATE_READY;
+                // Un corte (iba con imagen al menos 3 s y deja de ir) baja la nota de esta opción.
+                long ahora = System.currentTimeMillis();
+                if (viendo) { if (viendoDesde == 0) viendoDesde = ahora; }
+                else {
+                    if (viendoDesde > 0 && ahora - viendoDesde >= 3000 && ids.length > 0)
+                        Motor.paraLaLista.add(Motor.json(ids[actual], "corte", 0, 0, 0, null));
+                    viendoDesde = 0;
+                }
                 long espera = System.currentTimeMillis() - desde;
                 if (!viendo) {
-                    long limite = huboImagen ? PARADO_MS : (Ajustes.motorInterno() ? 30_000 : SIN_IMAGEN_MS_EXTERNO);
+                    // De abrir la opción a ver imagen: lo que diga Ajustes (15 s de fábrica).
+                    long limite = huboImagen ? PARADO_MS : Ajustes.sinImagen() * 1000L;
                     if (espera > limite) fallar(huboImagen ? "parado " + limite / 1000 + " s sin imagen"
                             : "sin imagen en " + limite / 1000 + " s");
                     else if (!huboImagen && fase.length() > 0)
