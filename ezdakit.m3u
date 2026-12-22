@@ -1,8 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-name="DAZN BALONCESTO ** (FHD) (E-dc1)" group-title="BALONCESTO",DAZN BALONCESTO ** (FHD) (E-dc1)
-http://127.0.0.1:6878/ace/getstream?id=dc1c6e5e0a7d3e54eabb0fd6eae4ceb52a14b176
 #EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 * (HD) (E-935)" group-title="BALONCESTO",DAZN BALONCESTO 2 * (HD) (E-935)
 http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
 #EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-e02)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-e02)
@@ -15,22 +13,16 @@ http://127.0.0.1:6878/ace/getstream?id=a8e0be22fe3d0bdd10747fae4ad24022c1efd46a
 http://127.0.0.1:6878/ace/getstream?id=07660d9f2e89f29b61cdf48310b0c3ae6e6be734
 #EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-name="DAZN BALONCESTO 3 ** (FHD) (E-4ec)" group-title="BALONCESTO",DAZN BALONCESTO 3 ** (FHD) (E-4ec)
 http://127.0.0.1:6878/ace/getstream?id=4ec6b90ce1d7a7277cb7477100793096145db57f
-#EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO ** (HD) (E-efb)" group-title="BALONCESTO",M+ BALONCESTO ** (HD) (E-efb)
-http://127.0.0.1:6878/ace/getstream?id=efbd5142d76654cd6a8cfca267c00c02ab8aa4a0
 #EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO * (FHD) (E-3d4)" group-title="BALONCESTO",M+ BALONCESTO * (FHD) (E-3d4)
 http://127.0.0.1:6878/ace/getstream?id=3d4a0549e7812c22cedcb1d79a79064a17fb7636
 #EXTINF:-1 tvg-id="M+ Baloncesto 2" tvg-name="M+ BALONCESTO 2 ** (FHD) (E-5df)" group-title="BALONCESTO",M+ BALONCESTO 2 ** (FHD) (E-5df)
 http://127.0.0.1:6878/ace/getstream?id=5df103dc969a9395a27d9cfc8366fcbd85fc063c
 #EXTINF:-1 tvg-id="M+ Baloncesto 3" tvg-name="M+ BALONCESTO 3 * (FHD) (E-d3e)" group-title="BALONCESTO",M+ BALONCESTO 3 * (FHD) (E-d3e)
 http://127.0.0.1:6878/ace/getstream?id=d3ef29903f8ec9e5c8b8d20243646be19f233089
-#EXTINF:-1 tvg-id="M+ Baloncesto 3" tvg-name="M+ BALONCESTO 3 ** (FHD) (E-705)" group-title="BALONCESTO",M+ BALONCESTO 3 ** (FHD) (E-705)
-http://127.0.0.1:6878/ace/getstream?id=7054dc430d2e8cc13f2d4a726c744f9b68cd7d3a
 #EXTINF:-1 tvg-id="M+ Baloncesto 5" tvg-name="M+ BALONCESTO 5 * (FHD) (E-48b)" group-title="BALONCESTO",M+ BALONCESTO 5 * (FHD) (E-48b)
 http://127.0.0.1:6878/ace/getstream?id=48bce686e397a14f85fccd4429f235743500a112
 #EXTINF:-1 tvg-id="DAZN 1 HD" tvg-name="DAZN 1 * (HD) (E-c09)" group-title="DAZN",DAZN 1 * (HD) (E-c09)
 http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
-#EXTINF:-1 tvg-id="DAZN 1 HD" tvg-name="DAZN 1 ** (HD) (E-132)" group-title="DAZN",DAZN 1 ** (HD) (E-132)
-http://127.0.0.1:6878/ace/getstream?id=132687edeb841ae5bb15955be2e2c210c6e7d6e6
 #EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 ** (HD) (E-6e9)" group-title="DAZN",DAZN 2 ** (HD) (E-6e9)
 http://127.0.0.1:6878/ace/getstream?id=6e904462be06833545511759daeea780cac0e162
 #EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 * (FHD) (E-9a7)" group-title="DAZN",DAZN 2 * (FHD) (E-9a7)
@@ -111,8 +103,6 @@ http://127.0.0.1:6878/ace/getstream?id=86d5dd535f3bceb1ee1417d53f677e301321a275
 http://127.0.0.1:6878/ace/getstream?id=63445be23a833f339df283006e1a92ecb0c30190
 #EXTINF:-1 tvg-id="Popular TV Murcia" tvg-name="POPULAR TV MURCIA ** (E-d12)" group-title="DEPORTES",POPULAR TV MURCIA ** (E-d12)
 http://127.0.0.1:6878/ace/getstream?id=d1200d1a1d1b6703bfa21c483b7ab7d96bbd7cc1
-#EXTINF:-1 tvg-id="Teledeporte" tvg-name="TELEDEPORTE * (HD) (E-689)" group-title="DEPORTES",TELEDEPORTE * (HD) (E-689)
-http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 tvg-id="Teledeporte" tvg-name="TELEDEPORTE ** (HD) (E-8fd)" group-title="DEPORTES",TELEDEPORTE ** (HD) (E-8fd)
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 tvg-id="Teledeporte" tvg-name="TELEDEPORTE * (FHD) (E-770)" group-title="DEPORTES",TELEDEPORTE * (FHD) (E-770)
