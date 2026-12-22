@@ -1,18 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="22/12/2026 | NBA Liga Regular" tvg-name="01:00 - Cleveland Cavaliers vs New York Knicks (DAZN Baloncesto) (FHD) (dc1)",01:00 - Cleveland Cavaliers vs New York Knicks (DAZN Baloncesto) (FHD) (dc1)
-http://127.0.0.1:6878/ace/getstream?id=dc1c6e5e0a7d3e54eabb0fd6eae4ceb52a14b176
-#EXTINF:-1 group-title="22/12/2026 | NBA Liga Regular" tvg-name="01:00 - Cleveland Cavaliers vs New York Knicks (DAZN Baloncesto) (FHD) (0ae)",01:00 - Cleveland Cavaliers vs New York Knicks (DAZN Baloncesto) (FHD) (0ae)
-http://127.0.0.1:6878/ace/getstream?id=0aebb24ca675189761f41f7b53a8fc02a0c5bdde
-#EXTINF:-1 group-title="22/12/2026 | NFL Liga Regular" tvg-name="02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (FHD) (9a7)",02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (FHD) (9a7)
-http://127.0.0.1:6878/ace/getstream?id=9a7b56dbb2552601c57db8c7c5e31fd10a399275
-#EXTINF:-1 group-title="22/12/2026 | NFL Liga Regular" tvg-name="02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (FHD) (bb2)",02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (FHD) (bb2)
-http://127.0.0.1:6878/ace/getstream?id=bb2d66e9e35c23e2b0d5e5eec1c9b3ede4296bdc
-#EXTINF:-1 group-title="22/12/2026 | NFL Liga Regular" tvg-name="02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (HD) (6e9)",02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (HD) (6e9)
-http://127.0.0.1:6878/ace/getstream?id=6e904462be06833545511759daeea780cac0e162
-#EXTINF:-1 group-title="22/12/2026 | NFL Liga Regular" tvg-name="02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (I-b0e)",02:15 - Kansas City Chiefs vs New England Patriots (DAZN 2) (I-b0e)
-http://127.0.0.1:6878/ace/getstream?id=b0eabe0fdd02fdd165896236765a9b753a2ff516
 #EXTINF:-1 group-title="22/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Hofstade (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)",13:40 - Hofstade (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)
 http://127.0.0.1:6878/ace/getstream?id=1dd4af970fcf44b9366fcf99b9bf398c63b1596b
 #EXTINF:-1 group-title="22/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Hofstade (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:40 - Hofstade (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
@@ -169,6 +157,10 @@ http://127.0.0.1:6878/ace/getstream?id=c36eac6256ebdf95bc43fa6f9fba41fc0b37a9db
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="22/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - BC Roma SPQR vs Kids&Us Manresa (M+ Vamos) (I-862)",21:00 - BC Roma SPQR vs Kids&Us Manresa (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
+#EXTINF:-1 group-title="22/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - BC Roma SPQR vs Kids&Us Manresa (Esport3) (HD) (fda)",21:00 - BC Roma SPQR vs Kids&Us Manresa (Esport3) (HD) (fda)
+http://127.0.0.1:6878/ace/getstream?id=fda44da819293bb89cf3a4eff14dbd025c12992a
+#EXTINF:-1 group-title="22/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - BC Roma SPQR vs Kids&Us Manresa (Esport3) (FHD) (634)",21:00 - BC Roma SPQR vs Kids&Us Manresa (Esport3) (FHD) (634)
+http://127.0.0.1:6878/ace/getstream?id=63445be23a833f339df283006e1a92ecb0c30190
 #EXTINF:-1 group-title="23/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Dallas Mavericks (DAZN Baloncesto) (FHD) (dc1)",04:30 - Golden State Warriors vs Dallas Mavericks (DAZN Baloncesto) (FHD) (dc1)
 http://127.0.0.1:6878/ace/getstream?id=dc1c6e5e0a7d3e54eabb0fd6eae4ceb52a14b176
 #EXTINF:-1 group-title="23/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Dallas Mavericks (DAZN Baloncesto) (FHD) (0ae)",04:30 - Golden State Warriors vs Dallas Mavericks (DAZN Baloncesto) (FHD) (0ae)
