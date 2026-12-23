@@ -1,14 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)",13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)
-http://127.0.0.1:6878/ace/getstream?id=1dd4af970fcf44b9366fcf99b9bf398c63b1596b
-#EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
-http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
-#EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (FHD) (ec6)",13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (FHD) (ec6)
-http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
-#EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (I-62a)",13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (I-62a)
-http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
 #EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (HD) (1dd)",15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (HD) (1dd)
 http://127.0.0.1:6878/ace/getstream?id=1dd4af970fcf44b9366fcf99b9bf398c63b1596b
 #EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (FHD) (8d1)",15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (FHD) (8d1)
@@ -17,14 +9,10 @@ http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (I-62a)",15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (I-62a)
 http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
-#EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (HD) (d4f)",17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (HD) (d4f)
-http://127.0.0.1:6878/ace/getstream?id=d4fca51b321e41585a6b8d07e5776413d98e280f
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (FHD) (e87)",17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (FHD) (e87)
 http://127.0.0.1:6878/ace/getstream?id=e87883933b3398a5b38de69fd2ca86ab2522bb9e
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (HD) (18a)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (HD) (18a)
 http://127.0.0.1:6878/ace/getstream?id=18acfc86dc9b66d3dff8062ccd42be4dd3a650ad
-#EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (03d)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (03d)
-http://127.0.0.1:6878/ace/getstream?id=03d050d08fca172e9e66114e31e71c23fe0d37ee
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (1fd)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (1fd)
 http://127.0.0.1:6878/ace/getstream?id=1fd4a3eb4f466ff7d75553cb717953f89a7660f4
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (7f6)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (7f6)
@@ -35,8 +23,6 @@ http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
 http://127.0.0.1:6878/ace/getstream?id=d3ef29903f8ec9e5c8b8d20243646be19f233089
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="17:00 - Dubai Basketball vs Panathinaikos BC (M+ Baloncesto 3) (FHD) (e39)",17:00 - Dubai Basketball vs Panathinaikos BC (M+ Baloncesto 3) (FHD) (e39)
 http://127.0.0.1:6878/ace/getstream?id=e39f9a6341065de6ac2e31f7741e81dcf75564e6
-#EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (689)",17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (689)
-http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (8fd)",17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (8fd)
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (FHD) (770)",17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (FHD) (770)
@@ -83,8 +69,6 @@ http://127.0.0.1:6878/ace/getstream?id=3d4a0549e7812c22cedcb1d79a79064a17fb7636
 http://127.0.0.1:6878/ace/getstream?id=d3ef29903f8ec9e5c8b8d20243646be19f233089
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:05 - Maccabi Tel Aviv BC vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (e39)",20:05 - Maccabi Tel Aviv BC vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (e39)
 http://127.0.0.1:6878/ace/getstream?id=e39f9a6341065de6ac2e31f7741e81dcf75564e6
-#EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (689)",20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (689)
-http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (8fd)",20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (8fd)
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (FHD) (770)",20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (FHD) (770)
@@ -109,10 +93,10 @@ http://127.0.0.1:6878/ace/getstream?id=fda44da819293bb89cf3a4eff14dbd025c12992a
 http://127.0.0.1:6878/ace/getstream?id=86d5dd535f3bceb1ee1417d53f677e301321a275
 #EXTINF:-1 group-title="23/12/2026 | Liga Femenina Endesa Liga Regular" tvg-name="20:45 - Cadi La Seu vs Spar Girona (Esport3) (FHD) (634)",20:45 - Cadi La Seu vs Spar Girona (Esport3) (FHD) (634)
 http://127.0.0.1:6878/ace/getstream?id=63445be23a833f339df283006e1a92ecb0c30190
-#EXTINF:-1 group-title="23/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (HD) (d4f)",21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (HD) (d4f)
-http://127.0.0.1:6878/ace/getstream?id=d4fca51b321e41585a6b8d07e5776413d98e280f
 #EXTINF:-1 group-title="23/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (FHD) (e87)",21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (FHD) (e87)
 http://127.0.0.1:6878/ace/getstream?id=e87883933b3398a5b38de69fd2ca86ab2522bb9e
+#EXTINF:-1 group-title="25/12/2026 | NFL Liga Regular" tvg-name="02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (I-b0e)",02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (I-b0e)
+http://127.0.0.1:6878/ace/getstream?id=b0eabe0fdd02fdd165896236765a9b753a2ff516
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)
 http://127.0.0.1:6878/ace/getstream?id=1dd4af970fcf44b9366fcf99b9bf398c63b1596b
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
