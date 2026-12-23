@@ -1,8 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="23/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Dallas Mavericks (DAZN Baloncesto) (FHD) (0d3)",04:30 - Golden State Warriors vs Dallas Mavericks (DAZN Baloncesto) (FHD) (0d3)
-http://127.0.0.1:6878/ace/getstream?id=0d3b8b72a2f977a96a12844f37f77813c156b89c
 #EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)",13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)
 http://127.0.0.1:6878/ace/getstream?id=1dd4af970fcf44b9366fcf99b9bf398c63b1596b
 #EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:40 - Loenhout / Azencross (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
@@ -19,12 +17,16 @@ http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 group-title="23/12/2026 | X2O Trofee Ciclocross" tvg-name="15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (I-62a)",15:00 - Loenhout / Azencross (Bélgica) Carrera masculina (Eurosport 1) (I-62a)
 http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
+#EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (HD) (d4f)",17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (HD) (d4f)
+http://127.0.0.1:6878/ace/getstream?id=d4fca51b321e41585a6b8d07e5776413d98e280f
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (FHD) (e87)",17:00 - Al Nassr vs Al Ahli (M+ Vamos 2) (FHD) (e87)
 http://127.0.0.1:6878/ace/getstream?id=e87883933b3398a5b38de69fd2ca86ab2522bb9e
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (HD) (18a)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (HD) (18a)
 http://127.0.0.1:6878/ace/getstream?id=18acfc86dc9b66d3dff8062ccd42be4dd3a650ad
-#EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (HD) (98b)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (HD) (98b)
-http://127.0.0.1:6878/ace/getstream?id=98b2139a0ffe1430e36832a32f27159c72c96450
+#EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (03d)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (03d)
+http://127.0.0.1:6878/ace/getstream?id=03d050d08fca172e9e66114e31e71c23fe0d37ee
+#EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (1fd)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (1fd)
+http://127.0.0.1:6878/ace/getstream?id=1fd4a3eb4f466ff7d75553cb717953f89a7660f4
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (7f6)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (FHD) (7f6)
 http://127.0.0.1:6878/ace/getstream?id=7f64c3b4a2ac7368f7733225f489f88541a36be1
 #EXTINF:-1 group-title="23/12/2026 | Saudi Super Cup Final" tvg-name="17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (I-e57)",17:00 - Al Nassr vs Al Ahli (M+ Liga de Campeones) (I-e57)
@@ -33,6 +35,8 @@ http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
 http://127.0.0.1:6878/ace/getstream?id=d3ef29903f8ec9e5c8b8d20243646be19f233089
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="17:00 - Dubai Basketball vs Panathinaikos BC (M+ Baloncesto 3) (FHD) (e39)",17:00 - Dubai Basketball vs Panathinaikos BC (M+ Baloncesto 3) (FHD) (e39)
 http://127.0.0.1:6878/ace/getstream?id=e39f9a6341065de6ac2e31f7741e81dcf75564e6
+#EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (689)",17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (689)
+http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (8fd)",17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (HD) (8fd)
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (FHD) (770)",17:45 - Bnei Herzliya vs Joventut Badalona (Teledeporte) (FHD) (770)
@@ -53,14 +57,16 @@ http://127.0.0.1:6878/ace/getstream?id=63445be23a833f339df283006e1a92ecb0c30190
 http://127.0.0.1:6878/ace/getstream?id=620c5a7c832d7e23f772b2c586317bbb1b31d93f
 #EXTINF:-1 group-title="23/12/2026 | Liga ASOBAL" tvg-name="19:00 - Bidasoa Irún vs Recoletas At. Valladolid (Eurosport 2) (FHD) (5d6)",19:00 - Bidasoa Irún vs Recoletas At. Valladolid (Eurosport 2) (FHD) (5d6)
 http://127.0.0.1:6878/ace/getstream?id=5d6ec861f0d762ea0bdc1a76a392c240f2c41a16
+#EXTINF:-1 group-title="23/12/2026 | Liga ASOBAL" tvg-name="19:00 - Bidasoa Irún vs Recoletas At. Valladolid (Eurosport 2) (FHD) (ad7)",19:00 - Bidasoa Irún vs Recoletas At. Valladolid (Eurosport 2) (FHD) (ad7)
+http://127.0.0.1:6878/ace/getstream?id=ad754cc609ee0efc371ef2f129d57b53ffb76ebe
 #EXTINF:-1 group-title="23/12/2026 | Liga ASOBAL" tvg-name="19:00 - Bidasoa Irún vs Recoletas At. Valladolid (Eurosport 2) (I-32f)",19:00 - Bidasoa Irún vs Recoletas At. Valladolid (Eurosport 2) (I-32f)
 http://127.0.0.1:6878/ace/getstream?id=32fcf8e1513049ef9f90d08ba9040fe34b01d9fd
+#EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="19:00 - Zalgiris Kaunas vs Valencia Basket (M+ Baloncesto 2) (FHD) (e35)",19:00 - Zalgiris Kaunas vs Valencia Basket (M+ Baloncesto 2) (FHD) (e35)
+http://127.0.0.1:6878/ace/getstream?id=e3569d58b643d0d5ce833ceba8394fa0bfa6733e
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="19:00 - Zalgiris Kaunas vs Valencia Basket (M+ Baloncesto 2) (FHD) (7fe)",19:00 - Zalgiris Kaunas vs Valencia Basket (M+ Baloncesto 2) (FHD) (7fe)
 http://127.0.0.1:6878/ace/getstream?id=7fe78c23f7bd2c365a77ca05747adebd7e76bcbd
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (HD) (d1a)",20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (HD) (d1a)
 http://127.0.0.1:6878/ace/getstream?id=d1a9a189464dcfe3db3677444e4992397d90dd91
-#EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (HD) (c36)",20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (HD) (c36)
-http://127.0.0.1:6878/ace/getstream?id=c36eac6256ebdf95bc43fa6f9fba41fc0b37a9db
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (FHD) (fa2)",20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (FHD) (fa2)
 http://127.0.0.1:6878/ace/getstream?id=fa27fd3ba40af20d48b85f1c822a5c9f7dbdc7d7
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (FHD) (266)",20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Vamos) (FHD) (266)
@@ -73,12 +79,12 @@ http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
 http://127.0.0.1:6878/ace/getstream?id=efbd5142d76654cd6a8cfca267c00c02ab8aa4a0
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Baloncesto) (FHD) (3d4)",20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Baloncesto) (FHD) (3d4)
 http://127.0.0.1:6878/ace/getstream?id=3d4a0549e7812c22cedcb1d79a79064a17fb7636
-#EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Baloncesto) (FHD) (a94)",20:00 - Crvena Zvezda MTS Belgrade vs Baskonia (M+ Baloncesto) (FHD) (a94)
-http://127.0.0.1:6878/ace/getstream?id=a94780e02fef9c9ff0db08ddb58106a6a663437c
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:05 - Maccabi Tel Aviv BC vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (d3e)",20:05 - Maccabi Tel Aviv BC vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (d3e)
 http://127.0.0.1:6878/ace/getstream?id=d3ef29903f8ec9e5c8b8d20243646be19f233089
 #EXTINF:-1 group-title="23/12/2026 | Euroliga Liga Regular" tvg-name="20:05 - Maccabi Tel Aviv BC vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (e39)",20:05 - Maccabi Tel Aviv BC vs Anadolu Efes Istanbul (M+ Baloncesto 3) (FHD) (e39)
 http://127.0.0.1:6878/ace/getstream?id=e39f9a6341065de6ac2e31f7741e81dcf75564e6
+#EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (689)",20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (689)
+http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (8fd)",20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (HD) (8fd)
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 group-title="23/12/2026 | Basketball Champions League Liga Regular" tvg-name="20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (FHD) (770)",20:30 - Unicaja Málaga vs Juventus Utena (Teledeporte) (FHD) (770)
@@ -103,6 +109,8 @@ http://127.0.0.1:6878/ace/getstream?id=fda44da819293bb89cf3a4eff14dbd025c12992a
 http://127.0.0.1:6878/ace/getstream?id=86d5dd535f3bceb1ee1417d53f677e301321a275
 #EXTINF:-1 group-title="23/12/2026 | Liga Femenina Endesa Liga Regular" tvg-name="20:45 - Cadi La Seu vs Spar Girona (Esport3) (FHD) (634)",20:45 - Cadi La Seu vs Spar Girona (Esport3) (FHD) (634)
 http://127.0.0.1:6878/ace/getstream?id=63445be23a833f339df283006e1a92ecb0c30190
+#EXTINF:-1 group-title="23/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (HD) (d4f)",21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (HD) (d4f)
+http://127.0.0.1:6878/ace/getstream?id=d4fca51b321e41585a6b8d07e5776413d98e280f
 #EXTINF:-1 group-title="23/12/2026 | Eurocup Liga Regular" tvg-name="21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (FHD) (e87)",21:00 - La Laguna Tenerife vs Fraport Skyliners (M+ Vamos 2) (FHD) (e87)
 http://127.0.0.1:6878/ace/getstream?id=e87883933b3398a5b38de69fd2ca86ab2522bb9e
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (HD) (1dd)
@@ -125,12 +133,8 @@ http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="18:00 - New York Knicks vs San Antonio Spurs (MOVISTAR PLUS) (I-fa9)",18:00 - New York Knicks vs San Antonio Spurs (MOVISTAR PLUS) (I-fa9)
 http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="18:00 - New York Knicks vs San Antonio Spurs (DAZN Baloncesto) (FHD) (0d3)",18:00 - New York Knicks vs San Antonio Spurs (DAZN Baloncesto) (FHD) (0d3)
-http://127.0.0.1:6878/ace/getstream?id=0d3b8b72a2f977a96a12844f37f77813c156b89c
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (HD) (d1a)",20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (HD) (d1a)
 http://127.0.0.1:6878/ace/getstream?id=d1a9a189464dcfe3db3677444e4992397d90dd91
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (HD) (c36)",20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (HD) (c36)
-http://127.0.0.1:6878/ace/getstream?id=c36eac6256ebdf95bc43fa6f9fba41fc0b37a9db
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (FHD) (fa2)",20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (FHD) (fa2)
 http://127.0.0.1:6878/ace/getstream?id=fa27fd3ba40af20d48b85f1c822a5c9f7dbdc7d7
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (FHD) (266)",20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (FHD) (266)
@@ -139,16 +143,8 @@ http://127.0.0.1:6878/ace/getstream?id=266cd93a10004f8ed2e3d47c1008eb91d62b8d74
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (I-862)",20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (HD) (935)",20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (HD) (935)
-http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (FHD) (e02)",20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (FHD) (e02)
-http://127.0.0.1:6878/ace/getstream?id=e02c30c1dc3d5f95efd87042c563227e7340a981
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (FHD) (2ac)",20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (FHD) (2ac)
-http://127.0.0.1:6878/ace/getstream?id=2acb4ae850f2726370bd35aaa376af3c07842ae7
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (HD) (d1a)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (HD) (d1a)
 http://127.0.0.1:6878/ace/getstream?id=d1a9a189464dcfe3db3677444e4992397d90dd91
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (HD) (c36)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (HD) (c36)
-http://127.0.0.1:6878/ace/getstream?id=c36eac6256ebdf95bc43fa6f9fba41fc0b37a9db
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (FHD) (fa2)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (FHD) (fa2)
 http://127.0.0.1:6878/ace/getstream?id=fa27fd3ba40af20d48b85f1c822a5c9f7dbdc7d7
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (FHD) (266)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (FHD) (266)
@@ -157,7 +153,3 @@ http://127.0.0.1:6878/ace/getstream?id=266cd93a10004f8ed2e3d47c1008eb91d62b8d74
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (I-862)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (DAZN Baloncesto 3) (HD) (a8e)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (DAZN Baloncesto 3) (HD) (a8e)
-http://127.0.0.1:6878/ace/getstream?id=a8e0be22fe3d0bdd10747fae4ad24022c1efd46a
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (DAZN Baloncesto 3) (FHD) (4ec)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (DAZN Baloncesto 3) (FHD) (4ec)
-http://127.0.0.1:6878/ace/getstream?id=4ec6b90ce1d7a7277cb7477100793096145db57f
