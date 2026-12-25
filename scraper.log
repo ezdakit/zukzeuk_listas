@@ -1,4 +1,33 @@
 ================================================================================
+EJECUCIÓN 2026-12-25 00:21:34 UTC · 2026-12-25 01:21:34 Madrid
+================================================================================
+hashes.json
+  Estado:           DESCARGADO
+  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmShodq4JAAePwnWCtzaVfJWo5xUFEtKmg68b7vaQShvnC
+  Fecha en el JSON: 2026-12-25T00:00:04Z
+  Entradas:         16 (campo 'count' del JSON: 16)
+  Útiles:           14 (casan con algún canal de equivalencias)
+  Icastresana:      197 ids añadidos (I-xxx) de 210 · origen: https://raw.githubusercontent.com/Icastresana/lista1/main/peticiones
+
+equivalencias_canales.json
+  Estado:           DESCARGADO
+  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
+  Fecha en el JSON: el fichero no incluye fecha
+  Canales (claves): 108 · subcanales: 114
+
+eventos (futbolenlatv.es)
+  Total extraídos:  154
+    25/12/2026: 8
+    26/12/2026: 44
+    27/12/2026: 102
+  ezdakit_eventos.m3u: 260 entradas · 49 eventos con streams
+    25/12/2026: 27 entradas · 6 eventos
+    26/12/2026: 39 entradas · 13 eventos
+    27/12/2026: 194 entradas · 30 eventos
+
+Resultado: OK · duración 6.9s
+
+================================================================================
 EJECUCIÓN 2026-12-24 18:55:45 UTC · 2026-12-24 19:55:45 Madrid
 ================================================================================
 hashes.json
@@ -1004,33 +1033,3 @@ eventos (futbolenlatv.es)
     20/12/2026: 88 entradas · 25 eventos
 
 Resultado: OK · duración 70.3s
-
-================================================================================
-EJECUCIÓN 2026-12-17 20:38:12 UTC · 2026-12-17 21:38:12 Madrid
-================================================================================
-hashes.json
-  Estado:           DESCARGADO
-  Origen:           nodo IPFS local · clave 1 (k51qzi5uqu…) · CID QmUMQ8dY4XLKLDpSt1tjHV8jeaxA2jr1qELTTH2CZ8xQKJ
-  Fecha en el JSON: 2026-12-17T20:33:52Z
-  Entradas:         55 (campo 'count' del JSON: 55)
-  Útiles:           54 (casan con algún canal de equivalencias)
-  Icastresana:      197 ids añadidos (I-xxx) de 210 · origen: https://raw.githubusercontent.com/Icastresana/lista1/main/peticiones
-
-equivalencias_canales.json
-  Estado:           DESCARGADO
-  Origen:           https://kiroideuno.pages.gay/equivalencias_canales.json
-  Fecha en el JSON: el fichero no incluye fecha
-  Canales (claves): 108 · subcanales: 114
-
-eventos (futbolenlatv.es)
-  Total extraídos:  286 · ya pasados (quitados): 27
-  En las listas:    259
-    17/12/2026: 29
-    18/12/2026: 54
-    19/12/2026: 176
-  ezdakit_eventos.m3u: 297 entradas · 70 eventos con streams
-    17/12/2026: 154 entradas · 26 eventos
-    18/12/2026: 37 entradas · 12 eventos
-    19/12/2026: 106 entradas · 32 eventos
-
-Resultado: OK · duración 18.6s
