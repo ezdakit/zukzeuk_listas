@@ -1,14 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="25/12/2026 | NFL Liga Regular" tvg-name="02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (HD) (6e9)",02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (HD) (6e9)
-http://127.0.0.1:6878/ace/getstream?id=6e904462be06833545511759daeea780cac0e162
-#EXTINF:-1 group-title="25/12/2026 | NFL Liga Regular" tvg-name="02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (FHD) (9a7)",02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (FHD) (9a7)
-http://127.0.0.1:6878/ace/getstream?id=9a7b56dbb2552601c57db8c7c5e31fd10a399275
-#EXTINF:-1 group-title="25/12/2026 | NFL Liga Regular" tvg-name="02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (FHD) (bb2)",02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (FHD) (bb2)
-http://127.0.0.1:6878/ace/getstream?id=bb2d66e9e35c23e2b0d5e5eec1c9b3ede4296bdc
-#EXTINF:-1 group-title="25/12/2026 | NFL Liga Regular" tvg-name="02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (I-b0e)",02:15 - Philadelphia Eagles vs Houston Texans (DAZN 2) (I-b0e)
-http://127.0.0.1:6878/ace/getstream?id=b0eabe0fdd02fdd165896236765a9b753a2ff516
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
 http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (ec6)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (ec6)
@@ -37,8 +29,6 @@ http://127.0.0.1:6878/ace/getstream?id=266cd93a10004f8ed2e3d47c1008eb91d62b8d74
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (I-862)",20:30 - Boston Celtics vs Miami Heat (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (HD) (935)",20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (HD) (935)
-http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (FHD) (e02)",20:30 - Boston Celtics vs Miami Heat (DAZN Baloncesto 2) (FHD) (e02)
 http://127.0.0.1:6878/ace/getstream?id=e02c30c1dc3d5f95efd87042c563227e7340a981
 #EXTINF:-1 group-title="25/12/2026 | NBA Liga Regular" tvg-name="23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (HD) (d1a)",23:00 - Los Angeles Lakers vs Philadelphia 76ers (M+ Vamos) (HD) (d1a)
@@ -85,8 +75,6 @@ http://127.0.0.1:6878/ace/getstream?id=266cd93a10004f8ed2e3d47c1008eb91d62b8d74
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (I-862)",04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (HD) (935)",04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (HD) (935)
-http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
 #EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (FHD) (e02)",04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (FHD) (e02)
 http://127.0.0.1:6878/ace/getstream?id=e02c30c1dc3d5f95efd87042c563227e7340a981
 #EXTINF:-1 group-title="26/12/2026 | Copa del Mundo Ciclocross" tvg-name="13:30 - Gavere (Bélgica) Carrera femenina (Teledeporte) (I-404)",13:30 - Gavere (Bélgica) Carrera femenina (Teledeporte) (I-404)
@@ -257,8 +245,6 @@ http://127.0.0.1:6878/ace/getstream?id=266cd93a10004f8ed2e3d47c1008eb91d62b8d74
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="27/12/2026 | Liga Endesa Liga Regular" tvg-name="13:00 - La Laguna Tenerife vs Bilbao Basket (M+ Vamos) (I-862)",13:00 - La Laguna Tenerife vs Bilbao Basket (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="27/12/2026 | Liga Endesa Liga Regular" tvg-name="13:00 - La Laguna Tenerife vs Bilbao Basket (DAZN Baloncesto 2) (HD) (935)",13:00 - La Laguna Tenerife vs Bilbao Basket (DAZN Baloncesto 2) (HD) (935)
-http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
 #EXTINF:-1 group-title="27/12/2026 | Liga Endesa Liga Regular" tvg-name="13:00 - La Laguna Tenerife vs Bilbao Basket (DAZN Baloncesto 2) (FHD) (e02)",13:00 - La Laguna Tenerife vs Bilbao Basket (DAZN Baloncesto 2) (FHD) (e02)
 http://127.0.0.1:6878/ace/getstream?id=e02c30c1dc3d5f95efd87042c563227e7340a981
 #EXTINF:-1 group-title="27/12/2026 | LaLiga Futures Fase de grupos" tvg-name="13:30 - FC Barcelona Academy vs Elche Academy (DAZN LaLiga) (I-dda)",13:30 - FC Barcelona Academy vs Elche Academy (DAZN LaLiga) (I-dda)
@@ -445,8 +431,6 @@ http://127.0.0.1:6878/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="27/12/2026 | LaLiga Futures Fase de grupos" tvg-name="19:00 - At. Madrid Academy vs B. Dortmund Academy (LaLiga TV Hypermotion) (I-135)",19:00 - At. Madrid Academy vs B. Dortmund Academy (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
-#EXTINF:-1 group-title="27/12/2026 | Liga Endesa Liga Regular" tvg-name="19:00 - Basquet Girona vs Valencia Basket (DAZN Baloncesto 2) (HD) (935)",19:00 - Basquet Girona vs Valencia Basket (DAZN Baloncesto 2) (HD) (935)
-http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
 #EXTINF:-1 group-title="27/12/2026 | Liga Endesa Liga Regular" tvg-name="19:00 - Basquet Girona vs Valencia Basket (DAZN Baloncesto 2) (FHD) (e02)",19:00 - Basquet Girona vs Valencia Basket (DAZN Baloncesto 2) (FHD) (e02)
 http://127.0.0.1:6878/ace/getstream?id=e02c30c1dc3d5f95efd87042c563227e7340a981
 #EXTINF:-1 group-title="27/12/2026 | LaLiga Futures Fase de grupos" tvg-name="19:30 - Real Betis Academy vs Las Palmas Academy (DAZN LaLiga) (I-dda)",19:30 - Real Betis Academy vs Las Palmas Academy (DAZN LaLiga) (I-dda)
