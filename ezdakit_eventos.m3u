@@ -1,12 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
-http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
-#EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (ec6)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (FHD) (ec6)
-http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
-#EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (I-62a)",13:35 - Heusden-Zolder (Bélgica) Carrera femenina (Eurosport 1) (I-62a)
-http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="15:05 - Heusden-Zolder (Bélgica) Carrera masculina (Eurosport 1) (FHD) (8d1)",15:05 - Heusden-Zolder (Bélgica) Carrera masculina (Eurosport 1) (FHD) (8d1)
 http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 #EXTINF:-1 group-title="25/12/2026 | Superprestige Ciclocross" tvg-name="15:05 - Heusden-Zolder (Bélgica) Carrera masculina (Eurosport 1) (FHD) (ec6)",15:05 - Heusden-Zolder (Bélgica) Carrera masculina (Eurosport 1) (FHD) (ec6)
