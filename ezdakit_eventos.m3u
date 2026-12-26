@@ -1,18 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (HD) (d1a)",04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (HD) (d1a)
-http://127.0.0.1:6878/ace/getstream?id=d1a9a189464dcfe3db3677444e4992397d90dd91
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (FHD) (fa2)",04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (FHD) (fa2)
-http://127.0.0.1:6878/ace/getstream?id=fa27fd3ba40af20d48b85f1c822a5c9f7dbdc7d7
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (I-f35)",04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (I-f35)
-http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (I-862)",04:30 - Golden State Warriors vs Denver Nuggets (M+ Vamos) (I-862)
-http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (HD) (935)",04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (HD) (935)
-http://127.0.0.1:6878/ace/getstream?id=93524b3f52055763a311b2683632bb48bf1cdd65
-#EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (FHD) (e02)",04:30 - Golden State Warriors vs Denver Nuggets (DAZN Baloncesto 2) (FHD) (e02)
-http://127.0.0.1:6878/ace/getstream?id=e02c30c1dc3d5f95efd87042c563227e7340a981
 #EXTINF:-1 group-title="26/12/2026 | Copa del Mundo Ciclocross" tvg-name="13:30 - Gavere (Bélgica) Carrera femenina (Teledeporte) (I-404)",13:30 - Gavere (Bélgica) Carrera femenina (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
 #EXTINF:-1 group-title="26/12/2026 | Copa del Mundo Ciclocross" tvg-name="13:30 - Gavere (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)",13:30 - Gavere (Bélgica) Carrera femenina (Eurosport 1) (FHD) (8d1)
@@ -21,6 +9,8 @@ http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 group-title="26/12/2026 | Copa del Mundo Ciclocross" tvg-name="13:30 - Gavere (Bélgica) Carrera femenina (Eurosport 1) (I-62a)",13:30 - Gavere (Bélgica) Carrera femenina (Eurosport 1) (I-62a)
 http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
+#EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="13:30 - Aston Villa vs Leeds Utd (DAZN 1) (HD) (c09)",13:30 - Aston Villa vs Leeds Utd (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="13:30 - Aston Villa vs Leeds Utd (DAZN 1) (I-d5b)",13:30 - Aston Villa vs Leeds Utd (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="26/12/2026 | Copa del Mundo Ciclocross" tvg-name="15:00 - Gavere (Bélgica) Carrera masculina (Teledeporte) (I-404)",15:00 - Gavere (Bélgica) Carrera masculina (Teledeporte) (I-404)
@@ -31,16 +21,24 @@ http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 group-title="26/12/2026 | Copa del Mundo Ciclocross" tvg-name="15:00 - Gavere (Bélgica) Carrera masculina (Eurosport 1) (I-62a)",15:00 - Gavere (Bélgica) Carrera masculina (Eurosport 1) (I-62a)
 http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
+#EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Tottenham vs Bournemouth (DAZN 2) (FHD) (9a7)",16:00 - Tottenham vs Bournemouth (DAZN 2) (FHD) (9a7)
+http://127.0.0.1:6878/ace/getstream?id=9a7b56dbb2552601c57db8c7c5e31fd10a399275
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Tottenham vs Bournemouth (DAZN 2) (FHD) (bb2)",16:00 - Tottenham vs Bournemouth (DAZN 2) (FHD) (bb2)
 http://127.0.0.1:6878/ace/getstream?id=bb2d66e9e35c23e2b0d5e5eec1c9b3ede4296bdc
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Tottenham vs Bournemouth (DAZN 2) (I-b0e)",16:00 - Tottenham vs Bournemouth (DAZN 2) (I-b0e)
 http://127.0.0.1:6878/ace/getstream?id=b0eabe0fdd02fdd165896236765a9b753a2ff516
+#EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Everton vs Sunderland (DAZN 4) (FHD) (84d)",16:00 - Everton vs Sunderland (DAZN 4) (FHD) (84d)
+http://127.0.0.1:6878/ace/getstream?id=84d4a97e05e2bd5885eb9b0bc07aa95e8f4f079d
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Everton vs Sunderland (DAZN 4) (I-7e9)",16:00 - Everton vs Sunderland (DAZN 4) (I-7e9)
 http://127.0.0.1:6878/ace/getstream?id=7e90956539f4e1318a63f3960e4f75c7c7c5a3b8
+#EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Fulham vs Brighton (DAZN 1) (HD) (c09)",16:00 - Fulham vs Brighton (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Fulham vs Brighton (DAZN 1) (I-d5b)",16:00 - Fulham vs Brighton (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="16:00 - Ipswich Town vs Brentford (DAZN 3) (I-d1d)",16:00 - Ipswich Town vs Brentford (DAZN 3) (I-d1d)
 http://127.0.0.1:6878/ace/getstream?id=d1d9ec2361a6ac8edc0b2841866383768cc28df9
+#EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="18:30 - Hull City vs Liverpool (DAZN 1) (HD) (c09)",18:30 - Hull City vs Liverpool (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="18:30 - Hull City vs Liverpool (DAZN 1) (I-d5b)",18:30 - Hull City vs Liverpool (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="26/12/2026 | NBA Liga Regular" tvg-name="19:00 - Washington Wizards vs Portland Trail Blazers (DAZN Baloncesto) (FHD) (229)",19:00 - Washington Wizards vs Portland Trail Blazers (DAZN Baloncesto) (FHD) (229)
@@ -51,6 +49,8 @@ http://127.0.0.1:6878/ace/getstream?id=0d3b8b72a2f977a96a12844f37f77813c156b89c
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="21:00 - Newcastle vs Manchester City (MOVISTAR PLUS) (I-fa9)",21:00 - Newcastle vs Manchester City (MOVISTAR PLUS) (I-fa9)
 http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
+#EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="21:00 - Newcastle vs Manchester City (DAZN 1) (HD) (c09)",21:00 - Newcastle vs Manchester City (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="21:00 - Newcastle vs Manchester City (DAZN 1) (I-d5b)",21:00 - Newcastle vs Manchester City (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="26/12/2026 | Premier League" tvg-name="21:00 - Newcastle vs Manchester City (M+ Liga de Campeones) (I-e57)",21:00 - Newcastle vs Manchester City (M+ Liga de Campeones) (I-e57)
@@ -223,6 +223,8 @@ http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 group-title="27/12/2026 | Copa del Mundo Ciclocross" tvg-name="15:00 - Namur (Bélgica) Carrera masculina (Eurosport 1) (I-62a)",15:00 - Namur (Bélgica) Carrera masculina (Eurosport 1) (I-62a)
 http://127.0.0.1:6878/ace/getstream?id=62a5750be4d2218b1064f83afaac4770fd92350d
+#EXTINF:-1 group-title="27/12/2026 | Premier League" tvg-name="15:00 - Coventry City vs Chelsea (DAZN 1) (HD) (c09)",15:00 - Coventry City vs Chelsea (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="27/12/2026 | Premier League" tvg-name="15:00 - Coventry City vs Chelsea (DAZN 1) (I-d5b)",15:00 - Coventry City vs Chelsea (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="27/12/2026 | Liga Endesa Liga Regular" tvg-name="16:30 - Básquet Coruña vs Unicaja Málaga (DAZN Baloncesto) (FHD) (229)",16:30 - Básquet Coruña vs Unicaja Málaga (DAZN Baloncesto) (FHD) (229)
@@ -271,6 +273,8 @@ http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="27/12/2026 | LaLiga Futures Fase de grupos" tvg-name="17:30 - Juventus Academy vs Villarreal Academy (Teledeporte) (I-404)",17:30 - Juventus Academy vs Villarreal Academy (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="27/12/2026 | Premier League" tvg-name="17:30 - Manchester Utd. vs Nottingham Forest (DAZN 1) (HD) (c09)",17:30 - Manchester Utd. vs Nottingham Forest (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="27/12/2026 | Premier League" tvg-name="17:30 - Manchester Utd. vs Nottingham Forest (DAZN 1) (I-d5b)",17:30 - Manchester Utd. vs Nottingham Forest (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="27/12/2026 | Liga Prime Torneo Apertura" tvg-name="18:00 - Barça FS vs Movistar Inter (Teledeporte) (I-404)",18:00 - Barça FS vs Movistar Inter (Teledeporte) (I-404)
@@ -383,6 +387,8 @@ http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="27/12/2026 | LaLiga Futures Fase de grupos" tvg-name="20:00 - Real Madrid Academy vs Tenerife Academy (Teledeporte) (I-404)",20:00 - Real Madrid Academy vs Tenerife Academy (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="27/12/2026 | Premier League" tvg-name="20:00 - Crystal Palace vs Arsenal (DAZN 1) (HD) (c09)",20:00 - Crystal Palace vs Arsenal (DAZN 1) (HD) (c09)
+http://127.0.0.1:6878/ace/getstream?id=c0937096c6fed5b4b85bc25d1f1349b1c82295ed
 #EXTINF:-1 group-title="27/12/2026 | Premier League" tvg-name="20:00 - Crystal Palace vs Arsenal (DAZN 1) (I-d5b)",20:00 - Crystal Palace vs Arsenal (DAZN 1) (I-d5b)
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 #EXTINF:-1 group-title="27/12/2026 | LaLiga Futures Fase de grupos" tvg-name="20:30 - FC Barcelona Academy vs Bayer Leverkusen Academy (DAZN LaLiga) (I-dda)",20:30 - FC Barcelona Academy vs Bayer Leverkusen Academy (DAZN LaLiga) (I-dda)
@@ -417,6 +423,8 @@ http://127.0.0.1:6878/ace/getstream?id=0d3b8b72a2f977a96a12844f37f77813c156b89c
 http://127.0.0.1:6878/ace/getstream?id=a8e0be22fe3d0bdd10747fae4ad24022c1efd46a
 #EXTINF:-1 group-title="28/12/2026 | NBA Liga Regular" tvg-name="00:00 - Miami Heat vs Charlotte Hornets (DAZN Baloncesto 3) (FHD) (4ec)",00:00 - Miami Heat vs Charlotte Hornets (DAZN Baloncesto 3) (FHD) (4ec)
 http://127.0.0.1:6878/ace/getstream?id=4ec6b90ce1d7a7277cb7477100793096145db57f
+#EXTINF:-1 group-title="28/12/2026 | NFL Liga Regular" tvg-name="02:20 - Dallas Cowboys vs Jacksonville Jaguars (DAZN 2) (FHD) (9a7)",02:20 - Dallas Cowboys vs Jacksonville Jaguars (DAZN 2) (FHD) (9a7)
+http://127.0.0.1:6878/ace/getstream?id=9a7b56dbb2552601c57db8c7c5e31fd10a399275
 #EXTINF:-1 group-title="28/12/2026 | NFL Liga Regular" tvg-name="02:20 - Dallas Cowboys vs Jacksonville Jaguars (DAZN 2) (FHD) (bb2)",02:20 - Dallas Cowboys vs Jacksonville Jaguars (DAZN 2) (FHD) (bb2)
 http://127.0.0.1:6878/ace/getstream?id=bb2d66e9e35c23e2b0d5e5eec1c9b3ede4296bdc
 #EXTINF:-1 group-title="28/12/2026 | NFL Liga Regular" tvg-name="02:20 - Dallas Cowboys vs Jacksonville Jaguars (DAZN 2) (I-b0e)",02:20 - Dallas Cowboys vs Jacksonville Jaguars (DAZN 2) (I-b0e)
