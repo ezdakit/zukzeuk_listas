@@ -1,30 +1,24 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
+#EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-08d)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-08d)
+http://127.0.0.1:6878/ace/getstream?id=08db7163e6d208e3d468c9905c68ae9324e77fba
 #EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-e99)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-e99)
 http://127.0.0.1:6878/ace/getstream?id=e99bab327262c621d57ada03898d17a3df820f3b
-#EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-name="DAZN BALONCESTO 2 ** (FHD) (E-f2f)" group-title="BALONCESTO",DAZN BALONCESTO 2 ** (FHD) (E-f2f)
-http://127.0.0.1:6878/ace/getstream?id=f2facff136a0409b78ded74cadc9902e49a673ef
 #EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-name="DAZN BALONCESTO 3 * (HD) (E-35d)" group-title="BALONCESTO",DAZN BALONCESTO 3 * (HD) (E-35d)
 http://127.0.0.1:6878/ace/getstream?id=35d756c90aa88e7bc6747581f1df2f6b7d222ac3
 #EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-name="DAZN BALONCESTO 3 * (FHD) (E-f5e)" group-title="BALONCESTO",DAZN BALONCESTO 3 * (FHD) (E-f5e)
 http://127.0.0.1:6878/ace/getstream?id=f5e9f556e5e2513a2b3ce388fb71fadb5998ef80
-#EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO ** (FHD) (E-6f5)" group-title="BALONCESTO",M+ BALONCESTO ** (FHD) (E-6f5)
-http://127.0.0.1:6878/ace/getstream?id=6f590bae3fe933824feb8bf41a796dd40eb3005c
 #EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO ** (FHD) (E-fc4)" group-title="BALONCESTO",M+ BALONCESTO ** (FHD) (E-fc4)
 http://127.0.0.1:6878/ace/getstream?id=fc4d2f173a9d9f1c6b6a5a0372667c044951f3f4
+#EXTINF:-1 tvg-id="M+ Baloncesto" tvg-name="M+ BALONCESTO ** (FHD) (E-6f5)" group-title="BALONCESTO",M+ BALONCESTO ** (FHD) (E-6f5)
+http://127.0.0.1:6878/ace/getstream?id=6f590bae3fe933824feb8bf41a796dd40eb3005c
 #EXTINF:-1 tvg-id="M+ Baloncesto 2" tvg-name="M+ BALONCESTO 2 * (HD) (E-256)" group-title="BALONCESTO",M+ BALONCESTO 2 * (HD) (E-256)
 http://127.0.0.1:6878/ace/getstream?id=256a5344311ffe6b422d9b37eb0f3c72e2d8a596
-#EXTINF:-1 tvg-id="M+ Baloncesto 2" tvg-name="M+ BALONCESTO 2 * (FHD) (E-92e)" group-title="BALONCESTO",M+ BALONCESTO 2 * (FHD) (E-92e)
-http://127.0.0.1:6878/ace/getstream?id=92e5022ed96369e76d6a3f3aeaebdf2f948ee708
 #EXTINF:-1 tvg-id="M+ Baloncesto 3" tvg-name="M+ BALONCESTO 3 * (FHD) (E-26b)" group-title="BALONCESTO",M+ BALONCESTO 3 * (FHD) (E-26b)
 http://127.0.0.1:6878/ace/getstream?id=26bb26b3a2a3602fc7a3ff465d00b6687771678f
-#EXTINF:-1 tvg-id="M+ Baloncesto 4" tvg-name="M+ BALONCESTO 4 * (FHD) (E-b90)" group-title="BALONCESTO",M+ BALONCESTO 4 * (FHD) (E-b90)
-http://127.0.0.1:6878/ace/getstream?id=b90f8b0e63cc34ffb58281351051d8b94e4432b0
 #EXTINF:-1 tvg-id="M+ Baloncesto 4" tvg-name="M+ BALONCESTO 4 ** (FHD) (E-d0f)" group-title="BALONCESTO",M+ BALONCESTO 4 ** (FHD) (E-d0f)
 http://127.0.0.1:6878/ace/getstream?id=d0fffa32d4e5c65caa3e7e7019e37d83066ad2ed
-#EXTINF:-1 tvg-id="M+ Baloncesto 5" tvg-name="M+ BALONCESTO 5 * (FHD) (E-ba9)" group-title="BALONCESTO",M+ BALONCESTO 5 * (FHD) (E-ba9)
-http://127.0.0.1:6878/ace/getstream?id=ba9f34238f68ab42bef2098f0a8f0d5fec4994e5
 #EXTINF:-1 tvg-id="M+ Baloncesto 5" tvg-name="M+ BALONCESTO 5 ** (FHD) (E-ec2)" group-title="BALONCESTO",M+ BALONCESTO 5 ** (FHD) (E-ec2)
 http://127.0.0.1:6878/ace/getstream?id=ec28a638349fc7f34a11bae7c55e8f06c3e7ed8c
 #EXTINF:-1 tvg-id="DAZN 1 HD" tvg-name="DAZN 1 * (HD) (E-96d)" group-title="DAZN",DAZN 1 * (HD) (E-96d)
@@ -33,8 +27,8 @@ http://127.0.0.1:6878/ace/getstream?id=96d92d5aac52b606c423a1353e46a3640e6f1a9f
 http://127.0.0.1:6878/ace/getstream?id=77e3c39f1fcffe979c16edc1d1a3b25ed7aa54a1
 #EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 * (FHD) (E-431)" group-title="DAZN",DAZN 2 * (FHD) (E-431)
 http://127.0.0.1:6878/ace/getstream?id=43131c2af2100b158d90d630e010e897159adc4c
-#EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 ** (FHD) (E-d65)" group-title="DAZN",DAZN 2 ** (FHD) (E-d65)
-http://127.0.0.1:6878/ace/getstream?id=d65d7801ce432c69ac7f772b0bef5c1a1ed8c2e1
+#EXTINF:-1 tvg-id="DAZN 2 HD" tvg-name="DAZN 2 ** (FHD) (E-471)" group-title="DAZN",DAZN 2 ** (FHD) (E-471)
+http://127.0.0.1:6878/ace/getstream?id=47160ba2811b9704d0f23c75d75ce55b19e551ab
 #EXTINF:-1 tvg-id="Eurosport 1 HD" tvg-name="EUROSPORT 1 ** (HD) (E-4a9)" group-title="EUROSPORT",EUROSPORT 1 ** (HD) (E-4a9)
 http://127.0.0.1:6878/ace/getstream?id=4a9776cb342b9a84f196c201dc7e5b0a15d07b2a
 #EXTINF:-1 tvg-id="Eurosport 1 HD" tvg-name="EUROSPORT 1 * (FHD) (E-a85)" group-title="EUROSPORT",EUROSPORT 1 * (FHD) (E-a85)
@@ -55,8 +49,8 @@ http://127.0.0.1:6878/ace/getstream?id=17473e40117baa71d5bd506d8ccca8f08767b2a7
 http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
 #EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-name="LALIGA TV HYPERMOTION * (FHD) (E-4ec)" group-title="HYPERMOTION",LALIGA TV HYPERMOTION * (FHD) (E-4ec)
 http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
-#EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-name="LALIGA TV HYPERMOTION ** (FHD) (E-1da)" group-title="HYPERMOTION",LALIGA TV HYPERMOTION ** (FHD) (E-1da)
-http://127.0.0.1:6878/ace/getstream?id=1da21c385459e058fbd967131fd3334c98f32ae1
+#EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-name="LALIGA TV HYPERMOTION ** (FHD) (E-58f)" group-title="HYPERMOTION",LALIGA TV HYPERMOTION ** (FHD) (E-58f)
+http://127.0.0.1:6878/ace/getstream?id=58fa59abb549b0c0c5db2b76bace34952d48e6ff
 #EXTINF:-1 tvg-id="LaLiga TV Hypermotion 2" tvg-name="LALIGA TV HYPERMOTION 2 * (HD) (E-c26)" group-title="HYPERMOTION",LALIGA TV HYPERMOTION 2 * (HD) (E-c26)
 http://127.0.0.1:6878/ace/getstream?id=c26c612aff7f3789e2810bda4c4da4499fd7abfe
 #EXTINF:-1 tvg-id="LaLiga TV Hypermotion 2" tvg-name="LALIGA TV HYPERMOTION 2 * (FHD) (E-969)" group-title="HYPERMOTION",LALIGA TV HYPERMOTION 2 * (FHD) (E-969)
@@ -75,60 +69,44 @@ http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
 http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
 #EXTINF:-1 tvg-id="DAZN LaLiga HD" tvg-name="DAZN LALIGA ** (FHD) (E-fa6)" group-title="LA LIGA",DAZN LALIGA ** (FHD) (E-fa6)
 http://127.0.0.1:6878/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419
-#EXTINF:-1 tvg-id="DAZN LaLiga HD" tvg-name="DAZN LALIGA ** (FHD) (E-d2d)" group-title="LA LIGA",DAZN LALIGA ** (FHD) (E-d2d)
-http://127.0.0.1:6878/ace/getstream?id=d2d9c09710d4eac40e962d14a37047fa4412811c
-#EXTINF:-1 tvg-id="DAZN LaLiga 2 HD" tvg-name="DAZN LALIGA 2 ** (HD) (E-156)" group-title="LA LIGA",DAZN LALIGA 2 ** (HD) (E-156)
-http://127.0.0.1:6878/ace/getstream?id=15689d0fcb3fa8f39738b8dfb75920b6bddfaa05
 #EXTINF:-1 tvg-id="DAZN LaLiga 2 HD" tvg-name="DAZN LALIGA 2 * (FHD) (E-d0d)" group-title="LA LIGA",DAZN LALIGA 2 * (FHD) (E-d0d)
 http://127.0.0.1:6878/ace/getstream?id=d0d124e4974dca075154ccaf94e26b6be01b98ae
 #EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA * (HD) (E-29d)" group-title="LA LIGA",M+ LALIGA * (HD) (E-29d)
 http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
-#EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA * (FHD) (E-8d7)" group-title="LA LIGA",M+ LALIGA * (FHD) (E-8d7)
-http://127.0.0.1:6878/ace/getstream?id=8d7379ae5b21d39a9dc92dad1d6cc60b1814ac29
 #EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA * (FHD) (E-8fc)" group-title="LA LIGA",M+ LALIGA * (FHD) (E-8fc)
 http://127.0.0.1:6878/ace/getstream?id=8fc2415550327ca958e030edc46e10f7157871d1
+#EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA * (FHD) (E-8d7)" group-title="LA LIGA",M+ LALIGA * (FHD) (E-8d7)
+http://127.0.0.1:6878/ace/getstream?id=8d7379ae5b21d39a9dc92dad1d6cc60b1814ac29
 #EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA ** (FHD) (E-115)" group-title="LA LIGA",M+ LALIGA ** (FHD) (E-115)
 http://127.0.0.1:6878/ace/getstream?id=11583e19bfda730b2e3c74180f2248c966b305b8
-#EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA ** (FHD) (E-a15)" group-title="LA LIGA",M+ LALIGA ** (FHD) (E-a15)
-http://127.0.0.1:6878/ace/getstream?id=a15102fd5c1700ed6125749e950620d6ae7ab464
 #EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA ** (FHD) (E-1c8)" group-title="LA LIGA",M+ LALIGA ** (FHD) (E-1c8)
 http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
+#EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-name="M+ LALIGA ** (FHD) (E-a15)" group-title="LA LIGA",M+ LALIGA ** (FHD) (E-a15)
+http://127.0.0.1:6878/ace/getstream?id=a15102fd5c1700ed6125749e950620d6ae7ab464
 #EXTINF:-1 tvg-id="M+ LaLiga 4" tvg-name="M+ LALIGA 4 ** (HD) (E-9d4)" group-title="LA LIGA",M+ LALIGA 4 ** (HD) (E-9d4)
 http://127.0.0.1:6878/ace/getstream?id=9d4be936ff7b8afb564a56451fa0d26f0c9e8296
-#EXTINF:-1 tvg-id="M+ LaLiga 4" tvg-name="M+ LALIGA 4 ** (FHD) (E-43b)" group-title="LA LIGA",M+ LALIGA 4 ** (FHD) (E-43b)
-http://127.0.0.1:6878/ace/getstream?id=43bff902f5caee547b0efa9e409e0ec5baaf4952
 #EXTINF:-1 tvg-id="SKY Sports LaLiga" tvg-name="SKY SPORTS LALIGA * (HD) (E-b25)" group-title="LA LIGA",SKY SPORTS LALIGA * (HD) (E-b25)
 http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 tvg-id="SKY Sports LaLiga" tvg-name="SKY SPORTS LALIGA * (FHD) (E-7b0)" group-title="LA LIGA",SKY SPORTS LALIGA * (FHD) (E-7b0)
 http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
-#EXTINF:-1 tvg-id="M+ Liga de Campeones HD" tvg-name="M+ LIGA DE CAMPEONES * (HD) (E-98d)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES * (HD) (E-98d)
-http://127.0.0.1:6878/ace/getstream?id=98d6e1ceca94e76521035953d6d7486e8d3b33c7
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 2 HD" tvg-name="M+ LIGA DE CAMPEONES 2 ** (FHD) (E-bcb)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 2 ** (FHD) (E-bcb)
 http://127.0.0.1:6878/ace/getstream?id=bcbf7fcda823ded250b040ee265dc911a792c55f
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 3 HD" tvg-name="M+ LIGA DE CAMPEONES 3 * (HD) (E-a5c)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 3 * (HD) (E-a5c)
 http://127.0.0.1:6878/ace/getstream?id=a5c2136439bfaaf78090fe21ee74bdc8b0ab8958
-#EXTINF:-1 tvg-id="M+ Liga de Campeones 3 HD" tvg-name="M+ LIGA DE CAMPEONES 3 ** (HD) (E-543)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 3 ** (HD) (E-543)
-http://127.0.0.1:6878/ace/getstream?id=543cea141a0a9684d545c0d27d53d99d8508ff1d
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 3 HD" tvg-name="M+ LIGA DE CAMPEONES 3 * (FHD) (E-f36)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 3 * (FHD) (E-f36)
 http://127.0.0.1:6878/ace/getstream?id=f369e4686e197bc319a1c168d8dbd9d506c42e81
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 5" tvg-name="M+ LIGA DE CAMPEONES 5 * (FHD) (E-786)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 5 * (FHD) (E-786)
 http://127.0.0.1:6878/ace/getstream?id=78677f634a376e2a1a89e5e09c72e2e097671c2e
-#EXTINF:-1 tvg-id="M+ Liga de Campeones 6" tvg-name="M+ LIGA DE CAMPEONES 6 * (FHD) (E-200)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 6 * (FHD) (E-200)
-http://127.0.0.1:6878/ace/getstream?id=200b8a9c1512c13403932ec0e87c3f9088b9d281
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 7" tvg-name="M+ LIGA DE CAMPEONES 7 * (FHD) (E-d60)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 7 * (FHD) (E-d60)
 http://127.0.0.1:6878/ace/getstream?id=d60f8f3fd0145821e63d6276f6b4a4e93c1059bc
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 8" tvg-name="M+ LIGA DE CAMPEONES 8 * (FHD) (E-335)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 8 * (FHD) (E-335)
 http://127.0.0.1:6878/ace/getstream?id=335b177ddabf03f562accfaa9c684fe741b269a9
 #EXTINF:-1 tvg-id="M+ Deportes HD" tvg-name="M+ DEPORTES * (HD) (E-143)" group-title="MOVISTAR DEPORTES",M+ DEPORTES * (HD) (E-143)
 http://127.0.0.1:6878/ace/getstream?id=1437bdf7c96d94598416fa86700706b0e2a12653
-#EXTINF:-1 tvg-id="M+ Deportes HD" tvg-name="M+ DEPORTES ** (FHD) (E-375)" group-title="MOVISTAR DEPORTES",M+ DEPORTES ** (FHD) (E-375)
-http://127.0.0.1:6878/ace/getstream?id=3757ded8e197d7f4d577fb1e6644b119e734facc
 #EXTINF:-1 tvg-id="M+ Deportes 2 HD" tvg-name="M+ DEPORTES 2 ** (HD) (E-b27)" group-title="MOVISTAR DEPORTES",M+ DEPORTES 2 ** (HD) (E-b27)
 http://127.0.0.1:6878/ace/getstream?id=b270594dac0252780d2836a2ead7898c15034925
 #EXTINF:-1 tvg-id="M+ Deportes 3" tvg-name="M+ DEPORTES 3 ** (HD) (E-4f3)" group-title="MOVISTAR DEPORTES",M+ DEPORTES 3 ** (HD) (E-4f3)
 http://127.0.0.1:6878/ace/getstream?id=4f3f216005ea405b9be7feed6f3c7c0efae4aa9b
-#EXTINF:-1 tvg-id="M+ Golf HD" tvg-name="M+ GOLF * (HD) (E-8a2)" group-title="MOVISTAR DEPORTES",M+ GOLF * (HD) (E-8a2)
-http://127.0.0.1:6878/ace/getstream?id=8a2d2c4cf52d37e2cb652794b095ff67b655791b
 #EXTINF:-1 tvg-id="M+ Golf HD" tvg-name="M+ GOLF ** (FHD) (E-af7)" group-title="MOVISTAR DEPORTES",M+ GOLF ** (FHD) (E-af7)
 http://127.0.0.1:6878/ace/getstream?id=af797f78e6cd44e30d51144115e5acd77c010f66
 #EXTINF:-1 tvg-id="M+ Vamos HD" tvg-name="M+ VAMOS * (HD) (E-1c5)" group-title="MOVISTAR DEPORTES",M+ VAMOS * (HD) (E-1c5)
@@ -137,18 +115,14 @@ http://127.0.0.1:6878/ace/getstream?id=1c5268027b75c59b8df4bebd4cc66ea2355086ed
 http://127.0.0.1:6878/ace/getstream?id=e88d527a51ec7de63cc9383f16ff4fd94dde2de5
 #EXTINF:-1 tvg-id="M+ Vamos HD" tvg-name="M+ VAMOS ** (FHD) (E-da3)" group-title="MOVISTAR DEPORTES",M+ VAMOS ** (FHD) (E-da3)
 http://127.0.0.1:6878/ace/getstream?id=da3ac052194c762bac870469536a0bce20857c64
-#EXTINF:-1 tvg-id="M+ Vamos 2" tvg-name="M+ VAMOS 2 * (HD) (E-3b2)" group-title="MOVISTAR DEPORTES",M+ VAMOS 2 * (HD) (E-3b2)
-http://127.0.0.1:6878/ace/getstream?id=3b23a2d638068bcdd2d8b500713e1e85ae47000e
-#EXTINF:-1 tvg-id="M+ Vamos 2" tvg-name="M+ VAMOS 2 ** (FHD) (E-4b5)" group-title="MOVISTAR DEPORTES",M+ VAMOS 2 ** (FHD) (E-4b5)
-http://127.0.0.1:6878/ace/getstream?id=4b5cd36b8042c2e62487cc89dbfe55d2688934bf
 #EXTINF:-1 tvg-id="M+ Vamos 2" tvg-name="M+ VAMOS 2 ** (FHD) (E-271)" group-title="MOVISTAR DEPORTES",M+ VAMOS 2 ** (FHD) (E-271)
 http://127.0.0.1:6878/ace/getstream?id=2710d8633d0aa5f4ef0bfbcf3d45c356c264215d
+#EXTINF:-1 tvg-id="M+ Vamos 2" tvg-name="M+ VAMOS 2 ** (FHD) (E-4b5)" group-title="MOVISTAR DEPORTES",M+ VAMOS 2 ** (FHD) (E-4b5)
+http://127.0.0.1:6878/ace/getstream?id=4b5cd36b8042c2e62487cc89dbfe55d2688934bf
 #EXTINF:-1 tvg-id="M+ Vamos 3" tvg-name="M+ VAMOS 3 * (HD) (E-103)" group-title="MOVISTAR DEPORTES",M+ VAMOS 3 * (HD) (E-103)
 http://127.0.0.1:6878/ace/getstream?id=103cedcfe49819939e303c8e08c0d9a6cb8223b6
 #EXTINF:-1 tvg-id="M+ Vamos 3" tvg-name="M+ VAMOS 3 ** (HD) (E-a45)" group-title="MOVISTAR DEPORTES",M+ VAMOS 3 ** (HD) (E-a45)
 http://127.0.0.1:6878/ace/getstream?id=a45d443d9f6989240ba4eae48c0b4c9688e8362f
-#EXTINF:-1 tvg-id="Primera Federación" tvg-name="RFEF TV * (FHD) (E-f69)" group-title="RFEF TV",RFEF TV * (FHD) (E-f69)
-http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 tvg-id="UK SKY SKY Darts" tvg-name="UK SKY SKY DARTS * (FHD) (E-5fe)" group-title="DARDOS",UK SKY SKY DARTS * (FHD) (E-5fe)
 http://127.0.0.1:6878/ace/getstream?id=5fec1befab7c1ec81763154db341e41472dd111d
 #EXTINF:-1 tvg-id="Esport 3" tvg-name="ESPORT3 * (HD) (E-38c)" group-title="DEPORTES",ESPORT3 * (HD) (E-38c)
@@ -181,18 +155,12 @@ http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
 http://127.0.0.1:6878/ace/getstream?id=392c02d3c6f4777244459843ed0ac4d6e338a11c
 #EXTINF:-1 tvg-id="Disney jr" tvg-name="DISNEY JR * (E-246)" group-title="INFANTIL",DISNEY JR * (E-246)
 http://127.0.0.1:6878/ace/getstream?id=24679110a6ee615540c6fdb585ba66d12cbb3d07
-#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-name="DAZN MOTOGP * (FHD) (E-80c)" group-title="MOTOGP",DAZN MOTOGP * (FHD) (E-80c)
-http://127.0.0.1:6878/ace/getstream?id=80c3f1bc482855b79b8cee682ac3b73baad37845
 #EXTINF:-1 tvg-id="DAZN MotoGP" tvg-name="DAZN MOTOGP ** (FHD) (E-b47)" group-title="MOTOGP",DAZN MOTOGP ** (FHD) (E-b47)
 http://127.0.0.1:6878/ace/getstream?id=b47ee844e2cc492fcc23a7b129dccf579783c44a
-#EXTINF:-1 tvg-id="Sky Sport MotoGP" tvg-name="SKY SPORT MOTOGP ** (FHD) (E-ea5)" group-title="MOTOGP",SKY SPORT MOTOGP ** (FHD) (E-ea5)
-http://127.0.0.1:6878/ace/getstream?id=ea5f4967396e124fdfd2cf4b15b36a362ba33655
+#EXTINF:-1 tvg-id="Sky Sport MotoGP" tvg-name="SKY SPORT MOTOGP ** (FHD) (E-655)" group-title="MOTOGP",SKY SPORT MOTOGP ** (FHD) (E-655)
+http://127.0.0.1:6878/ace/getstream?id=65593dc6ff9ed5b01613236cfb26c1147aa93f15
 #EXTINF:-1 tvg-id="Sky Sport Tennis" tvg-name="SKY SPORT TENNIS ** (FHD) (E-e2d)" group-title="TENNIS",SKY SPORT TENNIS ** (FHD) (E-e2d)
 http://127.0.0.1:6878/ace/getstream?id=e2d58d52ba7e7f4449d9e2c9738dba57e52329ac
-#EXTINF:-1 tvg-id="Alexander Zverev vs Carlos Alcaraz" tvg-name="ALEXANDER ZVEREV VS CARLOS ALCARAZ ** (E-5f4)" group-title="OTROS",ALEXANDER ZVEREV VS CARLOS ALCARAZ ** (E-5f4)
-http://127.0.0.1:6878/ace/getstream?id=5f43ce5f387e89cb2aeaf0095bbd30d663030af7
-#EXTINF:-1 tvg-id="Alexander Zverev vs Carlos Alcaraz" tvg-name="ALEXANDER ZVEREV VS CARLOS ALCARAZ ** (E-444)" group-title="OTROS",ALEXANDER ZVEREV VS CARLOS ALCARAZ ** (E-444)
-http://127.0.0.1:6878/ace/getstream?id=4444d16d9dcca039f505ecb36c7bf3c56dfb93ea
 #EXTINF:-1 tvg-id="Canal 1" tvg-name="CANAL 1 (I-c1e)" group-title="RFEF TV",CANAL 1 (I-c1e)
 http://127.0.0.1:6878/ace/getstream?id=c1ee6e1e0ef5928d8261f855c417de21794f437d
 #EXTINF:-1 tvg-id="Canal 2" tvg-name="CANAL 2 (I-867)" group-title="RFEF TV",CANAL 2 (I-867)
@@ -237,7 +205,7 @@ http://127.0.0.1:6878/ace/getstream?id=8b5f9d967384afab226dd759e6e9dfaee9993869
 http://127.0.0.1:6878/ace/getstream?id=3230cdca852a10325222e3c546e499e31d547a90
 #EXTINF:-1 tvg-id="M+ Deportes 6" tvg-name="M+ DEPORTES 6 (I-8f9)" group-title="MOVISTAR DEPORTES",M+ DEPORTES 6 (I-8f9)
 http://127.0.0.1:6878/ace/getstream?id=8f982a0d6e3196c12d0034142b65008321150f7c
-#EXTINF:-1 tvg-id="M+ Liga de Campeones HD" tvg-name="M+ LIGA DE CAMPEONES (I-e57)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES (I-e57)
+#EXTINF:-1 tvg-id="M+ Liga de Campeones" tvg-name="M+ LIGA DE CAMPEONES (I-e57)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES (I-e57)
 http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 2 HD" tvg-name="M+ LIGA DE CAMPEONES 2 (I-338)" group-title="LIGA DE CAMPEONES",M+ LIGA DE CAMPEONES 2 (I-338)
 http://127.0.0.1:6878/ace/getstream?id=338b5de78b0b40a6f9ca3cc0cf9be93341b9ceea
