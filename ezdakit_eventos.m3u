@@ -1,8 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="18:00 - Río Breogán vs Básquet Coruña (DAZN Baloncesto) (FHD) (c33)",18:00 - Río Breogán vs Básquet Coruña (DAZN Baloncesto) (FHD) (c33)
-http://127.0.0.1:6878/ace/getstream?id=c333c7ef26860304de941220009e324d4cee04b8
 #EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="18:00 - Río Breogán vs Básquet Coruña (DAZN Baloncesto) (I-a0d)",18:00 - Río Breogán vs Básquet Coruña (DAZN Baloncesto) (I-a0d)
 http://127.0.0.1:6878/ace/getstream?id=a0d5be039ed15c6212adc34c9258f3139efa22bb
 #EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="18:00 - Bilbao Basket vs iLERNA Lleida (DAZN Baloncesto 2) (FHD) (f2f)",18:00 - Bilbao Basket vs iLERNA Lleida (DAZN Baloncesto 2) (FHD) (f2f)
@@ -13,16 +11,14 @@ http://127.0.0.1:6878/ace/getstream?id=aa9dff1aa53ad31d892559bd594c8d89aaadc8ba
 http://127.0.0.1:6878/ace/getstream?id=5026c14e4d72aa4da9c940a2462b1b42bf7916e6
 #EXTINF:-1 group-title="30/12/2026 | Eurocup Liga Regular" tvg-name="18:00 - Rigas Zelli vs San Pablo Burgos (M+ Baloncesto 2) (FHD) (4f5)",18:00 - Rigas Zelli vs San Pablo Burgos (M+ Baloncesto 2) (FHD) (4f5)
 http://127.0.0.1:6878/ace/getstream?id=4f5fe08d4fba4cd27d150fd785b97b89e22dcb56
-#EXTINF:-1 group-title="30/12/2026 | Eurocup Liga Regular" tvg-name="18:00 - Rigas Zelli vs San Pablo Burgos (M+ Baloncesto 2) (FHD) (a5e)",18:00 - Rigas Zelli vs San Pablo Burgos (M+ Baloncesto 2) (FHD) (a5e)
-http://127.0.0.1:6878/ace/getstream?id=a5efb1fd94b26560228db07fdfb3d1a9cbeaf412
 #EXTINF:-1 group-title="30/12/2026 | Superprestige Ciclocross" tvg-name="18:30 - Diegem (Bélgica) Carrera femenina (Eurosport 1) (HD) (be4)",18:30 - Diegem (Bélgica) Carrera femenina (Eurosport 1) (HD) (be4)
 http://127.0.0.1:6878/ace/getstream?id=be44c3064143fe25d72982f89841dd166d0517dc
 #EXTINF:-1 group-title="30/12/2026 | Superprestige Ciclocross" tvg-name="18:30 - Diegem (Bélgica) Carrera femenina (Eurosport 1) (FHD) (974)",18:30 - Diegem (Bélgica) Carrera femenina (Eurosport 1) (FHD) (974)
 http://127.0.0.1:6878/ace/getstream?id=974800f2ec1839da7060eb19b7066cb9d9bad8e5
 #EXTINF:-1 group-title="30/12/2026 | Superprestige Ciclocross" tvg-name="18:30 - Diegem (Bélgica) Carrera femenina (Eurosport 1) (FHD) (57c)",18:30 - Diegem (Bélgica) Carrera femenina (Eurosport 1) (FHD) (57c)
 http://127.0.0.1:6878/ace/getstream?id=57ce9531eec9d0a9cee95b472b9162358dd4db05
-#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (HD) (4ba)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (HD) (4ba)
-http://127.0.0.1:6878/ace/getstream?id=4ba0f2df9f0d26bc52be38e5f1540a9bddc6a926
+#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (HD) (b46)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (HD) (b46)
+http://127.0.0.1:6878/ace/getstream?id=b46006207d6c9aa9aaa6c59264e3556d21032b31
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (FHD) (54f)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (FHD) (54f)
 http://127.0.0.1:6878/ace/getstream?id=54f9015cc268e0b53697671827c34a505e2ea18e
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (FHD) (258)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (FHD) (258)
@@ -31,18 +27,12 @@ http://127.0.0.1:6878/ace/getstream?id=2581f3f3b816d967ea8ca7970a9e8f2cbe55ca2b
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (I-862)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (HD) (db1)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (HD) (db1)
-http://127.0.0.1:6878/ace/getstream?id=db18ae0e736a797ecde1332ed19bf27d801fe88c
-#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (FHD) (e0d)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (FHD) (e0d)
-http://127.0.0.1:6878/ace/getstream?id=e0de0bc2f76c4c1c88141d49efdbcab539fecb0c
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (FHD) (8c3)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (FHD) (8c3)
 http://127.0.0.1:6878/ace/getstream?id=8c3fd465543db33f5c4e2f722d82c7688c71cf0e
+#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (FHD) (e0d)",18:30 - Anadolu Efes Istanbul vs Barça Basket (M+ Baloncesto) (FHD) (e0d)
+http://127.0.0.1:6878/ace/getstream?id=e0de0bc2f76c4c1c88141d49efdbcab539fecb0c
 #EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (HD) (348)",19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (HD) (348)
 http://127.0.0.1:6878/ace/getstream?id=3484a8e34b537369be31cf353106616bc50fa51d
-#EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (FHD) (32c)",19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (FHD) (32c)
-http://127.0.0.1:6878/ace/getstream?id=32c0dc396f2fd6e9e5ce5b40dd7b8fba9033cccf
-#EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (FHD) (524)",19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (FHD) (524)
-http://127.0.0.1:6878/ace/getstream?id=5243c12cf5b52287be5b1e95625f41bca63b4880
 #EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (I-5e3)",19:30 - Basquet Girona vs MoraBanc Andorra (DAZN Baloncesto 3) (I-5e3)
 http://127.0.0.1:6878/ace/getstream?id=5e3c3a2c9e16e04a4ef26a1aad509e709d73c9c1
 #EXTINF:-1 group-title="30/12/2026 | Superprestige Ciclocross" tvg-name="20:00 - Diegem (Bélgica) Carrera masculina (Eurosport 1) (HD) (be4)",20:00 - Diegem (Bélgica) Carrera masculina (Eurosport 1) (HD) (be4)
@@ -53,6 +43,8 @@ http://127.0.0.1:6878/ace/getstream?id=974800f2ec1839da7060eb19b7066cb9d9bad8e5
 http://127.0.0.1:6878/ace/getstream?id=57ce9531eec9d0a9cee95b472b9162358dd4db05
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - ASVEL Lyon-Villeurbanne vs Olympiacos Piraeus (M+ Baloncesto 4) (FHD) (8fc)",20:00 - ASVEL Lyon-Villeurbanne vs Olympiacos Piraeus (M+ Baloncesto 4) (FHD) (8fc)
 http://127.0.0.1:6878/ace/getstream?id=8fcfbf6d42c412fb6220277a30b500189fb6bfa2
+#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - ASVEL Lyon-Villeurbanne vs Olympiacos Piraeus (M+ Baloncesto 4) (FHD) (7a8)",20:00 - ASVEL Lyon-Villeurbanne vs Olympiacos Piraeus (M+ Baloncesto 4) (FHD) (7a8)
+http://127.0.0.1:6878/ace/getstream?id=7a88bd1a41098b48f23ca176a11c9eda0a02e8ce
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - ASVEL Lyon-Villeurbanne vs Olympiacos Piraeus (M+ Baloncesto 4) (FHD) (91a)",20:00 - ASVEL Lyon-Villeurbanne vs Olympiacos Piraeus (M+ Baloncesto 4) (FHD) (91a)
 http://127.0.0.1:6878/ace/getstream?id=91a461d60cb96490ef6267a7ce4e13a8b28c75af
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:00 - FC Bayern Basketball vs Besiktas JK Istanbul (M+ Baloncesto 5) (FHD) (c79)",20:00 - FC Bayern Basketball vs Besiktas JK Istanbul (M+ Baloncesto 5) (FHD) (c79)
@@ -71,16 +63,12 @@ http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
 http://127.0.0.1:6878/ace/getstream?id=c406d977e68bd9f1050fc11151557eb94ff1b04b
 #EXTINF:-1 group-title="30/12/2026 | Liga Prime Torneo Apertura" tvg-name="20:30 - Industrias Santa Coloma vs Barça FS (Esport3) (HD) (7e5)",20:30 - Industrias Santa Coloma vs Barça FS (Esport3) (HD) (7e5)
 http://127.0.0.1:6878/ace/getstream?id=7e507cdf1533f0b8908791c27335b1bfa5994ae7
-#EXTINF:-1 group-title="30/12/2026 | Liga Prime Torneo Apertura" tvg-name="20:30 - Industrias Santa Coloma vs Barça FS (Esport3) (FHD) (2b2)",20:30 - Industrias Santa Coloma vs Barça FS (Esport3) (FHD) (2b2)
-http://127.0.0.1:6878/ace/getstream?id=2b2c6055f2135e221ed6b3f2fda1a4ca15da0745
 #EXTINF:-1 group-title="30/12/2026 | Liga Prime Torneo Apertura" tvg-name="20:30 - Industrias Santa Coloma vs Barça FS (Esport3) (FHD) (90d)",20:30 - Industrias Santa Coloma vs Barça FS (Esport3) (FHD) (90d)
 http://127.0.0.1:6878/ace/getstream?id=90d3a27c359c2e71c3c5d75e898ed34b6a40b7c4
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:30 - Virtus Bologna vs AX Olimpia Milano (M+ Baloncesto 2) (HD) (502)",20:30 - Virtus Bologna vs AX Olimpia Milano (M+ Baloncesto 2) (HD) (502)
 http://127.0.0.1:6878/ace/getstream?id=5026c14e4d72aa4da9c940a2462b1b42bf7916e6
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:30 - Virtus Bologna vs AX Olimpia Milano (M+ Baloncesto 2) (FHD) (4f5)",20:30 - Virtus Bologna vs AX Olimpia Milano (M+ Baloncesto 2) (FHD) (4f5)
 http://127.0.0.1:6878/ace/getstream?id=4f5fe08d4fba4cd27d150fd785b97b89e22dcb56
-#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:30 - Virtus Bologna vs AX Olimpia Milano (M+ Baloncesto 2) (FHD) (a5e)",20:30 - Virtus Bologna vs AX Olimpia Milano (M+ Baloncesto 2) (FHD) (a5e)
-http://127.0.0.1:6878/ace/getstream?id=a5efb1fd94b26560228db07fdfb3d1a9cbeaf412
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Fulham vs Arsenal (MOVISTAR PLUS) (I-671)",20:30 - Fulham vs Arsenal (MOVISTAR PLUS) (I-671)
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Fulham vs Arsenal (MOVISTAR PLUS) (I-fa9)",20:30 - Fulham vs Arsenal (MOVISTAR PLUS) (I-fa9)
@@ -95,10 +83,6 @@ http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
 http://127.0.0.1:6878/ace/getstream?id=814aa64ce377a9ff6b66e1e0c78aeab764065ba7
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (HD) (e1c)",20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (HD) (e1c)
 http://127.0.0.1:6878/ace/getstream?id=e1c2b47fe7789d6395b7b22206b1668357dc57aa
-#EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (FHD) (4e9)",20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (FHD) (4e9)
-http://127.0.0.1:6878/ace/getstream?id=4e99b2c3089ed7d8ad2009e5960dcd26e3ddffc0
-#EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (FHD) (fad)",20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (FHD) (fad)
-http://127.0.0.1:6878/ace/getstream?id=fad19174c806c74faadd16a737c8d9a07c2fde69
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (I-e57)",20:30 - Fulham vs Arsenal (M+ Liga de Campeones) (I-e57)
 http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="20:30 - Manchester Utd. vs Sunderland (DAZN 4) (I-7e9)",20:30 - Manchester Utd. vs Sunderland (DAZN 4) (I-7e9)
@@ -107,14 +91,8 @@ http://127.0.0.1:6878/ace/getstream?id=7e90956539f4e1318a63f3960e4f75c7c7c5a3b8
 http://127.0.0.1:6878/ace/getstream?id=a031d0dfe274308cef77c5cee7e7544a40415d43
 #EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:45 - Paris Basketball vs Crvena Zvezda MTS Belgrade (M+ Baloncesto 3) (FHD) (3af)",20:45 - Paris Basketball vs Crvena Zvezda MTS Belgrade (M+ Baloncesto 3) (FHD) (3af)
 http://127.0.0.1:6878/ace/getstream?id=3af2d9484bbcc374a034701daab100461845f280
-#EXTINF:-1 group-title="30/12/2026 | Euroliga Liga Regular" tvg-name="20:45 - Paris Basketball vs Crvena Zvezda MTS Belgrade (M+ Baloncesto 3) (FHD) (46a)",20:45 - Paris Basketball vs Crvena Zvezda MTS Belgrade (M+ Baloncesto 3) (FHD) (46a)
-http://127.0.0.1:6878/ace/getstream?id=46aa961e50f6a4c6234e8ce984c9b5648d869703
-#EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="21:00 - Unicaja Málaga vs Monbus Obradoiro (DAZN Baloncesto) (FHD) (c33)",21:00 - Unicaja Málaga vs Monbus Obradoiro (DAZN Baloncesto) (FHD) (c33)
-http://127.0.0.1:6878/ace/getstream?id=c333c7ef26860304de941220009e324d4cee04b8
 #EXTINF:-1 group-title="30/12/2026 | Liga Endesa Liga Regular" tvg-name="21:00 - Unicaja Málaga vs Monbus Obradoiro (DAZN Baloncesto) (I-a0d)",21:00 - Unicaja Málaga vs Monbus Obradoiro (DAZN Baloncesto) (I-a0d)
 http://127.0.0.1:6878/ace/getstream?id=a0d5be039ed15c6212adc34c9258f3139efa22bb
-#EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="21:15 - Aston Villa vs Liverpool (DAZN 2) (HD) (00c)",21:15 - Aston Villa vs Liverpool (DAZN 2) (HD) (00c)
-http://127.0.0.1:6878/ace/getstream?id=00ca63adffcb11487a14f11aa875c5cbb04874dc
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="21:15 - Aston Villa vs Liverpool (DAZN 2) (FHD) (785)",21:15 - Aston Villa vs Liverpool (DAZN 2) (FHD) (785)
 http://127.0.0.1:6878/ace/getstream?id=785156bf38a82cd7b9f628552ace02cfe6c4acd7
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="21:15 - Aston Villa vs Liverpool (DAZN 2) (FHD) (d65)",21:15 - Aston Villa vs Liverpool (DAZN 2) (FHD) (d65)
@@ -129,36 +107,24 @@ http://127.0.0.1:6878/ace/getstream?id=98372e10add96259d5aaee44db732d6c6d8b4de6
 http://127.0.0.1:6878/ace/getstream?id=d1d9ec2361a6ac8edc0b2841866383768cc28df9
 #EXTINF:-1 group-title="30/12/2026 | Premier League" tvg-name="21:15 - Ipswich Town vs Chelsea (DAZN 3) (I-4f6)",21:15 - Ipswich Town vs Chelsea (DAZN 3) (I-4f6)
 http://127.0.0.1:6878/ace/getstream?id=4f6e522a34ac5bbb9f3b1a2370a3a7a79dbcdf33
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="01:00 - Detroit Pistons vs New Orleans Pelicans (NBA League Pass) (HD) (295)",01:00 - Detroit Pistons vs New Orleans Pelicans (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="01:00 - Detroit Pistons vs New Orleans Pelicans (NBA League Pass) (HD) (42b)",01:00 - Detroit Pistons vs New Orleans Pelicans (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="01:30 - Toronto Raptors vs Washington Wizards (NBA League Pass) (HD) (295)",01:30 - Toronto Raptors vs Washington Wizards (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="01:30 - Toronto Raptors vs Washington Wizards (NBA League Pass) (HD) (42b)",01:30 - Toronto Raptors vs Washington Wizards (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Boston Celtics (NBA League Pass) (HD) (295)",02:00 - Chicago Bulls vs Boston Celtics (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Boston Celtics (NBA League Pass) (HD) (42b)",02:00 - Chicago Bulls vs Boston Celtics (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="03:00 - Utah Jazz vs New York Knicks (NBA League Pass) (HD) (295)",03:00 - Utah Jazz vs New York Knicks (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="03:00 - Utah Jazz vs New York Knicks (NBA League Pass) (HD) (42b)",03:00 - Utah Jazz vs New York Knicks (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Philadelphia 76ers (NBA League Pass) (HD) (295)",03:00 - Phoenix Suns vs Philadelphia 76ers (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Philadelphia 76ers (NBA League Pass) (HD) (42b)",03:00 - Phoenix Suns vs Philadelphia 76ers (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Philadelphia 76ers (DAZN Baloncesto 2) (FHD) (f2f)",03:00 - Phoenix Suns vs Philadelphia 76ers (DAZN Baloncesto 2) (FHD) (f2f)
 http://127.0.0.1:6878/ace/getstream?id=f2facff136a0409b78ded74cadc9902e49a673ef
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Philadelphia 76ers (DAZN Baloncesto 2) (I-aa9)",03:00 - Phoenix Suns vs Philadelphia 76ers (DAZN Baloncesto 2) (I-aa9)
 http://127.0.0.1:6878/ace/getstream?id=aa9dff1aa53ad31d892559bd594c8d89aaadc8ba
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="04:00 - Golden State Warriors vs Houston Rockets (NBA League Pass) (HD) (295)",04:00 - Golden State Warriors vs Houston Rockets (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="04:00 - Golden State Warriors vs Houston Rockets (NBA League Pass) (HD) (42b)",04:00 - Golden State Warriors vs Houston Rockets (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (HD) (4ba)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (HD) (4ba)
-http://127.0.0.1:6878/ace/getstream?id=4ba0f2df9f0d26bc52be38e5f1540a9bddc6a926
+#EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (HD) (b46)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (HD) (b46)
+http://127.0.0.1:6878/ace/getstream?id=b46006207d6c9aa9aaa6c59264e3556d21032b31
 #EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (FHD) (54f)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (FHD) (54f)
 http://127.0.0.1:6878/ace/getstream?id=54f9015cc268e0b53697671827c34a505e2ea18e
 #EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (FHD) (258)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Vamos) (FHD) (258)
@@ -169,46 +135,24 @@ http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
 #EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (HD) (e1c)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (HD) (e1c)
 http://127.0.0.1:6878/ace/getstream?id=e1c2b47fe7789d6395b7b22206b1668357dc57aa
-#EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (FHD) (4e9)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (FHD) (4e9)
-http://127.0.0.1:6878/ace/getstream?id=4e99b2c3089ed7d8ad2009e5960dcd26e3ddffc0
-#EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (FHD) (fad)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (FHD) (fad)
-http://127.0.0.1:6878/ace/getstream?id=fad19174c806c74faadd16a737c8d9a07c2fde69
 #EXTINF:-1 group-title="31/12/2026 | Saudi Pro League" tvg-name="18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (I-e57)",18:30 - Al-Ittihad Jeddah Club vs Al Taawoun FC (M+ Liga de Campeones) (I-e57)
 http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs San Antonio Spurs (NBA League Pass) (HD) (295)",19:00 - Charlotte Hornets vs San Antonio Spurs (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs San Antonio Spurs (NBA League Pass) (HD) (42b)",19:00 - Charlotte Hornets vs San Antonio Spurs (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="21:00 - Indiana Pacers vs Orlando Magic (NBA League Pass) (HD) (295)",21:00 - Indiana Pacers vs Orlando Magic (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="21:00 - Indiana Pacers vs Orlando Magic (NBA League Pass) (HD) (42b)",21:00 - Indiana Pacers vs Orlando Magic (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="21:00 - Cleveland Cavaliers vs Los Angeles Clippers (NBA League Pass) (HD) (295)",21:00 - Cleveland Cavaliers vs Los Angeles Clippers (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="21:00 - Cleveland Cavaliers vs Los Angeles Clippers (NBA League Pass) (HD) (42b)",21:00 - Cleveland Cavaliers vs Los Angeles Clippers (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="21:00 - Atlanta Hawks vs Milwaukee Bucks (NBA League Pass) (HD) (295)",21:00 - Atlanta Hawks vs Milwaukee Bucks (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="21:00 - Atlanta Hawks vs Milwaukee Bucks (NBA League Pass) (HD) (42b)",21:00 - Atlanta Hawks vs Milwaukee Bucks (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="22:00 - Minnesota Timberwolves vs Denver Nuggets (NBA League Pass) (HD) (295)",22:00 - Minnesota Timberwolves vs Denver Nuggets (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="31/12/2026 | NBA Liga Regular" tvg-name="22:00 - Minnesota Timberwolves vs Denver Nuggets (NBA League Pass) (HD) (42b)",22:00 - Minnesota Timberwolves vs Denver Nuggets (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="00:00 - Sacramento Kings vs Brooklyn Nets (NBA League Pass) (HD) (295)",00:00 - Sacramento Kings vs Brooklyn Nets (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="00:00 - Sacramento Kings vs Brooklyn Nets (NBA League Pass) (HD) (42b)",00:00 - Sacramento Kings vs Brooklyn Nets (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="02:00 - New Orleans Pelicans vs Los Angeles Lakers (NBA League Pass) (HD) (295)",02:00 - New Orleans Pelicans vs Los Angeles Lakers (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="02:00 - New Orleans Pelicans vs Los Angeles Lakers (NBA League Pass) (HD) (42b)",02:00 - New Orleans Pelicans vs Los Angeles Lakers (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Miami Heat (NBA League Pass) (HD) (295)",02:00 - Oklahoma C. Thunder vs Miami Heat (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Miami Heat (NBA League Pass) (HD) (42b)",02:00 - Oklahoma C. Thunder vs Miami Heat (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
-#EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs New York Knicks (NBA League Pass) (HD) (295)",03:00 - Phoenix Suns vs New York Knicks (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs New York Knicks (NBA League Pass) (HD) (42b)",03:00 - Phoenix Suns vs New York Knicks (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
 #EXTINF:-1 group-title="01/01/2027 | X2O Trofee Ciclocross" tvg-name="13:45 - Baal / GP Sven Nys (Bélgica) Carrera femenina (Eurosport 2) (HD) (ab3)",13:45 - Baal / GP Sven Nys (Bélgica) Carrera femenina (Eurosport 2) (HD) (ab3)
@@ -223,7 +167,5 @@ http://127.0.0.1:6878/ace/getstream?id=ab3e329a3be94802b5fabcfb530735a200832aad
 http://127.0.0.1:6878/ace/getstream?id=fb7cc70c058a7fbca77f7071a75dd9d477a7cf86
 #EXTINF:-1 group-title="01/01/2027 | X2O Trofee Ciclocross" tvg-name="15:00 - Baal / GP Sven Nys (Bélgica) Carrera masculina (Eurosport 2) (FHD) (2a1)",15:00 - Baal / GP Sven Nys (Bélgica) Carrera masculina (Eurosport 2) (FHD) (2a1)
 http://127.0.0.1:6878/ace/getstream?id=2a1e572b501acbf526bf150610b5cae351bfa39f
-#EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="23:00 - Washington Wizards vs San Antonio Spurs (NBA League Pass) (HD) (295)",23:00 - Washington Wizards vs San Antonio Spurs (NBA League Pass) (HD) (295)
-http://127.0.0.1:6878/ace/getstream?id=295b5c17efb3847cb045dcd4ffc5fc6275ffb19e
 #EXTINF:-1 group-title="01/01/2027 | NBA Liga Regular" tvg-name="23:00 - Washington Wizards vs San Antonio Spurs (NBA League Pass) (HD) (42b)",23:00 - Washington Wizards vs San Antonio Spurs (NBA League Pass) (HD) (42b)
 http://127.0.0.1:6878/ace/getstream?id=42b4f6ca4f93668dd616ced67e98c8d6b94eebbf
