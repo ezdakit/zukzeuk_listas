@@ -1,30 +1,80 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - D. Parry vs E. Raducanu (Tennis Channel) (I-039)",00:30 - D. Parry vs E. Raducanu (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - A. Fils vs A. Fery (Tennis Channel) (I-039)",02:00 - A. Fils vs A. Fery (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - E. Cocciaretto vs C. Tauson (Tennis Channel) (I-039)",03:00 - E. Cocciaretto vs C. Tauson (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Francia vs Gran Bretaña (Tennis Channel) (I-039)",04:00 - Francia vs Gran Bretaña (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - F. Cobolli vs H. Rune (Tennis Channel) (I-039)",04:30 - F. Cobolli vs H. Rune (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (8b4)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (ace)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (35c)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (cd2)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (I-039)",06:30 - Italia vs Dinamarca (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (8b4)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (ace)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (35c)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (cd2)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (I-039)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (8b4)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (ace)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (35c)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (cd2)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (I-039)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (8b4)",10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (ace)",10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (35c)",10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (cd2)",10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (I-039)",10:00 - C. Gauff vs Y. Putintseva (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (8b4)",11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (ace)",11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (35c)",11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (cd2)",11:00 - República Checa vs Grecia (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - República Checa vs Grecia (Tennis Channel) (I-039)",11:00 - República Checa vs Grecia (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (8b4)",11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (ace)",11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (35c)",11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (cd2)",11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (I-039)",11:30 - B. Shelton vs A. Shevchenko (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 1" tvg-name="13:00 - Mirandés vs Cultural Leonesa (RFEF TV) (FHD) (63b)",13:00 - Mirandés vs Cultural Leonesa (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 1" tvg-name="13:00 - Mirandés vs Cultural Leonesa (RFEF TV) (FHD) (f69)",13:00 - Mirandés vs Cultural Leonesa (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 1" tvg-name="13:00 - Mirandés vs Cultural Leonesa (RFEF TV) (FHD) (57e)",13:00 - Mirandés vs Cultural Leonesa (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (8b4)",13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (ace)",13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (35c)",13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (cd2)",13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (I-039)",13:30 - Estados Unidos vs Kazajistán (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 #EXTINF:-1 group-title="02/01/2027 | Premier League" tvg-name="13:30 - Brighton vs Manchester Utd. (MOVISTAR PLUS) (I-23b)",13:30 - Brighton vs Manchester Utd. (MOVISTAR PLUS) (I-23b)
@@ -43,60 +93,100 @@ http://127.0.0.1:6878/ace/getstream?id=5ff2b3e747cab7934d96df3f60e91703596130b0
 http://127.0.0.1:6878/ace/getstream?id=10004a01b4ea9b0b8e83638108599c2c37ec649d
 #EXTINF:-1 group-title="02/01/2027 | Premier League" tvg-name="13:30 - Brighton vs Manchester Utd. (M+ Liga de Campeones) (I-e57)",13:30 - Brighton vs Manchester Utd. (M+ Liga de Campeones) (I-e57)
 http://127.0.0.1:6878/ace/getstream?id=e572a5178ff72eed7d1d751a18b4b3419699f370
-#EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (HD) (d3a)",13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (HD) (d3a)
-http://127.0.0.1:6878/ace/getstream?id=d3a6ee2afb5d2f210be9669a5c6f690dd2b9a8b6
 #EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (FHD) (747)",13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (FHD) (747)
 http://127.0.0.1:6878/ace/getstream?id=747e86f40c533b414f2299132aa2e04794eb233d
 #EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (FHD) (c86)",13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (FHD) (c86)
 http://127.0.0.1:6878/ace/getstream?id=c86a645257052206ef3a6b70e8c1519e0b6642a4
 #EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (I-12a)",13:40 - Gullegem (Bélgica) Carrera femenina (Eurosport 2) (I-12a)
 http://127.0.0.1:6878/ace/getstream?id=12a4595f177744ff0d7312c411db81893bc78727
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (958)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (958)
-http://127.0.0.1:6878/ace/getstream?id=9586d1349312c0e7dd9090d6218f84f9f65392ad
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (01c)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (01c)
+http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (249)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (249)
+http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (c62)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (c62)
+http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (dbc)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (dbc)
+http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (fa6)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (fa6)
+http://127.0.0.1:6878/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (I-dda)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (I-dda)
 http://127.0.0.1:6878/ace/getstream?id=dda5d2cace9bc4cb0918e62bc50d657d4a10496a
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (I-309)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (I-309)
 http://127.0.0.1:6878/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (I-9a3)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (I-9a3)
 http://127.0.0.1:6878/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (HD) (ba3)",14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (FHD) (4ec)",14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (I-568)",14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (I-135)",14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (I-71a)",14:00 - Eibar vs Real Sociedad B (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
-#EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (HD) (d3a)",15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (HD) (d3a)
-http://127.0.0.1:6878/ace/getstream?id=d3a6ee2afb5d2f210be9669a5c6f690dd2b9a8b6
 #EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (FHD) (747)",15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (FHD) (747)
 http://127.0.0.1:6878/ace/getstream?id=747e86f40c533b414f2299132aa2e04794eb233d
 #EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (FHD) (c86)",15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (FHD) (c86)
 http://127.0.0.1:6878/ace/getstream?id=c86a645257052206ef3a6b70e8c1519e0b6642a4
 #EXTINF:-1 group-title="02/01/2027 | Superprestige Ciclocross" tvg-name="15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (I-12a)",15:10 - Gullegem (Bélgica) Carrera masculina (Eurosport 2) (I-12a)
 http://127.0.0.1:6878/ace/getstream?id=12a4595f177744ff0d7312c411db81893bc78727
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (958)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (958)
-http://127.0.0.1:6878/ace/getstream?id=9586d1349312c0e7dd9090d6218f84f9f65392ad
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (01c)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (01c)
+http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (249)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (249)
+http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (c62)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (c62)
+http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (dbc)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (dbc)
+http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (fa6)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (fa6)
+http://127.0.0.1:6878/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (I-dda)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (I-dda)
 http://127.0.0.1:6878/ace/getstream?id=dda5d2cace9bc4cb0918e62bc50d657d4a10496a
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (I-309)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (I-309)
 http://127.0.0.1:6878/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (I-9a3)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (I-9a3)
 http://127.0.0.1:6878/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (HD) (ba3)",16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (FHD) (4ec)",16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (I-568)",16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (I-135)",16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (I-71a)",16:15 - Girona vs Sabadell (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="16:30 - RM Castilla vs CE Europa (RFEF TV) (FHD) (63b)",16:30 - RM Castilla vs CE Europa (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="16:30 - RM Castilla vs CE Europa (RFEF TV) (FHD) (f69)",16:30 - RM Castilla vs CE Europa (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="16:30 - RM Castilla vs CE Europa (RFEF TV) (FHD) (57e)",16:30 - RM Castilla vs CE Europa (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (HD) (38c)",17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (HD) (38c)
+http://127.0.0.1:6878/ace/getstream?id=38c575920a1f8920485be3f1b627b3baaa758976
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (HD) (52e)",17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (HD) (52e)
+http://127.0.0.1:6878/ace/getstream?id=52e942497c385d96f6eda821de39545fe7f5614a
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (FHD) (5d7)",17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (FHD) (5d7)
+http://127.0.0.1:6878/ace/getstream?id=5d70e1bb823152e1d5c583736b799b04bd69a182
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (FHD) (011)",17:30 - Nástic Tarragona vs Rayo Majadahonda (Esport3) (FHD) (011)
+http://127.0.0.1:6878/ace/getstream?id=011804dc66327ac8a55a3bc85257d73598dab15f
 #EXTINF:-1 group-title="02/01/2027 | Liga Endesa Liga Regular" tvg-name="18:00 - Monbus Obradoiro vs Valencia Basket (MOVISTAR PLUS) (I-23b)",18:00 - Monbus Obradoiro vs Valencia Basket (MOVISTAR PLUS) (I-23b)
 http://127.0.0.1:6878/ace/getstream?id=23b457d4c63c686f1b30589487e47343a1ed9225
 #EXTINF:-1 group-title="02/01/2027 | Liga Endesa Liga Regular" tvg-name="18:00 - Monbus Obradoiro vs Valencia Basket (MOVISTAR PLUS) (I-671)",18:00 - Monbus Obradoiro vs Valencia Basket (MOVISTAR PLUS) (I-671)
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 group-title="02/01/2027 | Liga Endesa Liga Regular" tvg-name="18:00 - Monbus Obradoiro vs Valencia Basket (MOVISTAR PLUS) (I-fa9)",18:00 - Monbus Obradoiro vs Valencia Basket (MOVISTAR PLUS) (I-fa9)
 http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (HD) (29d)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (HD) (29d)
+http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (FHD) (1c8)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (FHD) (1c8)
+http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (b25)",18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (b25)
+http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (7da)",18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (FHD) (7b0)",18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (FHD) (7b0)
+http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-31c)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-4d8)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-4d8)
@@ -105,74 +195,282 @@ http://127.0.0.1:6878/ace/getstream?id=4d855d58d709dd80fad33c6ebc1914ce61db03e7
 http://127.0.0.1:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-0b5)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-0b5)
 http://127.0.0.1:6878/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (HD) (ba3)",18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (FHD) (4ec)",18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (I-568)",18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (I-135)",18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (I-71a)",18:30 - Real Valladolid vs Burgos CF (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 1" tvg-name="18:45 - Unionistas vs UD Logroñés (RFEF TV) (FHD) (63b)",18:45 - Unionistas vs UD Logroñés (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 1" tvg-name="18:45 - Unionistas vs UD Logroñés (RFEF TV) (FHD) (f69)",18:45 - Unionistas vs UD Logroñés (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 1" tvg-name="18:45 - Unionistas vs UD Logroñés (RFEF TV) (FHD) (57e)",18:45 - Unionistas vs UD Logroñés (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (HD) (2cc)",19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)",19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)",19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (HD) (1c5)",20:45 - Monza vs AC Milan (M+ Vamos) (HD) (1c5)
 http://127.0.0.1:6878/ace/getstream?id=1c5268027b75c59b8df4bebd4cc66ea2355086ed
+#EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (HD) (26b)",20:45 - Monza vs AC Milan (M+ Vamos) (HD) (26b)
+http://127.0.0.1:6878/ace/getstream?id=26b1981310b1580d67744bdff86f1a23199cf8c3
 #EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (FHD) (e88)",20:45 - Monza vs AC Milan (M+ Vamos) (FHD) (e88)
 http://127.0.0.1:6878/ace/getstream?id=e88d527a51ec7de63cc9383f16ff4fd94dde2de5
 #EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (I-f35)",20:45 - Monza vs AC Milan (M+ Vamos) (I-f35)
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (I-862)",20:45 - Monza vs AC Milan (M+ Vamos) (I-862)
 http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (958)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (958)
-http://127.0.0.1:6878/ace/getstream?id=9586d1349312c0e7dd9090d6218f84f9f65392ad
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (01c)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (01c)
+http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (249)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (249)
+http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (c62)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (c62)
+http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (dbc)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (dbc)
+http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
+#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (fa6)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (fa6)
+http://127.0.0.1:6878/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (I-dda)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (I-dda)
 http://127.0.0.1:6878/ace/getstream?id=dda5d2cace9bc4cb0918e62bc50d657d4a10496a
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (I-309)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (I-309)
 http://127.0.0.1:6878/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (I-9a3)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (I-9a3)
 http://127.0.0.1:6878/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (HD) (ba3)",21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (FHD) (4ec)",21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (I-568)",21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (I-135)",21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="02/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (I-71a)",21:00 - Granada CF vs UD Almería (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="21:00 - Hércules vs Alcorcón (RFEF TV) (FHD) (63b)",21:00 - Hércules vs Alcorcón (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="21:00 - Hércules vs Alcorcón (RFEF TV) (FHD) (f69)",21:00 - Hércules vs Alcorcón (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="02/01/2027 | Primera Federación Grupo 2" tvg-name="21:00 - Hércules vs Alcorcón (RFEF TV) (FHD) (57e)",21:00 - Hércules vs Alcorcón (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (HD) (2cc)",23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (HD) (85c)",23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (FHD) (051)",23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (8b4)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (ace)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (35c)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (cd2)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (I-039)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (HD) (2cc)",01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (HD) (85c)",01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (FHD) (051)",01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (2cc)",01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (85c)",01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (FHD) (051)",01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (2cc)",01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (85c)",01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (FHD) (051)",01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (8b4)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (ace)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (35c)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (cd2)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (I-039)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (HD) (2cc)",02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (HD) (85c)",02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (FHD) (051)",02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (2cc)",02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (85c)",02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (FHD) (051)",02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (2cc)",02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (85c)",02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (FHD) (051)",02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (8b4)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (ace)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (35c)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (cd2)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (I-039)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (HD) (2cc)",03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (HD) (85c)",03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (FHD) (051)",03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (8b4)",04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (ace)",04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (35c)",04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (cd2)",04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (I-039)",04:00 - Bélgica vs Argentina (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (HD) (2cc)",04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (HD) (85c)",04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (FHD) (051)",04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (8b4)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (ace)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (35c)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (cd2)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (I-039)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (8b4)",06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (ace)",06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (35c)",06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (cd2)",06:30 - Alemania vs Suiza (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Alemania vs Suiza (Tennis Channel) (I-039)",06:30 - Alemania vs Suiza (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (8b4)",07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (ace)",07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (35c)",07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (cd2)",07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (I-039)",07:30 - T. Gibson vs E. Raducanu (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (8b4)",09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (ace)",09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (35c)",09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (cd2)",09:00 - R. Hijikata vs A. Fery (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Hijikata vs A. Fery (Tennis Channel) (I-039)",09:00 - R. Hijikata vs A. Fery (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (8b4)",10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (ace)",10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (35c)",10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (cd2)",10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (I-039)",10:00 - V. Mboko vs E. Cocciaretto (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (8b4)",11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (ace)",11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (35c)",11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (cd2)",11:00 - Australia vs Gran Bretaña (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - Australia vs Gran Bretaña (Tennis Channel) (I-039)",11:00 - Australia vs Gran Bretaña (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (8b4)",11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (ace)",11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (35c)",11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (cd2)",11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (I-039)",11:30 - F. Auger-Aliassime vs F. Cobolli (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | Liga Guerreras Iberdrola" tvg-name="12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (HD) (22a)",12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="03/01/2027 | Liga Guerreras Iberdrola" tvg-name="12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (FHD) (4b1)",12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="03/01/2027 | Liga Guerreras Iberdrola" tvg-name="12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (FHD) (5ae)",12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
 #EXTINF:-1 group-title="03/01/2027 | Liga Guerreras Iberdrola" tvg-name="12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (I-404)",12:00 - CBF Elda Prestigio vs BM Morvedre (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="12:00 - FC Cartagena vs Huesca (RFEF TV) (FHD) (63b)",12:00 - FC Cartagena vs Huesca (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="12:00 - FC Cartagena vs Huesca (RFEF TV) (FHD) (f69)",12:00 - FC Cartagena vs Huesca (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="12:00 - FC Cartagena vs Huesca (RFEF TV) (FHD) (57e)",12:00 - FC Cartagena vs Huesca (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="03/01/2027 | OK Liga" tvg-name="12:30 - Reus Deportiu vs Barça HP (Esport3) (HD) (38c)",12:30 - Reus Deportiu vs Barça HP (Esport3) (HD) (38c)
+http://127.0.0.1:6878/ace/getstream?id=38c575920a1f8920485be3f1b627b3baaa758976
+#EXTINF:-1 group-title="03/01/2027 | OK Liga" tvg-name="12:30 - Reus Deportiu vs Barça HP (Esport3) (HD) (52e)",12:30 - Reus Deportiu vs Barça HP (Esport3) (HD) (52e)
+http://127.0.0.1:6878/ace/getstream?id=52e942497c385d96f6eda821de39545fe7f5614a
+#EXTINF:-1 group-title="03/01/2027 | OK Liga" tvg-name="12:30 - Reus Deportiu vs Barça HP (Esport3) (FHD) (5d7)",12:30 - Reus Deportiu vs Barça HP (Esport3) (FHD) (5d7)
+http://127.0.0.1:6878/ace/getstream?id=5d70e1bb823152e1d5c583736b799b04bd69a182
+#EXTINF:-1 group-title="03/01/2027 | OK Liga" tvg-name="12:30 - Reus Deportiu vs Barça HP (Esport3) (FHD) (011)",12:30 - Reus Deportiu vs Barça HP (Esport3) (FHD) (011)
+http://127.0.0.1:6878/ace/getstream?id=011804dc66327ac8a55a3bc85257d73598dab15f
 #EXTINF:-1 group-title="03/01/2027 | Serie A Italiana" tvg-name="12:30 - Inter Milan vs Sassuolo (MOVISTAR PLUS) (I-23b)",12:30 - Inter Milan vs Sassuolo (MOVISTAR PLUS) (I-23b)
 http://127.0.0.1:6878/ace/getstream?id=23b457d4c63c686f1b30589487e47343a1ed9225
 #EXTINF:-1 group-title="03/01/2027 | Serie A Italiana" tvg-name="12:30 - Inter Milan vs Sassuolo (MOVISTAR PLUS) (I-671)",12:30 - Inter Milan vs Sassuolo (MOVISTAR PLUS) (I-671)
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 group-title="03/01/2027 | Serie A Italiana" tvg-name="12:30 - Inter Milan vs Sassuolo (MOVISTAR PLUS) (I-fa9)",12:30 - Inter Milan vs Sassuolo (MOVISTAR PLUS) (I-fa9)
 http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Canadá vs Italia (Tennis Channel) (FHD) (8b4)",13:30 - Canadá vs Italia (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Canadá vs Italia (Tennis Channel) (FHD) (ace)",13:30 - Canadá vs Italia (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Canadá vs Italia (Tennis Channel) (FHD) (35c)",13:30 - Canadá vs Italia (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Canadá vs Italia (Tennis Channel) (FHD) (cd2)",13:30 - Canadá vs Italia (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Canadá vs Italia (Tennis Channel) (I-039)",13:30 - Canadá vs Italia (Tennis Channel) (I-039)
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (HD) (29d)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (HD) (29d)
+http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (FHD) (1c8)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (FHD) (1c8)
+http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (b25)",14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (b25)
+http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (7da)",14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (FHD) (7b0)",14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (FHD) (7b0)
+http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-31c)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-4d8)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-4d8)
@@ -181,36 +479,60 @@ http://127.0.0.1:6878/ace/getstream?id=4d855d58d709dd80fad33c6ebc1914ce61db03e7
 http://127.0.0.1:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-0b5)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-0b5)
 http://127.0.0.1:6878/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (HD) (ba3)",14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (FHD) (4ec)",14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (I-568)",14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (I-135)",14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (I-71a)",14:00 - Córdoba vs FC Andorra (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (HD) (22a)",14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (FHD) (4b1)",14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (FHD) (5ae)",14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (I-404)",14:10 - Zonhoven (Bélgica) Carrera femenina (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
-#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (HD) (d3a)",14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (HD) (d3a)
-http://127.0.0.1:6878/ace/getstream?id=d3a6ee2afb5d2f210be9669a5c6f690dd2b9a8b6
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (FHD) (747)",14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (FHD) (747)
 http://127.0.0.1:6878/ace/getstream?id=747e86f40c533b414f2299132aa2e04794eb233d
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (FHD) (c86)",14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (FHD) (c86)
 http://127.0.0.1:6878/ace/getstream?id=c86a645257052206ef3a6b70e8c1519e0b6642a4
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (I-12a)",14:10 - Zonhoven (Bélgica) Carrera femenina (Eurosport 2) (I-12a)
 http://127.0.0.1:6878/ace/getstream?id=12a4595f177744ff0d7312c411db81893bc78727
+#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (HD) (22a)",15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (FHD) (4b1)",15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (FHD) (5ae)",15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (I-404)",15:00 - Zonhoven (Bélgica) Carrera masculina (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
-#EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (HD) (d3a)",15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (HD) (d3a)
-http://127.0.0.1:6878/ace/getstream?id=d3a6ee2afb5d2f210be9669a5c6f690dd2b9a8b6
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (FHD) (747)",15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (FHD) (747)
 http://127.0.0.1:6878/ace/getstream?id=747e86f40c533b414f2299132aa2e04794eb233d
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (FHD) (c86)",15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (FHD) (c86)
 http://127.0.0.1:6878/ace/getstream?id=c86a645257052206ef3a6b70e8c1519e0b6642a4
 #EXTINF:-1 group-title="03/01/2027 | Copa del Mundo Ciclocross" tvg-name="15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (I-12a)",15:00 - Zonhoven (Bélgica) Carrera masculina (Eurosport 2) (I-12a)
 http://127.0.0.1:6878/ace/getstream?id=12a4595f177744ff0d7312c411db81893bc78727
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="16:00 - Algeciras CF vs Real Zaragoza (RFEF TV) (FHD) (63b)",16:00 - Algeciras CF vs Real Zaragoza (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="16:00 - Algeciras CF vs Real Zaragoza (RFEF TV) (FHD) (f69)",16:00 - Algeciras CF vs Real Zaragoza (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="16:00 - Algeciras CF vs Real Zaragoza (RFEF TV) (FHD) (57e)",16:00 - Algeciras CF vs Real Zaragoza (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (HD) (29d)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (HD) (29d)
+http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (FHD) (1c8)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (FHD) (1c8)
+http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (b25)",16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (b25)
+http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (7da)",16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (FHD) (7b0)",16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (FHD) (7b0)
+http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-31c)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-4d8)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-4d8)
@@ -225,26 +547,66 @@ http://127.0.0.1:6878/ace/getstream?id=23b457d4c63c686f1b30589487e47343a1ed9225
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (MOVISTAR PLUS) (I-fa9)",16:15 - Real Madrid vs Getafe (MOVISTAR PLUS) (I-fa9)
 http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (HD) (ba3)",16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (FHD) (4ec)",16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (I-568)",16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (I-135)",16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (I-71a)",16:15 - Cádiz CF vs Albacete (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="03/01/2027 | Liga Femenina Endesa Liga Regular" tvg-name="18:00 - Valencia Basket vs Spar Girona (M+ Vamos 2) (FHD) (4b5)",18:00 - Valencia Basket vs Spar Girona (M+ Vamos 2) (FHD) (4b5)
+http://127.0.0.1:6878/ace/getstream?id=4b5cd36b8042c2e62487cc89dbfe55d2688934bf
+#EXTINF:-1 group-title="03/01/2027 | Liga Femenina Endesa Liga Regular" tvg-name="18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (HD) (22a)",18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="03/01/2027 | Liga Femenina Endesa Liga Regular" tvg-name="18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (FHD) (4b1)",18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="03/01/2027 | Liga Femenina Endesa Liga Regular" tvg-name="18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (FHD) (5ae)",18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
 #EXTINF:-1 group-title="03/01/2027 | Liga Femenina Endesa Liga Regular" tvg-name="18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (I-404)",18:00 - Movistar Estudiantes vs CB Jairis (Teledeporte) (I-404)
 http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (RFEF TV) (FHD) (63b)",18:15 - Sant Andreu vs Real Jaén (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (RFEF TV) (FHD) (f69)",18:15 - Sant Andreu vs Real Jaén (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (RFEF TV) (FHD) (57e)",18:15 - Sant Andreu vs Real Jaén (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (958)",18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (958)
-http://127.0.0.1:6878/ace/getstream?id=9586d1349312c0e7dd9090d6218f84f9f65392ad
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (Esport3) (HD) (38c)",18:15 - Sant Andreu vs Real Jaén (Esport3) (HD) (38c)
+http://127.0.0.1:6878/ace/getstream?id=38c575920a1f8920485be3f1b627b3baaa758976
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (Esport3) (HD) (52e)",18:15 - Sant Andreu vs Real Jaén (Esport3) (HD) (52e)
+http://127.0.0.1:6878/ace/getstream?id=52e942497c385d96f6eda821de39545fe7f5614a
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (Esport3) (FHD) (5d7)",18:15 - Sant Andreu vs Real Jaén (Esport3) (FHD) (5d7)
+http://127.0.0.1:6878/ace/getstream?id=5d70e1bb823152e1d5c583736b799b04bd69a182
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 2" tvg-name="18:15 - Sant Andreu vs Real Jaén (Esport3) (FHD) (011)",18:15 - Sant Andreu vs Real Jaén (Esport3) (FHD) (011)
+http://127.0.0.1:6878/ace/getstream?id=011804dc66327ac8a55a3bc85257d73598dab15f
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (01c)",18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (01c)
+http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (249)",18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (249)
+http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (c62)",18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (c62)
+http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (dbc)",18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (dbc)
+http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (fa6)",18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (fa6)
+http://127.0.0.1:6878/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (I-dda)",18:30 - Málaga vs Elche (DAZN LaLiga) (I-dda)
 http://127.0.0.1:6878/ace/getstream?id=dda5d2cace9bc4cb0918e62bc50d657d4a10496a
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (I-309)",18:30 - Málaga vs Elche (DAZN LaLiga) (I-309)
 http://127.0.0.1:6878/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (I-9a3)",18:30 - Málaga vs Elche (DAZN LaLiga) (I-9a3)
 http://127.0.0.1:6878/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (HD) (29d)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (HD) (29d)
+http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (FHD) (1c8)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (FHD) (1c8)
+http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (b25)",18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (b25)
+http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (7da)",18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (FHD) (7b0)",18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (FHD) (7b0)
+http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-31c)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-4d8)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-4d8)
@@ -253,22 +615,42 @@ http://127.0.0.1:6878/ace/getstream?id=4d855d58d709dd80fad33c6ebc1914ce61db03e7
 http://127.0.0.1:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-0b5)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-0b5)
 http://127.0.0.1:6878/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (HD) (ba3)",18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (FHD) (4ec)",18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (I-568)",18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (I-135)",18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (I-71a)",18:30 - UD Las Palmas vs CD Tenerife (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (HD) (ba3)",18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (FHD) (4ec)",18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (I-568)",18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (I-135)",18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (I-71a)",18:30 - Real Oviedo vs CD Castellón (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 1" tvg-name="20:30 - Barakaldo vs AD Mérida (RFEF TV) (FHD) (63b)",20:30 - Barakaldo vs AD Mérida (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 1" tvg-name="20:30 - Barakaldo vs AD Mérida (RFEF TV) (FHD) (f69)",20:30 - Barakaldo vs AD Mérida (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 group-title="03/01/2027 | Primera Federación Grupo 1" tvg-name="20:30 - Barakaldo vs AD Mérida (RFEF TV) (FHD) (57e)",20:30 - Barakaldo vs AD Mérida (RFEF TV) (FHD) (57e)
 http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (HD) (29d)",21:00 - Celta vs Deportivo (M+ LaLiga) (HD) (29d)
+http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (FHD) (1c8)",21:00 - Celta vs Deportivo (M+ LaLiga) (FHD) (1c8)
+http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (b25)",21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (b25)
+http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (7da)",21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
+#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (SKY Sports LaLiga) (FHD) (7b0)",21:00 - Celta vs Deportivo (SKY Sports LaLiga) (FHD) (7b0)
+http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (I-31c)",21:00 - Celta vs Deportivo (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (I-4d8)",21:00 - Celta vs Deportivo (M+ LaLiga) (I-4d8)
@@ -277,9 +659,263 @@ http://127.0.0.1:6878/ace/getstream?id=4d855d58d709dd80fad33c6ebc1914ce61db03e7
 http://127.0.0.1:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (I-0b5)",21:00 - Celta vs Deportivo (M+ LaLiga) (I-0b5)
 http://127.0.0.1:6878/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (HD) (ba3)",21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (FHD) (4ec)",21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (I-568)",21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (I-568)
 http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (I-135)",21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (I-135)
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 group-title="03/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (I-71a)",21:00 - Mallorca vs Sporting Gijón (LaLiga TV Hypermotion) (I-71a)
 http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (HD) (2cc)",23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (HD) (85c)",23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (FHD) (051)",23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (2cc)",23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (85c)",23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (FHD) (051)",23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (2cc)",00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (85c)",00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (FHD) (051)",00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (8b4)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (ace)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (35c)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (cd2)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (I-039)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (HD) (2cc)",01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (HD) (85c)",01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (FHD) (051)",01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (2cc)",01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (85c)",01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (FHD) (051)",01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (2cc)",01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)",01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)",01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (2cc)",01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (85c)",01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (FHD) (051)",01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (8b4)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (ace)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (35c)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (cd2)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (I-039)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (HD) (2cc)",02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (HD) (2cc)
+http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (HD) (85c)",02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (HD) (85c)
+http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
+#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (FHD) (051)",02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (FHD) (051)
+http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (8b4)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (ace)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (35c)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (cd2)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (I-039)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (8b4)",04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (ace)",04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (35c)",04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (cd2)",04:00 - República Checa vs Hungría (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - República Checa vs Hungría (Tennis Channel) (I-039)",04:00 - República Checa vs Hungría (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (8b4)",04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (ace)",04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (35c)",04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (cd2)",04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (I-039)",04:30 - M. Chwalinska vs T. Korpatsch (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (8b4)",06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (ace)",06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (35c)",06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (cd2)",06:30 - Polonia vs Alemania (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Polonia vs Alemania (Tennis Channel) (I-039)",06:30 - Polonia vs Alemania (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (8b4)",07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (ace)",07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (35c)",07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (cd2)",07:30 - P. Badosa vs S. Sierra (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Tennis Channel) (I-039)",07:30 - P. Badosa vs S. Sierra (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Teledeporte) (HD) (22a)",07:30 - P. Badosa vs S. Sierra (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Teledeporte) (FHD) (4b1)",07:30 - P. Badosa vs S. Sierra (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Teledeporte) (FHD) (5ae)",07:30 - P. Badosa vs S. Sierra (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - P. Badosa vs S. Sierra (Teledeporte) (I-404)",07:30 - P. Badosa vs S. Sierra (Teledeporte) (I-404)
+http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (8b4)",09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (ace)",09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (35c)",09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (cd2)",09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (I-039)",09:00 - R. Jódar vs TM. Etcheverry (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (HD) (22a)",09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (FHD) (4b1)",09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (FHD) (5ae)",09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (I-404)",09:00 - R. Jódar vs TM. Etcheverry (Teledeporte) (I-404)
+http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (8b4)",10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (ace)",10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (35c)",10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (cd2)",10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (I-039)",10:00 - B. Shelton vs D. Prizmic (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Tennis Channel) (FHD) (8b4)",11:00 - España vs Argentina (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Tennis Channel) (FHD) (ace)",11:00 - España vs Argentina (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Tennis Channel) (FHD) (35c)",11:00 - España vs Argentina (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Tennis Channel) (FHD) (cd2)",11:00 - España vs Argentina (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Tennis Channel) (I-039)",11:00 - España vs Argentina (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Teledeporte) (HD) (22a)",11:00 - España vs Argentina (Teledeporte) (HD) (22a)
+http://127.0.0.1:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Teledeporte) (FHD) (4b1)",11:00 - España vs Argentina (Teledeporte) (FHD) (4b1)
+http://127.0.0.1:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab55f
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Teledeporte) (FHD) (5ae)",11:00 - España vs Argentina (Teledeporte) (FHD) (5ae)
+http://127.0.0.1:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:00 - España vs Argentina (Teledeporte) (I-404)",11:00 - España vs Argentina (Teledeporte) (I-404)
+http://127.0.0.1:6878/ace/getstream?id=4048be88f84250719e864868e537612f389df48e
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (8b4)",11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (ace)",11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (35c)",11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (cd2)",11:30 - C. Gauff vs D. Vekic (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="11:30 - C. Gauff vs D. Vekic (Tennis Channel) (I-039)",11:30 - C. Gauff vs D. Vekic (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (8b4)",13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (8b4)
+http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (ace)",13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (ace)
+http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (35c)",13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (35c)
+http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (cd2)",13:30 - Estados Unidos vs Croacia (Tennis Channel) (FHD) (cd2)
+http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
+#EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="13:30 - Estados Unidos vs Croacia (Tennis Channel) (I-039)",13:30 - Estados Unidos vs Croacia (Tennis Channel) (I-039)
+http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (HD) (ba3)",19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (FHD) (4ec)",19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (I-568)",19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (I-568)
+http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (I-135)",19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (I-135)
+http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (I-71a)",19:00 - Leganés vs Celta B (LaLiga TV Hypermotion) (I-71a)
+http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="04/01/2027 | Primera Federación Grupo 1" tvg-name="19:00 - Bilbao Athletic vs Lugo (RFEF TV) (FHD) (63b)",19:00 - Bilbao Athletic vs Lugo (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="04/01/2027 | Primera Federación Grupo 1" tvg-name="19:00 - Bilbao Athletic vs Lugo (RFEF TV) (FHD) (f69)",19:00 - Bilbao Athletic vs Lugo (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
+#EXTINF:-1 group-title="04/01/2027 | Primera Federación Grupo 1" tvg-name="19:00 - Bilbao Athletic vs Lugo (RFEF TV) (FHD) (57e)",19:00 - Bilbao Athletic vs Lugo (RFEF TV) (FHD) (57e)
+http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
+#EXTINF:-1 group-title="04/01/2027 | Liga Endesa Liga Regular" tvg-name="20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (HD) (1c5)",20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (HD) (1c5)
+http://127.0.0.1:6878/ace/getstream?id=1c5268027b75c59b8df4bebd4cc66ea2355086ed
+#EXTINF:-1 group-title="04/01/2027 | Liga Endesa Liga Regular" tvg-name="20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (HD) (26b)",20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (HD) (26b)
+http://127.0.0.1:6878/ace/getstream?id=26b1981310b1580d67744bdff86f1a23199cf8c3
+#EXTINF:-1 group-title="04/01/2027 | Liga Endesa Liga Regular" tvg-name="20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (FHD) (e88)",20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (FHD) (e88)
+http://127.0.0.1:6878/ace/getstream?id=e88d527a51ec7de63cc9383f16ff4fd94dde2de5
+#EXTINF:-1 group-title="04/01/2027 | Liga Endesa Liga Regular" tvg-name="20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (I-f35)",20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (I-f35)
+http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
+#EXTINF:-1 group-title="04/01/2027 | Liga Endesa Liga Regular" tvg-name="20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (I-862)",20:00 - Valencia Basket vs Real Madrid Baloncesto (M+ Vamos) (I-862)
+http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (HD) (01c)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (HD) (01c)
+http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (HD) (249)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (HD) (249)
+http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (c62)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (c62)
+http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (dbc)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (dbc)
+http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (fa6)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (fa6)
+http://127.0.0.1:6878/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (I-dda)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (I-dda)
+http://127.0.0.1:6878/ace/getstream?id=dda5d2cace9bc4cb0918e62bc50d657d4a10496a
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (I-309)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (I-309)
+http://127.0.0.1:6878/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb
+#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (I-9a3)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (I-9a3)
+http://127.0.0.1:6878/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (HD) (ba3)",21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (HD) (ba3)
+http://127.0.0.1:6878/ace/getstream?id=ba3c50834062895723a4d4cb0271c60fc027b94f
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (FHD) (4ec)",21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (FHD) (4ec)
+http://127.0.0.1:6878/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (I-568)",21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (I-568)
+http://127.0.0.1:6878/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (I-135)",21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (I-135)
+http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
+#EXTINF:-1 group-title="04/01/2027 | LaLiga Hypermotion" tvg-name="21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (I-71a)",21:00 - Eldense vs AD Ceuta (LaLiga TV Hypermotion) (I-71a)
+http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
+#EXTINF:-1 group-title="04/01/2027 | Primera Federación Grupo 2" tvg-name="21:15 - Real Murcia vs Villarreal B (RFEF TV) (FHD) (63b)",21:15 - Real Murcia vs Villarreal B (RFEF TV) (FHD) (63b)
+http://127.0.0.1:6878/ace/getstream?id=63bb52e3ca32af2967b031b1e4d42d8d08680070
+#EXTINF:-1 group-title="04/01/2027 | Primera Federación Grupo 2" tvg-name="21:15 - Real Murcia vs Villarreal B (RFEF TV) (FHD) (f69)",21:15 - Real Murcia vs Villarreal B (RFEF TV) (FHD) (f69)
+http://127.0.0.1:6878/ace/getstream?id=f6953f55d8bc785aead6505f1f8e9c408f292ea2
+#EXTINF:-1 group-title="04/01/2027 | Primera Federación Grupo 2" tvg-name="21:15 - Real Murcia vs Villarreal B (RFEF TV) (FHD) (57e)",21:15 - Real Murcia vs Villarreal B (RFEF TV) (FHD) (57e)
+http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
