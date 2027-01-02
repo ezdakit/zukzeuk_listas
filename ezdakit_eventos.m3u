@@ -1,26 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz" refresh="3600"
 #EXTVLCOPT:network-caching=1000
 
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (8b4)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (8b4)
-http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (ace)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (ace)
-http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (35c)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (35c)
-http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (cd2)",06:30 - Italia vs Dinamarca (Tennis Channel) (FHD) (cd2)
-http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="06:30 - Italia vs Dinamarca (Tennis Channel) (I-039)",06:30 - Italia vs Dinamarca (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (8b4)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (8b4)
-http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (ace)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (ace)
-http://127.0.0.1:6878/ace/getstream?id=ace8279c2975c3c60e3194dc5051887c0ed327cf
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (35c)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (35c)
-http://127.0.0.1:6878/ace/getstream?id=35cdef9788482aef2569a13b0e6a1f5e3a6089e4
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (cd2)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (FHD) (cd2)
-http://127.0.0.1:6878/ace/getstream?id=cd2af2a4eabf9d103fb2b69d0da781b360b74290
-#EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="07:30 - L. Samson vs M. Sakkari (Tennis Channel) (I-039)",07:30 - L. Samson vs M. Sakkari (Tennis Channel) (I-039)
-http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (8b4)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="02/01/2027 | United Cup Fase de grupos" tvg-name="09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (ace)",09:00 - J. Lehecka vs S. Tsitsipas (Tennis Channel) (FHD) (ace)
@@ -103,8 +83,6 @@ http://127.0.0.1:6878/ace/getstream?id=12a4595f177744ff0d7312c411db81893bc78727
 http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (249)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (HD) (249)
 http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (c62)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (c62)
-http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (dbc)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (dbc)
 http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (fa6)",14:00 - Rayo Vallecano vs At. Madrid (DAZN LaLiga) (FHD) (fa6)
@@ -135,8 +113,6 @@ http://127.0.0.1:6878/ace/getstream?id=12a4595f177744ff0d7312c411db81893bc78727
 http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (249)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (HD) (249)
 http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (c62)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (c62)
-http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (dbc)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (dbc)
 http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (fa6)",16:15 - Levante vs Valencia CF (DAZN LaLiga) (FHD) (fa6)
@@ -181,12 +157,8 @@ http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
 http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (FHD) (1c8)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (FHD) (1c8)
 http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (b25)",18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (b25)
-http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (7da)",18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (FHD) (7b0)",18:30 - Real Sociedad vs Osasuna (SKY Sports LaLiga) (FHD) (7b0)
-http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-31c)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-4d8)",18:30 - Real Sociedad vs Osasuna (M+ LaLiga) (I-4d8)
@@ -215,8 +187,6 @@ http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)",19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)",19:00 - Charlotte Hornets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (HD) (1c5)",20:45 - Monza vs AC Milan (M+ Vamos) (HD) (1c5)
 http://127.0.0.1:6878/ace/getstream?id=1c5268027b75c59b8df4bebd4cc66ea2355086ed
 #EXTINF:-1 group-title="02/01/2027 | Serie A Italiana" tvg-name="20:45 - Monza vs AC Milan (M+ Vamos) (HD) (26b)",20:45 - Monza vs AC Milan (M+ Vamos) (HD) (26b)
@@ -231,8 +201,6 @@ http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
 http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (249)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (HD) (249)
 http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
-#EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (c62)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (c62)
-http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (dbc)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (dbc)
 http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
 #EXTINF:-1 group-title="02/01/2027 | La Liga EA Sports" tvg-name="21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (fa6)",21:00 - Espanyol vs FC Barcelona (DAZN LaLiga) (FHD) (fa6)
@@ -263,8 +231,6 @@ http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (HD) (85c)",23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="02/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (FHD) (051)",23:00 - Denver Nuggets vs New York Knicks (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (8b4)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (ace)",00:30 - A. Blockx vs TM. Etcheverry (Tennis Channel) (FHD) (ace)
@@ -279,20 +245,14 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (HD) (85c)",01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (FHD) (051)",01:00 - Indiana Pacers vs Minnesota Timberwolves (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (2cc)",01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (85c)",01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (FHD) (051)",01:00 - New Orleans Pelicans vs Miami Heat (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (2cc)",01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (85c)",01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (FHD) (051)",01:30 - Atlanta Hawks vs Dallas Mavericks (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (8b4)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (ace)",02:00 - E. Mertens vs S. Sierra (Tennis Channel) (FHD) (ace)
@@ -307,20 +267,14 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (HD) (85c)",02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (FHD) (051)",02:00 - Chicago Bulls vs Los Angeles Lakers (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (2cc)",02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (85c)",02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (FHD) (051)",02:00 - Oklahoma C. Thunder vs Utah Jazz (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (2cc)",02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (85c)",02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (FHD) (051)",02:30 - Golden State Warriors vs Brooklyn Nets (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (8b4)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (ace)",03:00 - Y. Hanfmann vs J. Kym (Tennis Channel) (FHD) (ace)
@@ -335,8 +289,6 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (HD) (85c)",03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (FHD) (051)",03:00 - Phoenix Suns vs Sacramento Kings (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (8b4)",04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (ace)",04:00 - Bélgica vs Argentina (Tennis Channel) (FHD) (ace)
@@ -351,8 +303,6 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (HD) (85c)",04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (FHD) (051)",04:00 - Portland Trail Blazers vs Boston Celtics (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (8b4)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="03/01/2027 | United Cup Fase de grupos" tvg-name="04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (ace)",04:30 - T. Korpatsch vs B. Bencic (Tennis Channel) (FHD) (ace)
@@ -465,12 +415,8 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (FHD) (1c8)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (FHD) (1c8)
 http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (b25)",14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (b25)
-http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (7da)",14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (FHD) (7b0)",14:00 - Villarreal vs Sevilla FC (SKY Sports LaLiga) (FHD) (7b0)
-http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-31c)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-4d8)",14:00 - Villarreal vs Sevilla FC (M+ LaLiga) (I-4d8)
@@ -527,12 +473,8 @@ http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
 http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (FHD) (1c8)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (FHD) (1c8)
 http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (b25)",16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (b25)
-http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (7da)",16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (FHD) (7b0)",16:15 - Real Madrid vs Getafe (SKY Sports LaLiga) (FHD) (7b0)
-http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-31c)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-4d8)",16:15 - Real Madrid vs Getafe (M+ LaLiga) (I-4d8)
@@ -585,8 +527,6 @@ http://127.0.0.1:6878/ace/getstream?id=011804dc66327ac8a55a3bc85257d73598dab15f
 http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (249)",18:30 - Málaga vs Elche (DAZN LaLiga) (HD) (249)
 http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (c62)",18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (c62)
-http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (dbc)",18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (dbc)
 http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (fa6)",18:30 - Málaga vs Elche (DAZN LaLiga) (FHD) (fa6)
@@ -601,12 +541,8 @@ http://127.0.0.1:6878/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850
 http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (FHD) (1c8)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (FHD) (1c8)
 http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (b25)",18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (b25)
-http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (7da)",18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (FHD) (7b0)",18:30 - Racing Santander vs Athletic Club (SKY Sports LaLiga) (FHD) (7b0)
-http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-31c)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-4d8)",18:30 - Racing Santander vs Athletic Club (M+ LaLiga) (I-4d8)
@@ -645,12 +581,8 @@ http://127.0.0.1:6878/ace/getstream?id=57eb4b35991ecd21af01ceadfad3fc5e8888944a
 http://127.0.0.1:6878/ace/getstream?id=29d8da6d849f37d694a2b84fca30acbf90fae357
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (FHD) (1c8)",21:00 - Celta vs Deportivo (M+ LaLiga) (FHD) (1c8)
 http://127.0.0.1:6878/ace/getstream?id=1c84ba900e71ef6b1a29594bd545d762c2c4350a
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (b25)",21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (b25)
-http://127.0.0.1:6878/ace/getstream?id=b25585d05e043b35ebeb4f915669c91005d2b25c
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (7da)",21:00 - Celta vs Deportivo (SKY Sports LaLiga) (HD) (7da)
 http://127.0.0.1:6878/ace/getstream?id=7da833de6dab3751eb0772638685628a0c92e54d
-#EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (SKY Sports LaLiga) (FHD) (7b0)",21:00 - Celta vs Deportivo (SKY Sports LaLiga) (FHD) (7b0)
-http://127.0.0.1:6878/ace/getstream?id=7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (I-31c)",21:00 - Celta vs Deportivo (M+ LaLiga) (I-31c)
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
 #EXTINF:-1 group-title="03/01/2027 | La Liga EA Sports" tvg-name="21:00 - Celta vs Deportivo (M+ LaLiga) (I-4d8)",21:00 - Celta vs Deportivo (M+ LaLiga) (I-4d8)
@@ -673,20 +605,14 @@ http://127.0.0.1:6878/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (HD) (85c)",23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (FHD) (051)",23:00 - Denver Nuggets vs Detroit Pistons (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (2cc)",23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (85c)",23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="03/01/2027 | NBA Liga Regular" tvg-name="23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (FHD) (051)",23:30 - Milwaukee Bucks vs Charlotte Hornets (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (2cc)",00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (85c)",00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (FHD) (051)",00:00 - Orlando Magic vs Memphis Grizzlies (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (8b4)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (ace)",00:30 - J. Lehecka vs F. Marozsan (Tennis Channel) (FHD) (ace)
@@ -701,26 +627,18 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (HD) (85c)",01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (FHD) (051)",01:00 - Toronto Raptors vs Los Angeles Lakers (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (2cc)",01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (85c)",01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (FHD) (051)",01:00 - Washington Wizards vs Los Angeles Clippers (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (2cc)",01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)",01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)",01:00 - Houston Rockets vs Cleveland Cavaliers (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (2cc)",01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (2cc)
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (85c)",01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (FHD) (051)",01:00 - Minnesota Timberwolves vs San Antonio Spurs (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (8b4)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (ace)",02:00 - L. Noskova vs A. Bondar (Tennis Channel) (FHD) (ace)
@@ -735,8 +653,6 @@ http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
 http://127.0.0.1:6878/ace/getstream?id=2cc690214856030707a81f102e109cb768c06816
 #EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (HD) (85c)",02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (HD) (85c)
 http://127.0.0.1:6878/ace/getstream?id=85c6f544f6519a929cbb7602b7e86c39a4d95fb3
-#EXTINF:-1 group-title="04/01/2027 | NBA Liga Regular" tvg-name="02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (FHD) (051)",02:00 - Oklahoma C. Thunder vs Sacramento Kings (NBA League Pass) (FHD) (051)
-http://127.0.0.1:6878/ace/getstream?id=05180538b687c8105a47f0c74ff8dc7b4a8b291d
 #EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (8b4)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (8b4)
 http://127.0.0.1:6878/ace/getstream?id=8b4c8d497c9f7890a7639114ce9f8fe8fabe16fd
 #EXTINF:-1 group-title="04/01/2027 | United Cup Fase de grupos" tvg-name="03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (ace)",03:00 - H. Hurkacz vs Y. Hanfmann (Tennis Channel) (FHD) (ace)
@@ -891,8 +807,6 @@ http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
 http://127.0.0.1:6878/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc
 #EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (HD) (249)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (HD) (249)
 http://127.0.0.1:6878/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce
-#EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (c62)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (c62)
-http://127.0.0.1:6878/ace/getstream?id=c620d278a31268adb2bf37b4db2e99dab718af8c
 #EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (dbc)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (dbc)
 http://127.0.0.1:6878/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be
 #EXTINF:-1 group-title="04/01/2027 | La Liga EA Sports" tvg-name="21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (fa6)",21:00 - Real Betis vs Alavés (DAZN LaLiga) (FHD) (fa6)
